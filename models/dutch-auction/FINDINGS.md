@@ -35,6 +35,27 @@ is 5/6 and the maximum advance is 0.08, so every decision fits. At
 speed 0.5 the simple bound exceeds 1. The zero observed loss there is a
 sample result. It does not guarantee recovery on a new set of draws.
 
+## Correcting only part of the delay
+
+A bidder may know roughly how slow it is without knowing exactly. In
+[study_partial.py](study_partial.py) every bidder presses early by half
+its delay instead of all of it, in the same markets as above.
+
+Half the correction removes about half the revenue loss. At speed 0.5
+the loss falls from 0.46649 to 0.24101. Efficiency improves faster: the
+surplus lost falls to 0.26 of the uncorrected loss at speed 0.2, close
+to the quarter the square law from E1 predicts for half the delay.
+
+The fastest clock breaks the pattern. At speed 2, full correction loses
+4.78% of the possible surplus and half correction only 3.35%. Under full
+correction, every top-five bidder left without a lot had wanted to press
+before the clock opened. Those are slow bidders with high values. They
+press at the opening and land below their target, while everyone else
+lands exactly on theirs. Under half correction the bidders left out are
+mostly ordinary near-ties, and each such market loses 0.189 of value
+instead of 0.326. The [full table](results/partial_compensation.md) has
+all four speeds.
+
 ## When the other bidders still react late
 
 With a single lot, one bidder knows its own delay and the distribution

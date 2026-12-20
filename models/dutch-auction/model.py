@@ -89,7 +89,8 @@ class Bidder(mesa.Agent):
             )
         target = self.target_price(lot)
         if model.timing == "compensate":
-            return min(START_PRICE, target + model.clock_speed * self.delay)
+            shift = model.compensation * model.clock_speed * self.delay
+            return min(START_PRICE, target + shift)
         return target
 
     @property
@@ -175,7 +176,8 @@ class SequentialDutchAuction(mesa.Model):
     ``[0, 2 * mean_delay]``, so turning delays on does not change the values either.
 
     Timing is independent of the value rule. "naive" ignores latency.
-    "compensate" advances every decision by the bidder's known delay.
+    "compensate" advances every decision by the bidder's known delay, or by the
+    share ``compensation`` of it.
     "best_response" optimizes bidder 0 against naive rivals in a single
     uniform auction. Explicit draws do not change its distributional beliefs.
 
@@ -200,6 +202,7 @@ class SequentialDutchAuction(mesa.Model):
         rng=None,
         *,
         timing: str = "naive",
+        compensation: float = 1.0,
     ):
         super().__init__(rng=rng)
         if not 1 <= n_lots < n_bidders:
@@ -214,7 +217,10 @@ class SequentialDutchAuction(mesa.Model):
             raise ValueError(
                 "best_response requires one uniform lot and equilibrium rivals"
             )
+        if not 0 <= compensation <= 1:
+            raise ValueError("need 0 <= compensation <= 1")
         self.timing = timing
+        self.compensation = compensation
         self.mean_delay = mean_delay
         if not (
             math.isfinite(clock_speed)

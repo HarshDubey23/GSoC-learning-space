@@ -6,6 +6,7 @@ import pytest
 from model import SequentialDutchAuction
 from strategies import best_response_stop
 from study_roses import COUNTS, distance, fit, ledger, shares, simulate
+from test_delays import MIXES, delayed_ledger
 
 
 def run(**params):
@@ -155,3 +156,31 @@ def test_rose_count_weights_and_separation(monkeypatch):
     np.testing.assert_allclose(
         shares(np.array([[0.3, 0.2], [0.2, 0.21], [0.1, 0.4]]), 0.1), [1 / 3] * 3
     )
+
+
+@pytest.mark.parametrize("seed", range(10))
+@pytest.mark.parametrize("speed", [0.2, 2.0])
+@pytest.mark.parametrize("mix", MIXES)
+def test_partial_compensation_follows_the_effective_bid_ledger(mix, speed, seed):
+    """Half the delay corrected, including bidders capped at the opening price."""
+    model = SequentialDutchAuction(
+        n_myopic=mix[0],
+        n_truthful=mix[1],
+        clock_speed=speed,
+        mean_delay=0.2,
+        rng=seed,
+        timing="compensate",
+        compensation=0.5,
+    )
+    model.run_to_end()
+    expected = delayed_ledger(model)
+    assert [(s.lot, s.winner) for s in model.sales] == [e[:2] for e in expected]
+    for sale, (_, _, price, arrival) in zip(model.sales, expected):
+        assert sale.price == pytest.approx(price, abs=1e-12)
+        assert sale.sold_at - sale.opened_at == pytest.approx(arrival, abs=1e-9)
+
+
+@pytest.mark.parametrize("share", [-0.1, 1.5, float("nan")])
+def test_compensation_outside_zero_to_one_is_rejected(share):
+    with pytest.raises(ValueError):
+        SequentialDutchAuction(timing="compensate", compensation=share)

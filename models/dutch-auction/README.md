@@ -41,6 +41,7 @@ simpler rule that compensates for a known delay. [Assumptions and evidence](FIND
 ```bash
 python -m pytest -q
 python study_timing.py
+python study_partial.py
 python study_roses.py
 ```
 
