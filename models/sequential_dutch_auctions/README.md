@@ -6,7 +6,8 @@ When identical lots are sold one after another, later lots often sell for less. 
 the *declining price anomaly*, seen in wine auctions (Ashenfelter 1989) and in the Dutch
 flower auctions (van den Berg, van Ours and Pradhan 2001). It is called an anomaly because
 standard theory says it should not happen: if every bidder plays the equilibrium of the
-sequential game, the expected price is the same for every lot (Weber 1983).
+sequential game, the expected price is the same for every lot (Weber 1983). Several
+explanations have been proposed, for example risk aversion (McAfee and Vincent 1993).
 
 One simple way theory can fail is that some bidders do not think ahead. A **myopic**
 bidder treats each lot as if it were the only one, and forgets that losing now still
@@ -106,15 +107,120 @@ Intervals are 95% t-intervals over replications.
 
 ## Results
 
-*Filled in from `results/*.md` after the runs.*
+All numbers below are copied from the tables in `results/`, which `analysis.py` writes.
+Brackets are 95% confidence intervals over 2,000 runs.
+
+### H1: the model matches the exact theory (holds)
+
+![Price of each lot in homogeneous markets](figures/1_validation.png)
+
+- In all 15 lot-by-rule cells the simulated mean is within |z| <= 0.60 of the exact
+  mean, the variance is within 5% of the exact variance, and the KS p-values are at least
+  0.021 (the Bonferroni threshold is 0.0033). See `results/validation.md`.
+- The slopes match: all-equilibrium 0.0000 [-0.0012, 0.0012] (exact 0), all-myopic
+  -0.0908 [-0.0921, -0.0895] (exact -0.0909). The same holds for n = 6 and n = 20
+  (`results/slopes.md`).
+- Note: with common random numbers the three rules see the same values, so their prices
+  are scaled copies of one another and their z and KS numbers are identical. The table
+  holds 5 independent distribution checks, not 15.
+
+The tests also check the economics of the equilibrium rule itself, without the model
+(`tests/test_equilibrium.py`): when everyone else follows it, a bidder who scales its own
+bids up or down, on all lots or on any single lot, never gains. Every deviation loses,
+for example -0.0085 per bidder for bidding 20% less (z = -51). The same check run with
+myopic rivals finds a profitable deviation (z = +72), so the test can tell a wrong rule
+apart.
+
+### H2: a few myopic bidders make most of the decline (holds, and not linearly)
+
+![Decline, surplus and revenue against the number of myopic bidders](figures/3_mixtures.png)
+
+The decline grows monotonically with the number of myopic bidders, as predicted, but it
+is strongly concave (`results/mixtures_n10_k5.md`, slope scaled so that all-myopic is -1):
+
+| myopic bidders (of 10) | 0 | 1 | 3 | 5 | 10 |
+|---|---|---|---|---|---|
+| decline, share of the all-myopic decline | 0.000 | 0.226 | 0.531 | 0.727 | 0.999 |
+
+One myopic bidder in ten gives almost a quarter of the full decline; three give more
+than half. The shape of the price path changes too (`results/price_paths_n10_k5.md`):
+with one myopic bidder, lot 1 sells at 0.563 and lots 2-5 at 0.473 to 0.462, so the
+decline is a jump on the first lot, not a steady slide.
+
+![Mean price path for different mixes](figures/2_price_paths.png)
+
+In larger markets the curve bends more. With half the bidders myopic, the decline is
+0.628 of the full one for n = 6, 0.727 for n = 10 and 0.801 for n = 20.
+
+### H3: myopic bidders earn less in every mix (holds)
+
+Per bidder, a myopic bidder keeps 0.0419 to 0.0455 on average, an equilibrium bidder
+0.0964 to 0.1364. The difference is positive in every mix, from 0.0861
+[0.0835, 0.0886] with one myopic bidder to 0.0517 [0.0463, 0.0571] with nine. It also
+holds for n = 6 and n = 20.
+
+### H4: the seller gains, efficiency barely moves (holds)
+
+Revenue rises from 2.273 (no myopic bidders) to 3.182 (all myopic), +40%. Efficiency is
+1 at both ends, and its mean is never below 0.9976 in between: a loss of at most 0.24%.
+
+### So who pays?
+
+Take the market with 5 myopic bidders out of 10 and compare it with all-equilibrium,
+with the same values:
+
+- the seller earns 0.619 more (2.892 instead of 2.273);
+- bidders together keep 0.625 less (0.739 instead of 1.364);
+- the gap, 0.006, is the efficiency loss.
+
+So the falling prices are a transfer from bidders to the seller, not a loss of value.
+The myopic bidders pay most of it: each keeps 0.043 instead of 0.136. But equilibrium
+bidders pay too, even though their own rule never changes: each keeps 0.105 instead of
+0.136 (-23%). I have not yet separated why (fewer lots won, or lots won later, when the
+equilibrium rule bids a larger share of value).
+
+## What building it taught me about Mesa
+
+- **A Dutch clock fits Mesa's continuous time well.** A `ContinuousState` for the price
+  and a `Threshold` for the stop give one sale event at the exact time, without waiting
+  for a time step. Over all 198,000 simulated sales the sale time matches
+  `(1 - price) / speed` to within 5e-14, and the clock reads the winning bid to within
+  1e-15.
+- **Pickling needs mesa#4907.** The clock speed is a model parameter, so the price needs a
+  callable rate, and on Mesa main a `ContinuousState` with a callable rate cannot be
+  pickled. I first hit this in an earlier auction model and opened mesa#4907 for it.
+  `test_a_pickle_taken_mid_lot_finishes_like_the_original` is marked as an expected
+  failure; on the #4907 branch it passes. `copy.deepcopy` works today, and a deep copy
+  taken in the middle of a lot finishes exactly like the original run.
+- **The order of assignment matters.** The threshold's limit (`best_bid`) has to be set
+  before the price: setting the price arms the threshold, which reads the limit, and the
+  other order raises `AttributeError: 'Clock' object has no attribute '_best_bid'`. This
+  is discussed in mesa#4336.
+- **SolaraViz steps one time unit at a time.** The app shows the continuous clock in
+  steps, so the speed slider reads as "price per step".
+
+## Limitations
+
+- Values are independent and uniform on [0, 1]. The closed forms depend on that.
+- Bidders do not learn. An equilibrium bidder keeps Weber's rule even in a mixed market,
+  where it is no longer a best response. The results describe these fixed rules, not
+  what bidders would end up doing. Learning bidders are what Guerci, Kirman and Moulet
+  (2014) study.
+- Other explanations of the anomaly are not modelled: risk aversion (McAfee and Vincent
+  1993), the buyer's option to take more units at the same price (van den Berg, van Ours
+  and Pradhan 2001), budgets, or demand for more than one lot.
+- A bidder fixes its stop price when a lot opens, so the clock is equivalent to a sealed
+  first-price auction and its speed changes the timing but not the outcome (this is
+  tested). Real clocks have reaction times, which this model leaves out.
+- The model is not fitted to data.
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-pytest                    # exact mechanics, and theory checked two ways
-python experiments.py     # about 2 minutes; writes results/*.csv.gz
-python analysis.py        # tables in results/, figures in figures/
+pytest                    # mechanics, theory and the equilibrium check, about 20 s
+python experiments.py     # about 1.5 minutes; writes results/*.csv.gz (not in git)
+python analysis.py        # about 1.5 minutes; tables in results/, figures in figures/
 solara run app.py         # the interactive clock
 ```
 
@@ -128,5 +234,6 @@ solara run app.py         # the interactive clock
   Theory* 60(1), 191-212.
 - van den Berg, G. J., van Ours, J. C. and Pradhan, M. P. (2001). The declining price
   anomaly in Dutch rose auctions. *American Economic Review* 91(4), 1055-1062.
-- Weber, R. J. (1983). Multiple-object auctions. In Engelbrecht-Wiggans, Shubik and Stark
-  (eds.), *Auctions, Bidding, and Contracting*, 165-191. New York University Press.
+- Weber, R. J. (1983). Multiple-object auctions. In Engelbrecht-Wiggans, R., Shubik, M.
+  and Stark, R. M. (eds.), *Auctions, Bidding, and Contracting: Uses and Theory*,
+  165-191. New York University Press.

@@ -55,6 +55,7 @@ def per_replication(sales: pd.DataFrame, bidders: pd.DataFrame) -> pd.DataFrame:
                 "slope": np.polyfit(s["lot"], s["price"], 1)[0],
                 "first_minus_last": s["price"].iloc[0] - s["price"].iloc[-1],
                 "revenue": s["price"].sum(),
+                "bidder_surplus": b["surplus"].sum(),
                 "efficiency": s["value"].sum() / top_k,
                 "surplus_equilibrium": surplus.get("equilibrium", np.nan),
                 "surplus_myopic": surplus.get("myopic", np.nan),
@@ -139,6 +140,7 @@ def mixtures(reps: pd.DataFrame, n: int, k: int) -> pd.DataFrame:
                 "first - last lot": fmt(*mean_ci(r["first_minus_last"]), digits=3),
                 "revenue": fmt(*mean_ci(r["revenue"]), digits=3),
                 "efficiency": fmt(*mean_ci(r["efficiency"]), digits=4),
+                "total bidder surplus": fmt(*mean_ci(r["bidder_surplus"]), digits=3),
                 "surplus per equilibrium bidder": fmt(
                     *mean_ci(r["surplus_equilibrium"]), digits=4
                 )
@@ -156,6 +158,15 @@ def mixtures(reps: pd.DataFrame, n: int, k: int) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows)
+
+
+def price_paths(sales: pd.DataFrame) -> pd.DataFrame:
+    """Mean price of each lot for every mix at n = 10, k = 5."""
+    grid = sales[(sales.n == 10) & (sales.k == 5) & (sales.n_truthful == 0)]
+    table = grid.groupby(["n_myopic", "lot"])["price"].mean().unstack("lot")
+    table.columns = [f"lot {c}" for c in table.columns]
+    table = table.map(lambda v: f"{v:.3f}").reset_index()
+    return table.rename(columns={"n_myopic": "myopic bidders"})
 
 
 def write_table(df: pd.DataFrame, name: str, title: str) -> None:
@@ -254,7 +265,7 @@ def figure_mixtures(reps: pd.DataFrame) -> None:
     axes[1].set(
         xlabel="myopic bidders (of 10)",
         ylabel="mean surplus per bidder",
-        title="Who gains",
+        title="Surplus per bidder",
     )
     axes[1].legend(frameon=False)
 
@@ -296,6 +307,11 @@ def main() -> None:
         slopes_vs_theory(reps),
         "slopes.md",
         "Slope of price on lot number and total revenue, against theory",
+    )
+    write_table(
+        price_paths(sales),
+        "price_paths_n10_k5.md",
+        "Mean price of each lot (n = 10, k = 5, 2,000 runs each)",
     )
     write_table(
         mixtures(reps, 10, 5),

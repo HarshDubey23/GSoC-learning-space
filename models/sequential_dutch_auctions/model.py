@@ -8,7 +8,7 @@ short gap.
 
 The price is a Mesa ``ContinuousState``, so it can be read at any moment, and the stop is
 a ``Threshold`` on it: Mesa schedules the sale as one event at the exact time the price
-reaches the highest bid. Nothing ticks in between.
+reaches the highest bid, so the sale does not wait for a time step.
 """
 
 from __future__ import annotations
