@@ -179,6 +179,88 @@ bidders pay too, even though their own rule never changes: each keeps 0.105 inst
 0.136 (-23%). I have not yet separated why (fewer lots won, or lots won later, when the
 equilibrium rule bids a larger share of value).
 
+## Second round
+
+The first round left three questions open: does real time matter at all, what exactly
+moves the price, and is any of it special to uniform values? It also left one design
+question: would the myopic bidders stay myopic if they could see what others earn?
+
+### Plan (committed before any second-round run)
+
+Same base design as before: `n = 10`, `k = 5`, uniform values, common random numbers,
+95% t-intervals over replications. With no delays and uniform values the extended model
+reproduces the first-round files byte for byte (same checksums).
+
+**E1. Reaction delays.** Each bidder has a fixed reaction delay drawn uniform on
+[0, 0.4] time units, mean `d = 0.2` (van den Berg and van der Klaauw (2007) use 0.2 s for
+bidders at Aalsmeer). Bidders do not adjust their stop prices for it: a bidder who
+decides at stop price `b` pays `b - s * delay`, where `s` is the clock speed. Speeds
+`s` in {0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2}. Every run is compared with the same seed
+without delays. All equilibrium: 10,000 replications per speed (efficiency losses are
+rare events). Half myopic: 2,000.
+
+- **D1.** Revenue loss is first order in `s`: `loss / (k s d)` is within 0.05 of 1 at
+  `s = 0.01`, and below 1 at fast clocks, where the first press tends to come from a
+  bidder with a short delay.
+- **D2.** Efficiency loss is second order. From `s = 0.01` to `0.02` the efficiency loss
+  grows by a factor between 3 and 5 (about `s^2`), while revenue loss grows by a factor
+  between 1.8 and 2.2 (about `s`). Reason: a lot goes to a lower value only when a gap
+  between two bids is smaller than `s` times a delay difference (probability about
+  proportional to `s`), and the value then lost is that gap (also about `s`). Swapping the
+  order among the top `k` bidders loses nothing.
+- **D3 (open, no direction predicted).** Do delays alone tilt prices across lots? Per lot,
+  price = winner's bid - `s` * winner's delay, so the slope splits exactly into a bid part
+  and a delay part. Both are reported.
+
+**E2. What moves the price in mixed markets.** 1, 5 or 9 myopic bidders, 2,000
+replications, each compared with all equilibrium on the same values.
+
+- **M1 (composition).** The chance that a lot goes to a myopic bidder falls from lot to
+  lot. A shift-share split separates the decline into *who wins* each lot and *how much*
+  each type pays.
+- **M2 (crowding out).** An equilibrium bidder's bid on a lot does not depend on anyone
+  else, so it can lose surplus only by winning a later lot (higher bid factor) or no lot.
+  Prediction: these two terms are the whole loss; "wins a lot it would not have won" is
+  exactly 0. The seller's extra revenue is split the same way: extra paid by myopic
+  bidders, extra paid by equilibrium bidders.
+- **M3 (intervention, by rewind).** Rewind each run to lot `L` and let the myopic bidders
+  use the equilibrium rule from `L` on, `L = 1..5`. Checks: `L = 5` gives the same run
+  (both rules bid the same on the last lot), `L = 1` gives all equilibrium. Prediction:
+  with one myopic bidder at least 70% of the extra revenue is made on lot 1 (extra at
+  `L = 2` divided by extra without any switch), and with five myopic bidders the share is
+  lower.
+
+**E3. Other value distributions.** `F(v) = v^a` for `a` in {0.5, 1, 2, 4} (closed-form
+rules) and Beta(2, 2) (rules solved numerically from Weber's recursion). 0, 1, 3, 5, 7
+or 10 myopic bidders, 2,000 replications.
+
+- **R1.** All equilibrium: slope 0 for every distribution (the interval contains 0). For
+  the power family every lot's mean price matches the exact one (|z| < 4).
+- **R2.** All myopic: prices fall for every distribution. The decline is concave in the
+  number of myopic bidders: `slope(5 myopic) / slope(10 myopic)` lies between 0.6 and 0.85
+  for every distribution (uniform: 0.727).
+- **R3.** In every mixed market, for every distribution, equilibrium bidders earn more than
+  myopic bidders.
+
+**E4. Adaptation by imitation.** Each day fresh values are drawn and the five lots are
+sold. Then every bidder looks at one other bidder picked at random and copies its rule
+with probability `max(0, surplus_other - surplus_own)` (proportional imitation,
+Schlag 1998; surplus lies in [0, 1)). Given one day's surpluses, the expected change in
+the number of myopic bidders `m` is exactly `m (n - m) / (n - 1)` times (mean myopic
+surplus - mean equilibrium surplus), so the drift at every `m` follows from the H3 table.
+
+- **A1.** The simulated mean drift at each `m` agrees with the drift predicted from the
+  first-round H3 table (|z| < 3).
+- **A2.** Starting from 5 myopic bidders (1,000 runs, 60 days), the myopic share falls
+  towards 0 and the price decline disappears with it.
+- **A3.** Starting from 9 myopic bidders and 1 equilibrium bidder (1,000 runs, until one
+  rule has taken over), equilibrium bidding takes over in more than 10% of runs (10% is
+  what a rule with no payoff advantage would get).
+
+**E5. Counterfactual explorer (a tool, not a hypothesis).** The app keeps a tape: a copy of
+the market just before each lot opens. A panel rewinds to any lot, applies one change
+(myopic bidders switch to equilibrium, or a new clock speed) and draws both price paths.
+
 ## What building it taught me about Mesa
 
 - **A Dutch clock fits Mesa's continuous time well.** A `ContinuousState` for the price

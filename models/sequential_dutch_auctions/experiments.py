@@ -43,6 +43,11 @@ def run(config: dict, seed: int) -> SequentialDutchAuction:
     return model
 
 
+def first_round(row: dict) -> dict:
+    """Drop the delay columns added later, so the checksums of the first round stand."""
+    return {k: v for k, v in row.items() if k not in ("bid", "delay")}
+
+
 def write(path: Path, rows: list[dict]) -> str:
     """Write rows as gzipped CSV and return the sha256 of the CSV text.
 
@@ -65,8 +70,8 @@ def main() -> None:
         for seed in range(REPLICATIONS):
             model = run(config, seed)
             key = {**config, "seed": seed}
-            sales += [{**key, **row} for row in model.sale_rows()]
-            bidders += [{**key, **row} for row in model.bidder_rows()]
+            sales += [{**key, **first_round(row)} for row in model.sale_rows()]
+            bidders += [{**key, **first_round(row)} for row in model.bidder_rows()]
         print("done", config)
     sums = {
         name: write(RESULTS / name, rows)
