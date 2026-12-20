@@ -176,7 +176,9 @@ def write_table(df: pd.DataFrame, name: str, title: str) -> None:
         for row in df.itertuples(index=False)
     ]
     (RESULTS / name).write_text(
-        f"# {title}\n\n" + "\n".join(lines) + "\n", encoding="utf-8"
+        f"# {title}\n\n" + "\n".join(lines) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
 
 

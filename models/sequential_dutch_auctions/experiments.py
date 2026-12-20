@@ -73,7 +73,7 @@ def main() -> None:
         for name, rows in (("sales.csv.gz", sales), ("bidders.csv.gz", bidders))
     }
     (RESULTS / "checksums.txt").write_text(
-        "".join(f"{digest}  {name}\n" for name, digest in sums.items())
+        "".join(f"{digest}  {name}\n" for name, digest in sums.items()), newline="\n"
     )
     print(sums)
 
