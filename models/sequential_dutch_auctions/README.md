@@ -25,6 +25,18 @@ bidders. This model answers it by simulation, and it checks itself against exact
 results at both ends of the mix (all equilibrium, all myopic), where theory gives closed
 forms.
 
+For the second round I read in full what I could get. Katok and Kwasnica (2008; I read the
+2002 working-paper version) explain why clock speed changes revenue by bidders' cost of
+time. Hafalir, Kesten, Sherstyuk and Tao (working paper) model time costs in a single
+hybrid Dutch-English auction. van den Berg and van der Klaauw (2007) use the losing bids
+that reach the Aalsmeer flower clock within a second of the winning one, and take 0.2 s
+as a conservative reaction time. Mezzetti (2011) explains falling prices by aversion to
+price risk. In none of them did I find reaction delays as a cause of revenue loss,
+efficiency loss and falling prices in sequential sales. For Guerci, Kirman and Moulet
+(2014) I could read only the abstract (the open copy sits behind a bot check), so I
+cannot rule out that it covers parts of E2 or E4. Imitation itself is standard
+(Schlag 1998).
+
 ## The model
 
 - `n` bidders, `k < n` identical lots. Each bidder wants one lot and has a private value
@@ -43,16 +55,34 @@ forms.
 
 On the last lot `m = n - k + 1`, so equilibrium and myopic bid the same.
 
-**Mesa features used.** The clock price is a `ContinuousState` with a falling rate, and
-the sale is a `Threshold` on it whose limit is the highest bid (an `Observable`). Mesa
-works out when the price will reach the highest bid and schedules the sale as one event
-at that exact time, so nothing ticks while the clock runs. The next lot is a scheduled
-event too (`schedule_event(after=gap)`). The interactive app uses `SolaraViz`.
+Second-round additions (all off by default, so the first-round runs are unchanged):
+
+- **Reaction delays.** Bidder `i` has a fixed delay `d_i`. It decides when the clock
+  reaches its stop price `b`, but its press reaches the clock `d_i` later, when the clock
+  shows `b - s * d_i` (`s` is the clock speed). The first press to arrive buys the lot at
+  that price. Bidders do not correct for their delay.
+- **Other value distributions** (`valuations.py`). For `F(v) = v^a` both rules have
+  closed forms; for any other `F` (here Beta(2, 2)) the equilibrium is solved on a grid
+  from Weber's recursion `h_l(x) = E[h_(l+1)(Y) | Y < x]`, where `Y` is the highest of the
+  `n - l` rival values left (Krishna 2010, ch. 15), and the myopic bid is `E[Y | Y < x]`.
+- **A tape for rewinding** (`record=True`): a copy of the market just before each lot
+  opens. `model.rewind(lot, change)` resumes a copy from there after `change` has been
+  applied to it, so a counterfactual changes one thing and keeps the same values and
+  delays.
+
+**Mesa features used.** The clock price is a `ContinuousState` with a falling rate. Each
+decision is a `Threshold` crossing on it: the limit (an `Observable`) is the highest stop
+price the clock has not reached yet, and when the clock reaches it the model moves the
+limit down to the next one, which makes Mesa schedule the next crossing. Each press is
+one event scheduled `d_i` later (`schedule_event(after=d_i)`). So a sale happens at its
+exact time and does not wait for a time step. The next lot is a scheduled event too, and
+the interactive app uses `SolaraViz`.
 
 Because bidders fix their stop price when a lot opens, this Dutch auction is a sealed
-first-price auction in disguise, a textbook equivalence. The tests use that: the clock
-must give exactly the ledger that a plain "highest bid wins" calculation gives, at
-exactly the time `(1 - price) / speed` after the lot opened.
+first-price auction in disguise, a textbook equivalence; with delays it is a sealed
+auction with bids `b - s * d`. The tests use that: the clock must give exactly the ledger
+that a plain "highest effective bid wins" calculation gives, at exactly the time
+`(1 - b) / s + d` after the lot opened.
 
 ## Exact results at the two ends
 
@@ -176,8 +206,8 @@ with the same values:
 So the falling prices are a transfer from bidders to the seller, not a loss of value.
 The myopic bidders pay most of it: each keeps 0.043 instead of 0.136. But equilibrium
 bidders pay too, even though their own rule never changes: each keeps 0.105 instead of
-0.136 (-23%). I have not yet separated why (fewer lots won, or lots won later, when the
-equilibrium rule bids a larger share of value).
+0.136 (-23%). Round one did not say why; E2 in the second round does: 91% of it is from
+winning later lots, where the equilibrium rule bids a larger share of value.
 
 ## Second round
 
@@ -261,6 +291,134 @@ surplus - mean equilibrium surplus), so the drift at every `m` follows from the 
 the market just before each lot opens. A panel rewinds to any lot, applies one change
 (myopic bidders switch to equilibrium, or a new clock speed) and draws both price paths.
 
+### Results (second round)
+
+Every number below is copied from a table in `results/` (`e1_*.md` to `e4_*.md`);
+figures 4 to 7 are in `figures/`.
+
+#### E1: reaction delays (D1 holds, D2 holds, D3 answered)
+
+All equilibrium bidders, 10,000 runs per speed, mean delay `d = 0.2`:
+
+| speed s | revenue loss | loss / (k s d) | efficiency loss | runs where other bidders win | slope x (n+1) |
+|---|---|---|---|---|---|
+| 0.01 | 0.0100 | 1.000 | 2.8e-06 | 0.008 | -0.003 [-0.010, 0.003] |
+| 0.1 | 0.0987 | 0.987 | 2.8e-04 | 0.079 | -0.006 [-0.012, 0.001] |
+| 0.5 | 0.4679 | 0.936 | 7.2e-03 | 0.357 | -0.059 [-0.065, -0.052] |
+| 2 | 1.5072 | 0.754 | 1.0e-01 | 0.870 | -0.445 [-0.452, -0.438] |
+
+- **D1 holds.** At slow clocks the seller loses `k s d` (ratio 1.000 at `s = 0.01`): each
+  winner pays its stop price minus what the clock fell while it reacted. At fast clocks
+  the loss is smaller than that, because the first press tends to come from a fast bidder:
+  the mean delay of the winner of lot 1 is 0.198 at `s = 0.01` and 0.061 at `s = 2`.
+- **D2 holds.** Doubling the speed from 0.01 to 0.02 doubles the revenue loss
+  (2.00 [2.00, 2.00]) and multiplies the efficiency loss by 4.06 [3.13, 5.36], inside the predicted 3
+  to 5. The interval is wide and its top end passes 5, because only 0.8% of runs lose any
+  efficiency at `s = 0.01`. The square law holds far beyond the smallest speeds: the
+  efficiency loss grows 3.9 to 4.1 times for each doubling up to `s = 0.2`, and 6.4 times
+  from 0.2 to 0.5, where the square law says 6.25 (figure 4). At `s = 0.05` delays cost
+  the seller 2.2% of revenue (0.0497 of 2.273) and cost efficiency 0.007%. To first order,
+  a reaction delay moves money from the seller to the bidders and wastes almost nothing.
+- **D3: delays alone make prices fall.** With every bidder playing equilibrium, the
+  slope is 0 at slow clocks and -0.445 (in units where all myopic is -1) at `s = 2`. The
+  exact split says why. Delay part: fast bidders win the early lots and leave, so later
+  lots are bought by slower bidders, who lose more to the falling clock (at `s = 0.5` the
+  winner's mean delay rises from 0.118 on lot 1 to 0.212 on lot 5; delay part -0.122).
+  Bid part, the other way (+0.063): the slower high-value bidders who were passed over
+  win later lots, where equilibrium bid factors are higher. The delay part wins. This is a
+  second route to declining prices: nobody departs from equilibrium bidding, the clock
+  just sorts bidders by speed.
+- With 5 myopic bidders the two routes add up: the slope goes from -0.727 at slow clocks
+  to -1.002 at `s = 2` (`e1_delays_half_myopic.md`).
+
+Scale check, a rough guess and not a measurement: van den Berg and van der Klaauw (2007)
+report 3 to 4 seconds per transaction at Aalsmeer and use 0.2 s as reaction time. If a
+clock covers about half its range in about two seconds, `s d` is about 0.05, between the
+`s = 0.2` and `s = 0.5` rows. Real bidders also know their usual delay and press early;
+only the part they cannot predict acts like `d` here, so these rows are an upper bound.
+
+#### E2: what moves the price (M1 holds up to lot 4, M2 holds, M3 holds)
+
+- **M1.** The share of lots won by myopic bidders falls: with 5 myopic bidders it is
+  0.974, 0.772, 0.413, 0.224, 0.235 on lots 1 to 5. It stops falling after lot 4,
+  because on the last lot both rules bid the same; the prediction "falls from lot to lot"
+  is true only up to lot 4. The shift-share split (`e2_composition.md`) shows the
+  decline changes nature with the mix. With 1 myopic bidder, 66% of it is *who wins*
+  (-0.149 of -0.226): the myopic bidder takes lot 1 in 49.9% of runs and pays 0.672, an
+  equilibrium winner of lot 1 pays 0.454. With 9 myopic bidders, 93% is *how much* each
+  type pays (-0.891 of -0.960).
+- **M2 holds exactly.** In all 6,000 markets no equilibrium bidder won a lot it would not
+  have won, and none won earlier. This is a theorem, not luck: an equilibrium bidder with
+  the `r`-th highest value wins lot `r` when everybody plays equilibrium. To win an
+  earlier lot `j < r` in a mixed market, it would have to outbid the `r - 1` bidders with
+  higher values, but each of them bids more on lot `j` (an equilibrium rival because the
+  rule rises with value, a myopic one because a myopic bid is never below the equilibrium
+  bid), so all of them must already have won, and only `j - 1` lots were sold before `j`.
+  The same argument rules out winning when it would not have won (`r > k`). It needs
+  bids that follow values, so it holds without delays, as in E2; with delays a fast bidder
+  can jump ahead. With 5 myopic bidders an equilibrium bidder loses
+  0.0312 [0.0300, 0.0324] of surplus (the 23% drop of round one): 0.0285 (91%) because it
+  wins a *later* lot, only 0.0027 because it wins none. Its own bid on a lot does not
+  depend on anyone, but the equilibrium bid factor `(n - k) / (n - l + 1)` rises with
+  the lot number, so being pushed back costs it. The seller's extra 0.619 is paid 0.528
+  (85%) by myopic bidders and 0.091 (15%) by equilibrium bidders.
+- **M3 holds.** The checks pass in all 6,000 markets: switching at lot 5 reproduces the
+  run, switching at lot 1 reproduces all equilibrium. With 1 myopic bidder 95.6% of the
+  extra revenue is made on lot 1 (predicted at least 70%); with 5, 53.9%; with 9, 41.6%.
+  Once the myopic bidders switch, prices fall back to the equilibrium level almost at
+  once (5 myopic, switch at lot 2: 0.751, then 0.477, 0.465, 0.459, 0.455). The extra is
+  made by overbidding while it happens; the market it leaves behind carries little of it
+  forward.
+
+**So, the mechanism in one paragraph.** A myopic bidder bids more on early lots, wins
+them and leaves. That alone tilts prices (who wins), and it pushes equilibrium bidders to
+later lots, where their own rule makes them pay a larger share of their value. The seller
+gains from both. Myopic bidders pay most of it; equilibrium bidders pay by waiting, not by
+losing lots.
+
+#### E3: other value distributions (R1, R2, R3 hold)
+
+- **R1.** All equilibrium: every slope interval contains 0. For the power family every
+  lot's mean price matches the exact value, max |z| 0.65 (as in H1, the two rules scale
+  the same order statistics, so these are 5 independent checks per distribution).
+- **R2.** All myopic, prices fall under every distribution, by very different amounts:
+  slope x (n+1) from -1.250 (`v^0.5`) to -0.374 (`v^4`). Yet the *share* of that decline
+  reached with a given number of myopic bidders is almost the same: half myopic gives
+  0.703 to 0.750 (predicted 0.6 to 0.85), one myopic bidder 0.208 to 0.244, and the curve
+  is concave in all five (figure 6). I do not have a derivation of why.
+- **R3.** Equilibrium bidders earn more in every mix and distribution; the smallest gap is
+  0.0201 [0.0190, 0.0213] (`v^4`, 7 myopic).
+
+Values for the five distributions are transforms of the same uniform draws, so the
+comparison is paired across distributions too.
+
+#### E4: imitation (A1, A2, A3 hold)
+
+- **A1.** The observed mean daily change in the number of myopic bidders matches the
+  drift predicted from the round-one H3 table at every `m` (|z| at most 1.06), from 13,302
+  days at `m = 9` to 5,435 at `m = 7`. Two separate experiments agree through an exact
+  identity.
+- **A2.** From 5 myopic bidders, the mean falls to 2.02 by day 20 and 0.29 by day 59, when
+  88.7% of populations have none left. The decline goes with them: slope x (n+1) from
+  -0.726 on day 0 to -0.045 on day 59 (figure 7).
+- **A3.** From one equilibrium bidder among nine myopic ones, equilibrium bidding takes
+  over in 64.2% [61.2%, 67.1%] of populations, against 10% for a rule with no payoff
+  advantage (median 47 days). This is not a risky prediction: the drift is negative at
+  every `m`, so optional stopping already guarantees at least 10%. The informative part
+  is the other 35.8%: a lone equilibrium bidder often copies a myopic bidder who happened
+  to earn more that day, and the worse rule takes over.
+
+#### What the rewind tool adds
+
+The tape is the same idea as my snapshot-replay prototype for Mesa, cut down to what this
+model needs: a copy of the market before each lot, and resume from any copy. Restoring a
+model from a snapshot is not part of Mesa, so the tape uses `copy.deepcopy`, which works on
+Mesa main today (pickle would need mesa#4907). Tests check that resuming without a change
+replays every sale exactly, and that a change at lot `L` leaves lots before `L` alone. M3 is
+run with it, and the app has a panel that rewinds the market on screen to any lot, applies
+one change (myopic bidders switch to equilibrium, a slower clock, or no delays) and draws
+both price paths.
+
 ## What building it taught me about Mesa
 
 - **A Dutch clock fits Mesa's continuous time well.** A `ContinuousState` for the price
@@ -280,40 +438,79 @@ the market just before each lot opens. A panel rewinds to any lot, applies one c
   is discussed in mesa#4336.
 - **SolaraViz steps one time unit at a time.** The app shows the continuous clock in
   steps, so the speed slider reads as "price per step".
+- **One `Threshold` can watch a queue of decisions.** Moving its `Observable` limit makes
+  Mesa schedule the next crossing, so the clock walks down the stop prices one by one.
+  One catch: Mesa skips a crossing at zero distance (the state already sits at the
+  limit), so equal stop prices have to be handled inside the callback, which is why
+  `decide` takes all bidders at the reached price at once.
+- **Mesa holds event callbacks weakly.** `schedule_event(functools.partial(...))` is
+  refused ("function must be alive at Event creation"), and if the last reference goes
+  away before the event runs, the event does nothing and only warns. The clock keeps a
+  reference to every press it schedules.
+- **A slow clock costs empty steps.** Mesa's default step event still fires every time
+  unit, so a lot at speed 1e-7 means ten million empty steps. I found this through a test
+  that never finished.
+- **A deep copy taken inside an event resumes exactly.** The tape copies the model while
+  `open_lot` is running; every rewind without a change replays all sales exactly
+  (tested on every lot, with and without delays).
 
 ## Limitations
 
-- Values are independent and uniform on [0, 1]. The closed forms depend on that.
-- Bidders do not learn. An equilibrium bidder keeps Weber's rule even in a mixed market,
-  where it is no longer a best response. The results describe these fixed rules, not
-  what bidders would end up doing. Learning bidders are what Guerci, Kirman and Moulet
-  (2014) study.
+- Values are independent. Closed forms exist for the power family only; for Beta(2, 2)
+  the rules come from a grid (error at most 1.2e-5 where it can be checked).
+- An equilibrium bidder keeps Weber's rule even in a mixed market or with delays, where it
+  is no longer a best response. The adaptation in E4 copies whole rules from other
+  bidders; nobody learns bid levels. Individual learning is what Guerci, Kirman and
+  Moulet (2014) study.
+- Delays are fixed per bidder and bidders do not correct for them, so E1 is an upper
+  bound: a bidder who knew its delay would press earlier. The fastest clocks in E1
+  (`s` of 1 and 2) are far faster than any real clock relative to reaction time; they show
+  the mechanism, not a market.
 - Other explanations of the anomaly are not modelled: risk aversion (McAfee and Vincent
   1993), the buyer's option to take more units at the same price (van den Berg, van Ours
   and Pradhan 2001), budgets, or demand for more than one lot.
-- A bidder fixes its stop price when a lot opens, so the clock is equivalent to a sealed
-  first-price auction and its speed changes the timing but not the outcome (this is
-  tested). Real clocks have reaction times, which this model leaves out.
+- A bidder fixes its stop price when a lot opens. Without delays the clock is a sealed
+  first-price auction and its speed changes only the timing (tested); with delays it is a
+  sealed auction with bids `b - s d` (tested).
 - The model is not fitted to data.
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
-pytest                    # mechanics, theory and the equilibrium check, about 20 s
-python experiments.py     # about 1.5 minutes; writes results/*.csv.gz (not in git)
-python analysis.py        # about 1.5 minutes; tables in results/, figures in figures/
-solara run app.py         # the interactive clock
+pytest                    # about 1.5 minutes
+python experiments.py     # round one, about 1.5 minutes; results/*.csv.gz (not in git)
+python analysis.py        # round one, about 1.5 minutes; tables and figures 1-3
+python study_delays.py         # E1, tables e1_*.md and figure 4
+python study_mechanism.py      # E2, tables e2_*.md and figure 5
+python study_distributions.py  # E3, tables e3_*.md and figure 6
+python adaptation.py           # E4, tables e4_*.md and figure 7
+solara run app.py         # the interactive clock and the rewind panel
 ```
+
+The four studies took 4 to 8 minutes each when run at the same time on one laptop.
 
 ## References
 
 - Ashenfelter, O. (1989). How auctions work for wine and art. *Journal of Economic
   Perspectives* 3(3), 23-36.
+- Hafalir, I., Kesten, O., Sherstyuk, K. and Tao, C. When speed is of essence:
+  perishable goods auctions. Working paper.
+- Katok, E. and Kwasnica, A. M. (2008). Time is money: the effect of clock speed on
+  seller's revenue in Dutch auctions. *Experimental Economics* 11(4), 344-357.
+- Krishna, V. (2010). *Auction Theory*, 2nd edition, chapter 15. Academic Press.
+- Mezzetti, C. (2011). Sequential auctions with informational externalities and aversion
+  to price risk: decreasing and increasing price sequences. *Economic Journal* 121(555),
+  990-1016.
+- Schlag, K. H. (1998). Why imitate, and if so, how? A boundedly rational approach to
+  multi-armed bandits. *Journal of Economic Theory* 78(1), 130-156.
 - Guerci, E., Kirman, A. and Moulet, S. (2014). Learning to bid in sequential Dutch
   auctions. *Journal of Economic Dynamics and Control* 48, 374-393.
 - McAfee, R. P. and Vincent, D. (1993). The declining price anomaly. *Journal of Economic
   Theory* 60(1), 191-212.
+- van den Berg, G. J. and van der Klaauw, B. (2007). If winning isn't everything, why do
+  they keep score? A structural empirical analysis of Dutch flower auctions. Tinbergen
+  Institute Discussion Paper 2007-041/3.
 - van den Berg, G. J., van Ours, J. C. and Pradhan, M. P. (2001). The declining price
   anomaly in Dutch rose auctions. *American Economic Review* 91(4), 1055-1062.
 - Weber, R. J. (1983). Multiple-object auctions. In Engelbrecht-Wiggans, R., Shubik, M.

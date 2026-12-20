@@ -8,7 +8,7 @@ Why I am here: [motivation.md](motivation.md).
 
 | model | question | Mesa features |
 |---|---|---|
-| [Sequential Dutch auctions](models/sequential_dutch_auctions/) | When identical lots are sold one after another and some bidders are myopic, how fast do prices fall, and who pays for it? | `ContinuousState`, `Threshold`, `Observable`, event scheduling, `SolaraViz` |
+| [Sequential Dutch auctions](models/sequential_dutch_auctions/) | When identical lots are sold one after another and some bidders are myopic, how fast do prices fall, and who pays for it? Second round: why prices fall, what reaction delays change, other value distributions, and bidders who imitate. | `ContinuousState`, `Threshold` with a moving `Observable` limit, event scheduling, deep-copy rewind, `SolaraViz` |
 
 Each model folder has its own README with the question, the exact theory it is checked
 against, an analysis plan committed before the runs, the results, and what building it

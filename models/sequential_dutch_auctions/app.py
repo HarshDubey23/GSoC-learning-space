@@ -3,11 +3,15 @@
     solara run app.py
 
 Each step moves time on by one unit. Left: the bidders still in the market, each with
-its value (light bar) and the price at which it will stop the clock (dot, coloured by
-rule); the black line is the clock, falling. When it reaches the highest dot, that
-bidder buys the lot. Right: the price of every lot sold so far, against the exact
-expected path of an all-equilibrium and an all-myopic market of the same size.
+its value (light bar) and the price at which it decides to buy (dot, coloured by rule);
+the black line is the clock, falling. With reaction delays a bidder's press lands lower,
+at the cross: the first cross the clock reaches buys the lot. Middle: the price of every
+lot sold so far, against the exact expected path of an all-equilibrium and an
+all-myopic market of the same size. Right: rewind this market to a lot, change one
+thing, and replay it from there.
 """
+
+import copy
 
 import solara
 from matplotlib.figure import Figure
@@ -30,13 +34,21 @@ class LiveAuction(SequentialDutchAuction):
         n_myopic=3,
         n_truthful=0,
         clock_speed=0.05,
+        mean_delay=0.0,
         rng=None,
     ):
         n_lots = max(1, min(n_lots, n_bidders - 1))
         n_myopic = min(n_myopic, n_bidders)
         n_truthful = min(n_truthful, n_bidders - n_myopic)
         super().__init__(
-            n_bidders, n_lots, n_myopic, n_truthful, clock_speed=clock_speed, rng=rng
+            n_bidders,
+            n_lots,
+            n_myopic,
+            n_truthful,
+            clock_speed=clock_speed,
+            mean_delay=mean_delay,
+            record=True,
+            rng=rng,
         )
 
 
@@ -51,6 +63,10 @@ def ClockView(model):
     ax.bar(x, [b.value for b in left], color="#dddddd", label="value")
     for i, b in enumerate(left):
         ax.plot(i, clock.bids[b], "o", color=COLORS[b.strategy], ms=8)
+        if (
+            b.delay > 0
+        ):  # where the press lands: bid minus what the clock falls meanwhile
+            ax.plot(i, clock.bids[b] - clock.speed * b.delay, "x", color="black", ms=6)
     for rule, color in COLORS.items():  # legend entries
         ax.plot([], [], "o", color=color, label=f"{rule} stop price")
     ax.axhline(clock.reading(), color="black", lw=2, label="clock")
@@ -100,6 +116,82 @@ def PricePath(model):
     solara.FigureMatplotlib(fig)
 
 
+def _to_equilibrium(model):
+    for bidder in model.bidders:
+        if bidder.strategy == "myopic":
+            bidder.strategy = "equilibrium"
+
+
+def _no_delays(model):
+    for bidder in model.bidders:
+        bidder.delay = 0.0
+
+
+def _slower(model):
+    model.clock_speed /= 2
+
+
+CHANGES = {
+    "myopic bidders use the equilibrium rule": _to_equilibrium,
+    "the clock runs half as fast": _slower,
+    "nobody has a reaction delay": _no_delays,
+}
+
+
+@solara.component
+def Counterfactual(model):
+    """Finish a copy of this market, rewind it to a lot, change one thing, replay."""
+    update_counter.get()
+    lot, set_lot = solara.use_state(1)
+    change, set_change = solara.use_state(next(iter(CHANGES)))
+    lot = min(lot, model.n_lots)
+    finished = copy.deepcopy(model)  # the live market is never touched
+    finished.run_to_end()
+    replay = finished.rewind(lot, CHANGES[change])
+
+    def revenue(m):
+        return sum(s.price for s in m.sales)
+
+    def surplus(m):
+        return sum(b.surplus for b in m.bidders)
+
+    lots = range(1, model.n_lots + 1)
+    fig = Figure(figsize=(5, 4))
+    ax = fig.subplots()
+    ax.plot(
+        lots, [s.price for s in finished.sales], "o-", color="black", label="as run"
+    )
+    ax.plot(
+        lots, [s.price for s in replay.sales], "s--", color="#f4a259", label="replayed"
+    )
+    ax.axvline(lot - 0.5, color="#f4a259", lw=0.8)
+    ax.set(
+        xlim=(0.5, model.n_lots + 0.5),
+        ylim=(0, START_PRICE),
+        xticks=list(lots),
+        xlabel="lot",
+        ylabel="price paid",
+        title=f"Rewind to lot {lot}: {change}",
+    )
+    ax.legend(fontsize=8, frameon=False)
+    moved = [
+        b.unique_id
+        for a, b in zip(finished.bidders, replay.bidders)
+        if a.lot_won != b.lot_won
+    ]
+    with solara.Column():
+        solara.SliderInt(
+            "rewind to lot", value=lot, on_value=set_lot, min=1, max=model.n_lots
+        )
+        solara.Select("change", value=change, values=list(CHANGES), on_value=set_change)
+        solara.FigureMatplotlib(fig)
+        solara.Markdown(
+            f"Seller: {revenue(finished):.3f} -> {revenue(replay):.3f}. "
+            f"Bidders: {surplus(finished):.3f} -> {surplus(replay):.3f}. "
+            f"Bidders who won a different lot or none: {moved or 'none'}."
+        )
+
+
 model_params = {
     "n_bidders": {
         "type": "SliderInt",
@@ -127,15 +219,23 @@ model_params = {
         "type": "SliderFloat",
         "value": 0.05,
         "min": 0.01,
-        "max": 0.2,
+        "max": 0.5,
         "step": 0.01,
         "label": "clock speed (price per step)",
+    },
+    "mean_delay": {
+        "type": "SliderFloat",
+        "value": 0.0,
+        "min": 0.0,
+        "max": 0.5,
+        "step": 0.05,
+        "label": "mean reaction delay (steps)",
     },
 }
 
 page = SolaraViz(
     LiveAuction(),
-    components=[ClockView, PricePath],
+    components=[ClockView, PricePath, Counterfactual],
     model_params=model_params,
     name="Sequential Dutch auctions",
 )

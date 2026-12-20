@@ -71,6 +71,22 @@ def test_speed_decides_the_winner_in_a_hand_worked_case():
     assert fast.sales[0].price == pytest.approx(0.58)
 
 
+def test_tied_stop_prices_both_press_and_the_faster_one_wins():
+    """Both bidders decide at the same moment, so the one with the shorter delay buys."""
+    model = run(
+        n_bidders=3,
+        n_lots=2,
+        n_truthful=3,
+        values=[0.5, 0.5, 0.1],
+        delays=[0.3, 0.1, 0.0],
+        clock_speed=0.2,
+    )
+    first, second = model.sales
+    assert first.winner == model.bidders[1].unique_id
+    assert first.price == pytest.approx(0.5 - 0.2 * 0.1)
+    assert second.winner == model.bidders[0].unique_id
+
+
 @pytest.mark.parametrize("seed", range(40))
 def test_one_lot_revenue_loss_is_bounded_by_the_top_bidders_delay(seed):
     """With one lot, price = max(b_i - s d_i), which lies in [b_top - s d_top, b_top]."""
