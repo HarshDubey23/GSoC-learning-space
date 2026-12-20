@@ -1,102 +1,51 @@
-# Sequential Dutch auctions: who pays when prices fall?
+# Sequential Dutch auctions
 
-Identical lots sold one after another often get cheaper: the *declining price anomaly*
-(Ashenfelter 1989; van den Berg, van Ours and Pradhan 2001). Theory says it should not
-happen: if every bidder plays the equilibrium, the expected price is the same for every
-lot (Weber 1983). This model asks what breaks that. If some bidders are **myopic** (they
-bid as if each lot were the last), how fast do prices fall, who pays, and why? And what
-changes when the clock runs in continuous time and bidders take time to react?
+**Can a bidder win by deciding later?** A decides at 0.60, but takes
+0.5 seconds to react. B acts immediately at 0.58. If the price falls by
+0.05 per second, A's press would land at 0.575. B gets there first.
+At 0.03 per second A wins. [Run the worked example](tests/test_delays.py).
 
-The full plan, every result against its prediction, the Mesa lessons, the limitations and
-the references are in [RESEARCH.md](RESEARCH.md).
+With five identical lots the effect carries over. Each winner leaves,
+so a change in timing can change who competes in every later sale.
 
-## Interactive demo
+## Try it
 
-![The app: the clock for lot 3, the prices paid so far, and the rewind panel](figures/app.jpg)
+Run these commands here with Python 3.13, Git and an active virtual environment.
 
 ```bash
-solara run app.py
+python -m pip install -r requirements.txt
+python -m solara run app.py
 ```
 
-- **Clock** (top left): the price falls continuously; dots are each bidder's stop price,
-  coloured by rule. With reaction delays, a cross marks the price the press lands at.
-- **This run** (top right): price of each lot, against the exact expectations for all
-  equilibrium and all myopic markets.
-- **Rewind** (bottom): replays the market from any lot after one change (myopic bidders
-  switch to equilibrium, no reaction delays, or a slower clock) and draws both price
-  paths. Lots before the rewind point stay identical.
+![Earlier demo showing the auction clock, price history and a rewind from lot three](figures/app.jpg)
 
-## Model
+1. Set **myopic** to 0, **clock speed** to 0.5 and **mean reaction delay** to 0.2. Reset the model.
+2. Follow the clock. A dot marks a decision and a cross marks where the press would land. The dashed price paths are expectations without delays.
+3. Rewind to lot 3 and choose **Compensate for delay**. The first two sales stay fixed. Compare with **Remove delays** from the same lot.
+4. Try speed 2. A bidder can press at opening, but cannot press before it. Now those two replays can diverge.
 
-`n` bidders with private values want one of `k < n` identical lots. Each lot has a Dutch
-clock that starts at 1 and falls at speed `s`. A bidder decides when the clock reaches its
-stop price `b`, and its press lands `d` later, at price `b - s d`. The first press buys
-the lot, the winner leaves, and the next lot opens after a short gap. Rules: equilibrium
-(Weber), myopic (one-shot first-price bid), truthful.
+## What changed the price?
 
-Mesa features: the clock is a `ContinuousState`; one `Threshold`, whose `Observable` limit
-moves down the queue of stop prices, fires each decision at its exact time; presses and
-the next lot are scheduled events. The rewind tape is a deep copy of the model before each
-lot.
+| Experiment | Observation |
+| --- | --- |
+| [Change the rule](results/mixtures_n10_k5.md) | With 10 bidders and 5 lots, switching 5 bidders to the one-shot rule raised mean seller revenue from 2.273 to 2.892. |
+| [Change the timing](results/timing.md) | At speed 0.5, pressing early recovered the entire mean loss of 0.46649. At speed 2, a loss of 0.23172 remained. |
+| [Compare with rose auctions](results/roses.md) | The mixed market came closer on later price changes but predicted far too many declines between sales 1 and 2. |
 
-## Results
-
-All with `n = 10`, `k = 5`, 1,000 to 10,000 seeded runs per setting, 95% intervals.
-
-![Mean price path for different mixes of bidders](figures/2_price_paths.png)
-
-1. **The model matches exact theory.** All equilibrium: flat prices, `5/11` per lot. All
-   myopic: prices fall by `1/11` per lot. Largest |z| over 15 lot-by-rule cells: 0.60.
-2. **A few myopic bidders make most of the decline.** One myopic bidder in ten gives 23%
-   of the full decline, half of them give 73%.
-3. **Who pays.** With 5 myopic bidders the seller earns 0.619 more; myopic bidders pay 85%
-   of it, equilibrium bidders 15%.
-4. **Why prices fall.** Myopic bidders win early and leave; equilibrium bidders are pushed
-   to later lots, where their own rule bids a larger share of value. In every simulated
-   market no equilibrium bidder ever won earlier or won a lot it would not have won, and
-   this follows from a short proof. 91% of their loss comes from waiting.
-5. **Reaction delays.** A delay moves money from seller to bidders and wastes almost
-   nothing: revenue loss is about `k s d` (first order), efficiency loss grows with `s^2`
-   (4.06 times when `s` doubles). At fast clocks fast bidders win first and leave, so
-   prices fall even when everyone plays equilibrium.
-6. **Other value distributions.** Under five distributions the size of the decline differs
-   3.3 times, but the share made by half myopic bidders stays between 0.70 and 0.75.
-7. **Imitation.** If bidders copy better-earning bidders, the myopic rule dies out
-   (88.7% of markets have none left after 59 days) and the decline goes with it.
-
-Figures 1 to 7 in [figures/](figures/) and every table in [results/](results/).
-
-## How it is checked
-
-- 594 tests: the clock against a no-clock ledger to 1e-9, rewind replays exactly, solvers
-  against closed forms, a deviation test that equilibrium bids cannot be improved.
-- Mutation testing: 25 injected bugs over two rounds, all caught.
-- The analysis plans were committed before the runs ([RESEARCH.md](RESEARCH.md#analysis-plan)).
+The timing study also lets one bidder optimize expected surplus against
+nine delayed rivals in a single sale. The multi-lot experiment uses a
+simpler rule that compensates for a known delay. [Assumptions and evidence](FINDINGS.md).
 
 ## Reproduce
 
 ```bash
-pip install -r requirements.txt   # Mesa is pinned to main 66b8c18
-pytest                            # about 1.5 minutes
-python experiments.py             # round one data; matches results/checksums.txt
-python analysis.py                # tables and figures 1-3
-python study_delays.py            # E1 reaction delays, figure 4
-python study_mechanism.py         # E2 why prices fall, figure 5
-python study_distributions.py     # E3 other distributions, figure 6
-python adaptation.py              # E4 imitation, figure 7
+python -m pytest -q
+python study_timing.py
+python study_roses.py
 ```
 
-Each study takes a few minutes on a laptop. Seeds are fixed, so the tables come out the
-same.
-
-## Files
-
-| file | what |
-|---|---|
-| `model.py` | bidders, the clock, the market, the rewind tape |
-| `strategies.py`, `valuations.py` | bidding rules; value distributions and their equilibria |
-| `theory.py` | exact expectations used in tests and plots |
-| `experiments.py`, `analysis.py` | round one |
-| `study_*.py`, `adaptation.py` | round two |
-| `app.py` | the interactive demo |
-| `RESEARCH.md` | plan, full results, Mesa lessons, limitations, references |
+The two studies regenerate their [result tables](results/) independently.
+The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
+reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
+give the checks behind them. Mesa is pinned to [66b8c18](https://github.com/mesa/mesa/commit/66b8c1801f6a998b332756b6ec23c5c24dd84ff9).
+One pickle test is an expected failure on that revision. Rewind uses in-memory copies.

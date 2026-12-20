@@ -1,0 +1,135 @@
+# Can bidders undo a reaction delay?
+
+If every bidder knows exactly how long a press will take, the most useful
+comparison is with the same bidders facing no delay at all. This extension
+uses two experiments. One changes every bidder's timing across five lots.
+The other lets one bidder optimize against a fixed population in a single
+auction. Both are exploratory follow-ups to [E1](RESEARCH.md).
+
+## When pressing earlier works
+
+Take a target price of 0.60, a speed of 0.5 and a delay of 0.2. A press
+at 0.70 lands at 0.60. A target of 0.95 would require pressing at 1.05.
+The clock opens at 1, so even the earliest possible press lands at 0.90.
+
+For each seed from 0 through 1,999, [study_timing.py](study_timing.py)
+draws ten independent uniform values and runs five sales with the Weber
+rule. Delays are independent uniform draws on [0, 0.4], fixed across lots.
+The same values appear in all three runs. The two delayed runs also share
+the same delays. Only the timing policy changes.
+
+| Speed | Mean revenue loss ignoring delay | Mean loss pressing early | Markets with a changed winner sequence after compensation |
+| --- | ---: | ---: | ---: |
+| 0.2 | 0.19421 | 0 | 0% |
+| 0.5 | 0.46649 | 0 | 0% |
+| 1.0 | 0.87482 | 0.00057 | 0.50% |
+| 2.0 | 1.50174 | 0.23172 | 70.85% |
+
+The losses use the zero-delay market as the reference. The paired
+[95% intervals](results/timing.md) describe simulation uncertainty.
+At speed 1, 2.65% of markets hit the opening limit, although only
+0.50% changed winner order. A losing bidder can hit the limit too.
+
+The recovery at speed 0.2 follows from a bound. The largest bid factor
+is 5/6 and the maximum advance is 0.08, so every decision fits. At
+speed 0.5 the simple bound exceeds 1. The zero observed loss there is a
+sample result. It does not guarantee recovery on a new set of draws.
+
+## When the other bidders still react late
+
+With a single lot, one bidder knows its own delay and the distribution
+of the other nine delays. Rivals keep the ordinary uniform first-price
+bid. The bidder chooses a landing price to maximize its expected surplus.
+It cannot look at the rivals' realized values or delays. See the
+[optimization](DERIVATIONS.md#one-strategic-bidder) and [code](strategies.py).
+
+At speed 0.5, the mean gain per auction was **0.00411** over ignoring delay
+and **0.00254** over just pressing early. The second comparison matters.
+Knowing how late rivals tend to be changes what price is worth targeting.
+Individual draws can still produce a loss. The intervals and all four speeds
+are in the [one-lot table](results/timing.md).
+
+```python
+from model import SequentialDutchAuction
+
+game = SequentialDutchAuction(
+    n_lots=1, timing="best_response", clock_speed=0.5, mean_delay=0.2, rng=42
+)
+game.run_to_end()
+print(game.sales[0], game.bidders[0].surplus)
+```
+
+This is a unilateral best response. If rivals optimize too, the assumed
+distribution changes. With several lots, the value of waiting also changes.
+Neither experiment solves that dynamic game.
+
+## What the rose auctions rule out
+
+The external benchmark is Table 2 of van den Berg, van Ours and Pradhan,
+[Declining prices in the sequential Dutch flower auction of roses](https://research.vu.nl/ws/files/1096150/19990040.pdf)
+(1999, research memorandum 1999-40, printed p. 27). The table reports
+7,058 **adjacent price comparisons** at Aalsmeer. One auction can contribute
+several comparisons. It gives aggregate directions, without the individual
+bids or timestamps needed to estimate a latency distribution.
+
+[study_roses.py](study_roses.py) keeps the six reported counts and rounded
+percentages with the analysis. A row summing to 101 is divided by 101.
+The paper's transaction corresponds to one model sale. I condition on the
+observed number of transactions, taking successive count differences to
+obtain sequence lengths and treating the final group as seven sales.
+That gives 3,777 sequences per repeat. I simulate 24 repeats per scenario
+with seed 20261220. The [tests](tests/test_timing.py) compare the batched
+calculation to Mesa for each length from two to seven.
+
+**First check.** Between sales 1 and 2, 20% of observed prices stayed
+the same. A continuous zero-delay model with independent values produces
+ties with probability zero. To measure how much rounding alone could
+explain, I round recorded prices to the nearest multiple of a tick.
+That leaves every decision and winner unchanged. I choose the tick from
+0 to 0.100 in steps of 0.001 to match only the first unchanged share.
+Zero means no rounding. This is a measurement assumption. The fitted
+increment is in model units and has no established conversion to Dutch cents.
+
+**Later sales.** For each later transition I take half the sum of absolute
+differences between the observed and simulated down, same and up shares.
+I average those distances with the observed counts as weights. The five
+later transitions contribute 3,281 observations. The first transition
+contributes none to the score.
+
+| Ten-bidder scenario | Continuous | Fitted rounding | Same tick of 0.035 for all |
+| --- | ---: | ---: | ---: |
+| All Weber | 34.98 | 22.95 | 22.95 |
+| Half myopic | 29.85 | 10.59 | 16.28 |
+| All myopic | 55.96 | 35.27 | 47.80 |
+| Weber with delays | 33.44 | 21.58 | 21.15 |
+
+Distances are percentage points, lower is closer. The common tick comes
+from the ten-bidder Weber baseline. The [full comparison](results/roses.md)
+includes eight and twenty bidders and a compensation check. Delayed cases
+use speed 0.5 and mean delay 0.2.
+
+**The strongest miss is at the start.** Even after fitting ties, the
+half-myopic market predicts a decline in 67.3% of first transitions.
+The published share is 34%. For the second transition, the rounded
+Weber model predicts increases in 49.2% of cases against 29% observed.
+No single scenario here explains the whole sequence. A price decline's
+frequency and its average size also answer different questions.
+
+These comparisons reuse sequences across ranks, and the last transition
+has only 27 observations. This is a descriptive check across ranks,
+with no independent market holdout. The field auction allowed buyers
+to take multiple units at one price. My model makes each winner leave
+after one. Introducing that choice and predicting how many transactions
+occur would be a stronger test than conditioning on the observed lengths.
+
+## How far the timing evidence goes
+
+[Katok and Kwasnica (2008), section 3.4](https://personal.utdallas.edu/~ekatok/dutch_post2.pdf)
+explicitly considered slow reactions. They found little support for
+reaction errors alone explaining their laboratory results, including
+a revenue gap with a ten-second clock. The
+[Aalsmeer houseplant study](https://cs.brown.edu/courses/csci2955/reading/laatdruk.pdf)
+uses a short observation window for losing presses. That window does
+not establish a population mean delay for rose buyers. The simulation
+shows what a known delay can do under stated rules. The rose table
+cannot identify which bidders anticipated a delay.

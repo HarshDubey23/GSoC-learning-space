@@ -54,6 +54,9 @@ def measures(model) -> dict:
         "slope": slope(price),
         "bid_slope": slope([s.bid for s in sales]),
         "delay_slope": slope([s.delay for s in sales]),
+        "floor_slope": slope(
+            [max(0, model.clock_speed * s.delay - s.bid) for s in sales]
+        ),
         "winners": frozenset(s.winner for s in sales),
         "delay_by_lot": [s.delay for s in sales],
     }
@@ -77,6 +80,7 @@ def collect() -> pd.DataFrame:
                         "slope": d["slope"],
                         "bid_slope": d["bid_slope"],
                         "delay_slope": d["delay_slope"],
+                        "floor_slope": d["floor_slope"],
                         **{
                             f"delay_lot{lot}": x
                             for lot, x in zip(LOTS, d["delay_by_lot"])
@@ -114,6 +118,9 @@ def table(df: pd.DataFrame, m: int) -> pd.DataFrame:
                 "delay part (-s x delay slope)": fmt(
                     *(-speed * np.array(mean_ci(r.delay_slope)) * (N + 1))[[0, 2, 1]],
                     digits=3,
+                ),
+                "zero floor": fmt(
+                    *(np.array(mean_ci(r.floor_slope)) * (N + 1)), digits=3
                 ),
             }
         )

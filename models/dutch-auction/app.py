@@ -57,7 +57,7 @@ def ClockView(model):
     update_counter.get()
     clock = model.clock
     left = sorted(clock.bids, key=lambda b: b.value)
-    fig = Figure(figsize=(6.5, 4))
+    fig = Figure(figsize=(6.5, 3.65), layout="constrained")
     ax = fig.subplots()
     x = range(len(left))
     ax.bar(x, [b.value for b in left], color="#dddddd", label="value")
@@ -66,7 +66,13 @@ def ClockView(model):
         if (
             b.delay > 0
         ):  # where the press lands: bid minus what the clock falls meanwhile
-            ax.plot(i, clock.bids[b] - clock.speed * b.delay, "x", color="black", ms=6)
+            ax.plot(
+                i,
+                max(0.0, clock.bids[b] - clock.speed * b.delay),
+                "x",
+                color="black",
+                ms=6,
+            )
     for rule, color in COLORS.items():  # legend entries
         ax.plot([], [], "o", color=color, label=f"{rule} stop price")
     ax.axhline(clock.reading(), color="black", lw=2, label="clock")
@@ -83,7 +89,13 @@ def ClockView(model):
         ylabel="price",
         title=f"Lot {clock.lot} of {model.n_lots}: {state}   (t = {model.time:.0f})",
     )
-    ax.legend(fontsize=7, loc="upper left", frameon=False)
+    ax.legend(
+        fontsize=7,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.24),
+        ncol=3,
+        frameon=False,
+    )
     solara.FigureMatplotlib(fig)
 
 
@@ -92,7 +104,7 @@ def PricePath(model):
     update_counter.get()
     n, k = model.n_bidders, model.n_lots
     lots = range(1, k + 1)
-    fig = Figure(figsize=(5, 4))
+    fig = Figure(figsize=(5.6, 3.6), layout="constrained")
     ax = fig.subplots()
     for rule in ("equilibrium", "myopic"):
         ax.plot(
@@ -131,10 +143,15 @@ def _slower(model):
     model.clock_speed /= 2
 
 
+def _compensate(model):
+    model.timing = "compensate"
+
+
 CHANGES = {
-    "myopic bidders use the equilibrium rule": _to_equilibrium,
-    "the clock runs half as fast": _slower,
-    "nobody has a reaction delay": _no_delays,
+    "Switch myopic bidders": _to_equilibrium,
+    "Compensate for delay": _compensate,
+    "Halve clock speed": _slower,
+    "Remove delays": _no_delays,
 }
 
 
@@ -158,7 +175,7 @@ def Counterfactual(model):
     lots = range(1, model.n_lots + 1)
     # SolaraViz puts each component in a fixed card (about 390 px high), so the
     # controls share one row and the figure is wide and short enough to fit.
-    fig = Figure(figsize=(6, 2.9), layout="constrained")
+    fig = Figure(figsize=(6, 2.55), layout="constrained")
     ax = fig.subplots()
     ax.plot(
         lots, [s.price for s in finished.sales], "o-", color="black", label="as run"
@@ -181,9 +198,13 @@ def Counterfactual(model):
         for a, b in zip(finished.bidders, replay.bidders)
         if a.lot_won != b.lot_won
     ]
-    with solara.Column(gap="4px"):
-        with solara.Row(gap="12px", style={"align-items": "center"}):
-            with solara.Column(style={"flex": "1", "min-width": "200px"}):
+    with solara.Column(
+        gap="2px", style={"max-height": "365px", "overflow-y": "auto", "min-width": "0"}
+    ):
+        with solara.Row(
+            gap="12px", style={"align-items": "center", "flex-wrap": "wrap"}
+        ):
+            with solara.Column(style={"flex": "1 1 135px", "min-width": "0"}):
                 solara.SliderInt(
                     "rewind to lot",
                     value=lot,
@@ -199,7 +220,7 @@ def Counterfactual(model):
         solara.Text(
             f"Seller {revenue(finished):.3f} -> {revenue(replay):.3f}, "
             f"bidders {surplus(finished):.3f} -> {surplus(replay):.3f}; "
-            f"moved: {moved or 'none'}",
+            f"bidders reassigned: {len(moved)}",
             style={"font-size": "13px"},
         )
 
@@ -231,7 +252,7 @@ model_params = {
         "type": "SliderFloat",
         "value": 0.05,
         "min": 0.01,
-        "max": 0.5,
+        "max": 2.0,
         "step": 0.01,
         "label": "clock speed (price per step)",
     },

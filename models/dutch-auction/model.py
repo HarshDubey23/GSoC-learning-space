@@ -9,9 +9,8 @@ The first press stops the clock; that bidder pays what the clock shows and leave
 the next lot opens after a short gap. With no delays this is a sealed-bid auction; with
 delays the clock speed changes who wins and what they pay.
 
-The price is a Mesa ``ContinuousState``, so it can be read at any moment. Each decision
-is a ``Threshold`` crossing on it, and each press is one scheduled event, so nothing
-waits for a time step.
+The clock uses a Mesa ``ContinuousState``. Decisions at opening run immediately.
+Later decisions use a ``Threshold`` crossing and each press is one scheduled event.
 """
 
 from __future__ import annotations
@@ -25,7 +24,7 @@ import mesa
 from mesa.experimental.mesa_signals import HasEmitters, Observable
 from mesa.experimental.states import ContinuousState, Threshold
 
-from strategies import STRATEGIES
+from strategies import STRATEGIES, best_response_stop
 from valuations import VALUATIONS
 
 START_PRICE = 1.0
@@ -71,11 +70,27 @@ class Bidder(mesa.Agent):
         self.lot_won: int | None = None
         self.paid = 0.0
 
-    def stop_price(self, lot: int) -> float:
+    def target_price(self, lot: int) -> float:
         if self.strategy == "truthful":
             return self.value
         rule = getattr(self.model.valuation, self.strategy)
         return float(rule(self.value, lot, self.model.n_bidders, self.model.n_lots))
+
+    def stop_price(self, lot: int) -> float:
+        """The decision threshold, before the press travels to the clock."""
+        model = self.model
+        if model.timing == "best_response" and self is model.bidders[0]:
+            return best_response_stop(
+                self.value,
+                self.delay,
+                model.clock_speed,
+                model.mean_delay,
+                model.n_bidders,
+            )
+        target = self.target_price(lot)
+        if model.timing == "compensate":
+            return min(START_PRICE, target + model.clock_speed * self.delay)
+        return target
 
     @property
     def surplus(self) -> float:
@@ -108,6 +123,10 @@ class Clock(mesa.Agent, HasEmitters):
         # and arming reads the limit (mesa#4336 discusses this order).
         self.best_bid = bids[self._waiting[0]]
         self.price = START_PRICE
+        # A limit at the opening price has no future crossing. Dispatch all
+        # opening decisions now, while their presses still incur the full delay.
+        if self.best_bid == START_PRICE:
+            self.decide()
 
     def reading(self) -> float:
         """The price shown on the clock: falling while open, frozen once sold."""
@@ -155,6 +174,11 @@ class SequentialDutchAuction(mesa.Model):
     values (common random numbers). Delays are drawn after the values, uniform on
     ``[0, 2 * mean_delay]``, so turning delays on does not change the values either.
 
+    Timing is independent of the value rule. "naive" ignores latency.
+    "compensate" advances every decision by the bidder's known delay.
+    "best_response" optimizes bidder 0 against naive rivals in a single
+    uniform auction. Explicit draws do not change its distributional beliefs.
+
     With ``record=True`` the model keeps a tape: a copy of the market just before each
     lot opens. ``rewind(lot, change)`` resumes a copy from there, after ``change`` has
     been applied to it, which is how the counterfactuals are run.
@@ -174,13 +198,32 @@ class SequentialDutchAuction(mesa.Model):
         delays=None,
         record: bool = False,
         rng=None,
+        *,
+        timing: str = "naive",
     ):
         super().__init__(rng=rng)
         if not 1 <= n_lots < n_bidders:
             raise ValueError("need 1 <= n_lots < n_bidders")
         if n_myopic < 0 or n_truthful < 0 or n_myopic + n_truthful > n_bidders:
             raise ValueError("n_myopic and n_truthful must fit in n_bidders")
-        if clock_speed <= 0 or gap < 0 or mean_delay < 0:
+        if timing not in ("naive", "compensate", "best_response"):
+            raise ValueError("unknown timing policy")
+        if timing == "best_response" and (
+            n_lots != 1 or valuation != "uniform" or n_truthful or n_myopic
+        ):
+            raise ValueError(
+                "best_response requires one uniform lot and equilibrium rivals"
+            )
+        self.timing = timing
+        self.mean_delay = mean_delay
+        if not (
+            math.isfinite(clock_speed)
+            and math.isfinite(mean_delay)
+            and math.isfinite(gap)
+            and clock_speed > 0
+            and gap >= 0
+            and mean_delay >= 0
+        ):
             raise ValueError("need clock_speed > 0, gap >= 0 and mean_delay >= 0")
         if valuation not in VALUATIONS:
             raise ValueError(f"unknown valuation {valuation!r}")
@@ -195,7 +238,9 @@ class SequentialDutchAuction(mesa.Model):
                 if mean_delay > 0
                 else [0.0] * n_bidders
             )
-        if len(delays) != n_bidders or not all(d >= 0 for d in delays):
+        if len(delays) != n_bidders or not all(
+            math.isfinite(d) and d >= 0 for d in delays
+        ):
             raise ValueError(f"need {n_bidders} delays >= 0")
 
         self.n_bidders = n_bidders
@@ -228,6 +273,8 @@ class SequentialDutchAuction(mesa.Model):
         """
         if self.tape is None:
             raise ValueError("build the model with record=True to rewind it")
+        if not 1 <= lot <= len(self.tape):
+            raise ValueError("lot must have opened before it can be replayed")
         resumed = copy.deepcopy(self.tape[lot - 1])
         if change is not None:
             change(resumed)

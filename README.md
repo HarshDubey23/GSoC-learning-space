@@ -1,23 +1,35 @@
-# Mesa GSoC learning space
+# Learning Mesa through auctions
 
-My space for learning Mesa by building models with it, following the
-[Mesa GSoC learning-space template](https://github.com/mesa/GSoC-learning-space).
-Why I am here: [motivation.md](motivation.md).
+I'm [Harsh Dubey](motivation.md). I use this repository to work through
+agent-based modelling questions where I can check the simulation against
+a calculation or a real observation.
 
-## Models
+## [Sequential Dutch auctions](models/dutch-auction/)
 
-| model | question | Mesa features |
-|---|---|---|
-| [Sequential Dutch auctions](models/dutch-auction/) | When identical lots are sold one after another and some bidders are myopic, how fast do prices fall, and who pays for it? Second round: why prices fall, what reaction delays change, other value distributions, and bidders who imitate. | `ContinuousState`, `Threshold` with a moving `Observable` limit, event scheduling, deep-copy rewind, `SolaraViz` |
+A bidder decides to buy first and still loses. How much does the time
+between a decision and a button press change the price? Can the bidder
+recover by pressing earlier?
 
-Each model folder has its own README with the question, the exact theory it is checked
-against, an analysis plan committed before the runs, the results, and what building it
-taught me about Mesa.
+![Mean prices over five sales for different mixes of bidding rules](models/dutch-auction/figures/2_price_paths.png)
 
-## Mesa issues and PRs linked to this work
+The lines show what happens as more bidders treat every sale as their
+last chance. In the interactive model you can rewind to the third sale,
+keep the first two winners, and change how the remaining bidders react.
 
-- [mesa#4907](https://github.com/mesa/mesa/pull/4907): lets a `ContinuousState` with a
-  callable rate be pickled. The auction model needs it to be pickled mid-run.
-- [mesa#4336](https://github.com/mesa/mesa/issues/4336): settling the `ContinuousState`
-  design, including the order in which a state and its threshold limit are set up. The
-  auction model has to set the limit first.
+| Start here | What you can check |
+| --- | --- |
+| [Run the auction](models/dutch-auction/README.md) | Follow the clock and compare two paths through the same market. |
+| [Timing and field evidence](models/dutch-auction/FINDINGS.md) | See where early presses work and where the model misses the pattern in Dutch rose auctions. |
+| [Work through the maths](models/dutch-auction/DERIVATIONS.md) | Derive the price path and check whether a delay changes the winner. |
+| [Original research notes](models/dutch-auction/RESEARCH.md) | Read the predictions, experiments and limitations for the first two rounds. |
+
+## What the model exposed in Mesa
+
+- [Saving a running clock](https://github.com/mesa/mesa/pull/4907) exposed a
+  serialization failure with a callable rate. The [regression test](models/dutch-auction/tests/test_model.py)
+  records what happens on the pinned revision.
+- [Threshold initialization](https://github.com/mesa/mesa/issues/4336)
+  matters when the next bid sets a moving limit. The [clock](models/dutch-auction/model.py)
+  sets that limit before arming the price and handles bids at the opening price explicitly.
+
+Built from the [Mesa learning-space template](https://github.com/mesa/GSoC-learning-space).

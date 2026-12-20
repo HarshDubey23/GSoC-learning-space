@@ -1,9 +1,12 @@
 # Sequential Dutch auctions: full research notes
 
 The short version, the demo and how to reproduce everything are in [README.md](README.md).
-This file has the whole plan as committed before the runs, every result against its
-prediction, what building the model taught me about Mesa, the limitations and the
-references.
+These notes cover rounds one and two. The original plans are in
+[45b8777](https://github.com/HarshDubey23/GSoC-learning-space/commit/45b8777) and
+[f930aa1](https://github.com/HarshDubey23/GSoC-learning-space/commit/f930aa1).
+A later check corrected the price-floor accounting in D3. The new
+[timing and field studies](FINDINGS.md) are exploratory.
+[Worked derivations](DERIVATIONS.md) give the mathematical checks.
 
 ## The question
 
@@ -30,9 +33,9 @@ bidders. This model answers it by simulation, and it checks itself against exact
 results at both ends of the mix (all equilibrium, all myopic), where theory gives closed
 forms.
 
-For the second round I read in full what I could get. Katok and Kwasnica (2008; I read the
-2002 working-paper version) explain why clock speed changes revenue by bidders' cost of
-time. Hafalir, Kesten, Sherstyuk and Tao (working paper) model time costs in a single
+Katok and Kwasnica (2008, section 3.4) consider slow reactions explicitly.
+Their laboratory results suggest that reaction errors alone are insufficient.
+They study the cost of time as an explanation for clock speed effects. Hafalir, Kesten, Sherstyuk and Tao (working paper) model time costs in a single
 hybrid Dutch-English auction. van den Berg and van der Klaauw (2007) use the losing bids
 that reach the Aalsmeer flower clock within a second of the winning one, and take 0.2 s
 as a conservative reaction time. Mezzetti (2011) explains falling prices by aversion to
@@ -65,7 +68,7 @@ Second-round additions (all off by default, so the first-round runs are unchange
 - **Reaction delays.** Bidder `i` has a fixed delay `d_i`. It decides when the clock
   reaches its stop price `b`, but its press reaches the clock `d_i` later, when the clock
   shows `b - s * d_i` (`s` is the clock speed). The first press to arrive buys the lot at
-  that price. Bidders do not correct for their delay.
+  the displayed price floored at zero. Bidders in E1 do not correct for their delay.
 - **Other value distributions** (`valuations.py`). For `F(v) = v^a` both rules have
   closed forms; for any other `F` (here Beta(2, 2)) the equilibrium is solved on a grid
   from Weber's recursion `h_l(x) = E[h_(l+1)(Y) | Y < x]`, where `Y` is the highest of the
@@ -229,7 +232,7 @@ reproduces the first-round files byte for byte (same checksums).
 **E1. Reaction delays.** Each bidder has a fixed reaction delay drawn uniform on
 [0, 0.4] time units, mean `d = 0.2` (van den Berg and van der Klaauw (2007) use 0.2 s for
 bidders at Aalsmeer). Bidders do not adjust their stop prices for it: a bidder who
-decides at stop price `b` pays `b - s * delay`, where `s` is the clock speed. Speeds
+decides at stop price `b` pays `max(0, b - s * delay)`, where `s` is the clock speed. Speeds
 `s` in {0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2}. Every run is compared with the same seed
 without delays. All equilibrium: 10,000 replications per speed (efficiency losses are
 rare events). Half myopic: 2,000.
@@ -244,8 +247,9 @@ rare events). Half myopic: 2,000.
   proportional to `s`), and the value then lost is that gap (also about `s`). Swapping the
   order among the top `k` bidders loses nothing.
 - **D3 (open, no direction predicted).** Do delays alone tilt prices across lots? Per lot,
-  price = winner's bid - `s` * winner's delay, so the slope splits exactly into a bid part
-  and a delay part. Both are reported.
+  the original plan split the raw arrival score into bid and delay parts.
+  **Correction after the study.** The paid price also includes a zero floor.
+  The updated tables report its contribution separately. See [the identity](DERIVATIONS.md).
 
 **E2. What moves the price in mixed markets.** 1, 5 or 9 myopic bidders, 2,000
 replications, each compared with all equilibrium on the same values.
@@ -326,21 +330,23 @@ All equilibrium bidders, 10,000 runs per speed, mean delay `d = 0.2`:
   a reaction delay moves money from the seller to the bidders and wastes almost nothing.
 - **D3: delays alone make prices fall.** With every bidder playing equilibrium, the
   slope is 0 at slow clocks and -0.445 (in units where all myopic is -1) at `s = 2`. The
-  exact split says why. Delay part: fast bidders win the early lots and leave, so later
+  corrected split includes the zero floor. Delay part: fast bidders win the early lots and leave, so later
   lots are bought by slower bidders, who lose more to the falling clock (at `s = 0.5` the
   winner's mean delay rises from 0.118 on lot 1 to 0.212 on lot 5; delay part -0.122).
   Bid part, the other way (+0.063): the slower high-value bidders who were passed over
   win later lots, where equilibrium bid factors are higher. The delay part wins. This is a
-  second route to declining prices: nobody departs from equilibrium bidding, the clock
-  just sorts bidders by speed.
+  second route to declining prices. Everyone retains the zero-delay Weber rule,
+  which need not be optimal with latency. At speed 2 the bid and delay terms
+  alone add up to about -0.523. The zero floor adds 0.077 before rounding the total.
 - With 5 myopic bidders the two routes add up: the slope goes from -0.727 at slow clocks
   to -1.002 at `s = 2` (`e1_delays_half_myopic.md`).
 
 Scale check, a rough guess and not a measurement: van den Berg and van der Klaauw (2007)
 report 3 to 4 seconds per transaction at Aalsmeer and use 0.2 s as reaction time. If a
 clock covers about half its range in about two seconds, `s d` is about 0.05, between the
-`s = 0.2` and `s = 0.5` rows. Real bidders also know their usual delay and press early;
-only the part they cannot predict acts like `d` here, so these rows are an upper bound.
+`s = 0.2` and `s = 0.5` rows. The 0.2 second cutoff for observing losing
+presses does not estimate the average delay. E1 is a scenario, and
+[anticipating the delay](FINDINGS.md) changes its conclusions.
 
 #### E2: what moves the price (M1 holds up to lot 4, M2 holds, M3 holds)
 
@@ -467,17 +473,17 @@ both price paths.
   is no longer a best response. The adaptation in E4 copies whole rules from other
   bidders; nobody learns bid levels. Individual learning is what Guerci, Kirman and
   Moulet (2014) study.
-- Delays are fixed per bidder and bidders do not correct for them, so E1 is an upper
-  bound: a bidder who knew its delay would press earlier. The fastest clocks in E1
-  (`s` of 1 and 2) are far faster than any real clock relative to reaction time; they show
-  the mechanism, not a market.
+- E1 assumes fixed delays and no anticipation. Speeds 1 and 2 are stress tests.
+  There is no estimate here of the clock speeds or delay distribution in rose auctions.
 - Other explanations of the anomaly are not modelled: risk aversion (McAfee and Vincent
   1993), the buyer's option to take more units at the same price (van den Berg, van Ours
   and Pradhan 2001), budgets, or demand for more than one lot.
 - A bidder fixes its stop price when a lot opens. Without delays the clock is a sealed
   first-price auction and its speed changes only the timing (tested); with delays it is a
   sealed auction with bids `b - s d` (tested).
-- The model is not fitted to data.
+- The first two rounds are simulations. The follow-up [field comparison](FINDINGS.md)
+  fits a reporting increment to the first tie rate and checks later price directions.
+  No individual bidding parameters are estimated.
 
 ## How to run
 
