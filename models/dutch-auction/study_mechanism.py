@@ -1,4 +1,4 @@
-"""E2: what moves the price when some bidders are myopic? (M1-M3 in the README)
+"""E2: what moves the price when some bidders are myopic? (M1-M3 in RESEARCH.md)
 
 Each mixed market is compared with all equilibrium on the same values (bidder ``i`` has
 the same value in both), so every difference is measured bidder by bidder.

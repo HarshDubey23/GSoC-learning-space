@@ -156,7 +156,9 @@ def Counterfactual(model):
         return sum(b.surplus for b in m.bidders)
 
     lots = range(1, model.n_lots + 1)
-    fig = Figure(figsize=(5, 4))
+    # SolaraViz puts each component in a fixed card (about 390 px high), so the
+    # controls share one row and the figure is wide and short enough to fit.
+    fig = Figure(figsize=(6, 2.9), layout="constrained")
     ax = fig.subplots()
     ax.plot(
         lots, [s.price for s in finished.sales], "o-", color="black", label="as run"
@@ -171,24 +173,34 @@ def Counterfactual(model):
         xticks=list(lots),
         xlabel="lot",
         ylabel="price paid",
-        title=f"Rewind to lot {lot}: {change}",
     )
-    ax.legend(fontsize=8, frameon=False)
+    ax.set_title(f"Rewind to lot {lot}: {change}", fontsize=10)
+    ax.legend(fontsize=8, frameon=False, loc="lower left")
     moved = [
         b.unique_id
         for a, b in zip(finished.bidders, replay.bidders)
         if a.lot_won != b.lot_won
     ]
-    with solara.Column():
-        solara.SliderInt(
-            "rewind to lot", value=lot, on_value=set_lot, min=1, max=model.n_lots
-        )
-        solara.Select("change", value=change, values=list(CHANGES), on_value=set_change)
+    with solara.Column(gap="4px"):
+        with solara.Row(gap="12px", style={"align-items": "center"}):
+            with solara.Column(style={"flex": "1", "min-width": "200px"}):
+                solara.SliderInt(
+                    "rewind to lot",
+                    value=lot,
+                    on_value=set_lot,
+                    min=1,
+                    max=model.n_lots,
+                    thumb_label="always",
+                )
+            solara.Select(
+                "change", value=change, values=list(CHANGES), on_value=set_change
+            )
         solara.FigureMatplotlib(fig)
-        solara.Markdown(
-            f"Seller: {revenue(finished):.3f} -> {revenue(replay):.3f}. "
-            f"Bidders: {surplus(finished):.3f} -> {surplus(replay):.3f}. "
-            f"Bidders who won a different lot or none: {moved or 'none'}."
+        solara.Text(
+            f"Seller {revenue(finished):.3f} -> {revenue(replay):.3f}, "
+            f"bidders {surplus(finished):.3f} -> {surplus(replay):.3f}; "
+            f"moved: {moved or 'none'}",
+            style={"font-size": "13px"},
         )
 
 

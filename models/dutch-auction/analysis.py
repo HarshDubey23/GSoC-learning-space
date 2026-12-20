@@ -3,7 +3,7 @@
     python experiments.py   # writes results/sales.csv.gz and results/bidders.csv.gz
     python analysis.py      # writes results/*.md tables and figures/*.png
 
-Every number in the README comes from a table this script writes. Intervals are 95%
+Every number in RESEARCH.md comes from a table this script writes. Intervals are 95%
 t-intervals over the 2,000 replications of a configuration; each replication gives one
 value of each measure, so replications are the independent units.
 """

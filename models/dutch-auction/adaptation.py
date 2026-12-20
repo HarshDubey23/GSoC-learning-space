@@ -1,4 +1,4 @@
-"""E4: bidders who copy the rule of a better-earning bidder (A1-A3 in the README).
+"""E4: bidders who copy the rule of a better-earning bidder (A1-A3 in RESEARCH.md).
 
 Each day fresh values are drawn and the lots are sold. Then every bidder looks at one
 other bidder picked at random and copies its rule with probability

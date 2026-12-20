@@ -1,4 +1,9 @@
-# Sequential Dutch auctions: who pays when prices fall?
+# Sequential Dutch auctions: full research notes
+
+The short version, the demo and how to reproduce everything are in [README.md](README.md).
+This file has the whole plan as committed before the runs, every result against its
+prediction, what building the model taught me about Mesa, the limitations and the
+references.
 
 ## The question
 

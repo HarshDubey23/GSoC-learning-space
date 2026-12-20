@@ -1,7 +1,7 @@
 """E1: reaction delays. Does the clock speed change who wins and what they pay?
 
 Every run is compared with the same seed without delays (same values), so each
-difference below is measured within a market. Hypotheses D1-D3 are in the README.
+difference below is measured within a market. Hypotheses D1-D3 are in RESEARCH.md.
 
     python study_delays.py    # about 4 minutes
 """

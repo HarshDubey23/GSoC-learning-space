@@ -1,4 +1,4 @@
-"""E3: do the first-round results depend on uniform values? (R1-R3 in the README)
+"""E3: do the first-round results depend on uniform values? (R1-R3 in RESEARCH.md)
 
 python study_distributions.py    # about 2 minutes
 """
