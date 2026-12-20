@@ -313,7 +313,8 @@ class SequentialDutchAuction(mesa.Model):
         A lot takes at most 1 / clock_speed + the longest delay + gap.
         """
         longest = max(b.delay for b in self.bidders)
-        while self.running:
+        # Not self.running: mesa#4905 removes it, and the sales say when to stop.
+        while len(self.sales) < self.n_lots:
             self.run_for(START_PRICE / self.clock_speed + longest + self.gap)
 
     def sale_rows(self) -> list[dict]:
