@@ -43,9 +43,13 @@ python -m pytest -q
 python study_timing.py
 python study_partial.py
 python study_roses.py
+python sweep.py 6
 ```
 
 The two studies regenerate their [result tables](results/) independently.
+[`sweep.py`](sweep.py) runs the main experiment through Mesa's `run_scenarios` in
+worker processes and checks that all 42,000 runs reproduce the stored
+[checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
 give the checks behind them. Mesa is pinned to [66b8c18](https://github.com/mesa/mesa/commit/66b8c1801f6a998b332756b6ec23c5c24dd84ff9).

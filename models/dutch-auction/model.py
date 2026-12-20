@@ -22,6 +22,7 @@ from dataclasses import asdict, dataclass
 
 import mesa
 from mesa.experimental.mesa_signals import HasEmitters, Observable
+from mesa.experimental.scenarios import Scenario
 from mesa.experimental.states import ContinuousState, Threshold
 
 from strategies import STRATEGIES, best_response_stop
@@ -203,8 +204,10 @@ class SequentialDutchAuction(mesa.Model):
         *,
         timing: str = "naive",
         compensation: float = 1.0,
+        scenario: Scenario | None = None,
     ):
-        super().__init__(rng=rng)
+        # ``scenario`` carries the seed and run id when run_scenarios builds the model
+        super().__init__(rng=rng, scenario=Scenario if scenario is None else scenario)
         if not 1 <= n_lots < n_bidders:
             raise ValueError("need 1 <= n_lots < n_bidders")
         if n_myopic < 0 or n_truthful < 0 or n_myopic + n_truthful > n_bidders:
