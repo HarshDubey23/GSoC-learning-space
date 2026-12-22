@@ -68,7 +68,7 @@ def ClockView(model):
         ):  # where the press lands: bid minus what the clock falls meanwhile
             ax.plot(
                 i,
-                max(0.0, clock.bids[b] - clock.speed * b.delay),
+                clock.shown_after(clock.bids[b], b.delay),
                 "x",
                 color="black",
                 ms=6,

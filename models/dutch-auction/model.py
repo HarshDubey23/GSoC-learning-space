@@ -1,7 +1,8 @@
 """Sequential Dutch auctions on Mesa.
 
 ``k`` identical lots are sold one after another to ``n`` bidders who each want one lot.
-For every lot a clock starts at 1.0 and the price falls at a constant speed. Each bidder
+For every lot a clock starts at 1.0 and the price falls at a constant speed, or at a
+second, slower speed once it reaches ``slow_from``. Each bidder
 still in the market picks a stop price when the lot opens (``valuations.py`` gives the
 rules for each value distribution). When the clock reaches a bidder's stop price the
 bidder decides to buy, and the button press reaches the clock ``delay`` time units later.
@@ -42,7 +43,7 @@ class Sale:
     lot: int
     opened_at: float
     sold_at: float
-    price: float  # stop price - speed * delay (at least 0): what the clock shows
+    price: float  # what the clock shows one delay after the stop price
     clock_price: float  # the clock's own reading at the press, for checking
     winner: int  # unique_id of the winning bidder
     strategy: str
@@ -80,6 +81,8 @@ class Bidder(mesa.Agent):
     def stop_price(self, lot: int) -> float:
         """The decision threshold, before the press travels to the clock."""
         model = self.model
+        if model.timing != "naive" and model.slow_from > 0:
+            raise ValueError("a slow part needs timing='naive'")
         if model.timing == "best_response" and self is model.bidders[0]:
             return best_response_stop(
                 self.value,
@@ -103,7 +106,10 @@ class Clock(mesa.Agent, HasEmitters):
     """The Dutch clock for one lot."""
 
     price = ContinuousState(fallback_value=START_PRICE, rate=_falling)
-    best_bid = Observable()  # the highest stop price the clock has not reached yet
+    # Observable, or the price would keep falling at the old speed after a change.
+    speed = Observable()
+    # The next price where something happens: a stop price, or the start of the slow part.
+    best_bid = Observable()
     _decide = Threshold(
         state=price, limit=best_bid, callback="decide", direction="falling"
     )
@@ -114,7 +120,8 @@ class Clock(mesa.Agent, HasEmitters):
         super().__init__(model)
         self.lot = lot
         self.bids = bids
-        self.speed = speed
+        self.speed = self._fast = speed
+        self._slow_from = model.slow_from
         self.opened_at = model.time
         self.sale: Sale | None = None
         # Highest stop price first; an exact tie keeps the bidder created first ahead.
@@ -123,7 +130,7 @@ class Clock(mesa.Agent, HasEmitters):
         self._presses: dict[Bidder, tuple] = {}
         # Set the limit before the price: setting the price arms the threshold,
         # and arming reads the limit (mesa#4336 discusses this order).
-        self.best_bid = bids[self._waiting[0]]
+        self.best_bid = self._next_limit()
         self.price = START_PRICE
         # A limit at the opening price has no future crossing. Dispatch all
         # opening decisions now, while their presses still incur the full delay.
@@ -134,16 +141,31 @@ class Clock(mesa.Agent, HasEmitters):
         """The price shown on the clock: falling while open, frozen once sold."""
         return self.price if self.sale is None else self.sale.price
 
+    def shown_after(self, price: float, delay: float) -> float:
+        """What the clock shows ``delay`` after it showed ``price``."""
+        slow_from = self.model.slow_from
+        fast = min(delay, max(0.0, (price - slow_from) / self._fast))
+        slow = self.model.slow_speed * (delay - fast)
+        return max(0.0, price - self._fast * fast - slow)
+
+    def _next_limit(self) -> float:
+        """-inf means nothing is left to wait for."""
+        bid = self.bids[self._waiting[0]] if self._waiting else -math.inf
+        return max(bid, self._slow_from)
+
     def decide(self) -> None:
         """The clock reached ``best_bid``: those bidders press, each after its delay."""
         reached = self.best_bid
+        if reached == self._slow_from:
+            self._slow_from = -math.inf
+            self.speed = self.model.slow_speed
         while self._waiting and self.bids[self._waiting[0]] >= reached:
             bidder = self._waiting.pop(0)
             press = functools.partial(self.press, bidder)
             event = self.model.schedule_event(press, after=bidder.delay)
             self._presses[bidder] = (press, event)
-        # Moving the limit makes Mesa schedule the next crossing; -inf means none.
-        self.best_bid = self.bids[self._waiting[0]] if self._waiting else -math.inf
+        # Moving the limit makes Mesa schedule the next crossing.
+        self.best_bid = self._next_limit()
 
     def press(self, winner: Bidder) -> None:
         """The first press to arrive stops the clock."""
@@ -152,7 +174,7 @@ class Clock(mesa.Agent, HasEmitters):
             lot=self.lot,
             opened_at=self.opened_at,
             sold_at=self.model.time,
-            price=max(0.0, bid - self.speed * winner.delay),
+            price=self.shown_after(bid, winner.delay),
             clock_price=self.price,
             winner=winner.unique_id,
             strategy=winner.strategy,
@@ -182,6 +204,9 @@ class SequentialDutchAuction(mesa.Model):
     "best_response" optimizes bidder 0 against naive rivals in a single
     uniform auction. Explicit draws do not change its distributional beliefs.
 
+    ``slow_from`` and ``slow_speed`` slow every clock down once its price reaches
+    ``slow_from``. The other timing policies assume one speed, so they reject this.
+
     With ``record=True`` the model keeps a tape: a copy of the market just before each
     lot opens. ``rewind(lot, change)`` resumes a copy from there, after ``change`` has
     been applied to it, which is how the counterfactuals are run.
@@ -204,6 +229,8 @@ class SequentialDutchAuction(mesa.Model):
         *,
         timing: str = "naive",
         compensation: float = 1.0,
+        slow_from: float | None = None,
+        slow_speed: float | None = None,
         scenario: Scenario | None = None,
     ):
         # ``scenario`` carries the seed and run id when run_scenarios builds the model
@@ -234,6 +261,16 @@ class SequentialDutchAuction(mesa.Model):
             and mean_delay >= 0
         ):
             raise ValueError("need clock_speed > 0, gap >= 0 and mean_delay >= 0")
+        if (slow_from is None) != (slow_speed is None):
+            raise ValueError("give both slow_from and slow_speed, or neither")
+        if slow_from is not None and not (
+            0 < slow_from < START_PRICE and 0 < slow_speed <= clock_speed
+        ):
+            raise ValueError(
+                f"need 0 < slow_from < {START_PRICE} and 0 < slow_speed <= clock_speed"
+            )
+        self.slow_from = -math.inf if slow_from is None else slow_from
+        self.slow_speed = clock_speed if slow_speed is None else slow_speed
         if valuation not in VALUATIONS:
             raise ValueError(f"unknown valuation {valuation!r}")
         self.valuation = VALUATIONS[valuation]

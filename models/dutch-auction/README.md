@@ -30,6 +30,7 @@ python -m solara run app.py
 | --- | --- |
 | [Change the rule](results/mixtures_n10_k5.md) | With 10 bidders and 5 lots, switching 5 bidders to the one-shot rule raised mean seller revenue from 2.273 to 2.892. |
 | [Change the timing](results/timing.md) | At speed 0.5, pressing early recovered the entire mean loss of 0.46649. At speed 2, a loss of 0.23172 remained. |
+| [Slow the clock down](results/two_speeds.md) | A clock that slows down at 0.6 lost 0.107 of revenue to delays. One steady speed that took the same time per lot lost 0.316. |
 | [Compare with rose auctions](results/roses.md) | The mixed market came closer on later price changes but predicted far too many declines between sales 1 and 2. |
 
 The timing study also lets one bidder optimize expected surplus against
@@ -41,12 +42,13 @@ simpler rule that compensates for a known delay. [Assumptions and evidence](FIND
 ```bash
 python -m pytest -q
 python study_timing.py
+python study_two_speeds.py
 python study_partial.py
 python study_roses.py
 python sweep.py 6
 ```
 
-The two studies regenerate their [result tables](results/) independently.
+The studies regenerate their [result tables](results/) independently.
 [`sweep.py`](sweep.py) runs the main experiment through Mesa's `run_scenarios` in
 worker processes and checks that all 42,000 runs reproduce the stored
 [checksums](results/checksums.txt).

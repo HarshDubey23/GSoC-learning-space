@@ -84,6 +84,25 @@ This is a unilateral best response. If rivals optimize too, the assumed
 distribution changes. With several lots, the value of waiting also changes.
 Neither experiment solves that dynamic game.
 
+## A clock that slows down
+
+A press loses the price that passes during the delay, so only the speed near
+the sale matters. The two-speed clock falls at 2 and drops to 0.1 at a given
+price. I compared it with one steady speed that takes the same mean time per
+lot, over 1,000 paired markets with mean delay 0.2.
+
+Slowing down at 0.6 cut the revenue loss from 0.316 to 0.107 and the efficiency
+loss from 0.0112 to 0.0029. The two-speed clock lost less at all four prices I
+tried (0.4 to 0.7). [Full table](results/two_speeds.md).
+
+The seller has to know roughly where the bids are: slowing down at 0.4 is too
+late for many first sales and loses 0.422. Bidders here ignore both the delay
+and the change of speed, so this says nothing about how they would respond to it.
+
+```bash
+python study_two_speeds.py
+```
+
 ## What the rose auctions rule out
 
 The external benchmark is Table 2 of van den Berg, van Ours and Pradhan,
