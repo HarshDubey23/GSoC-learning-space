@@ -32,6 +32,7 @@ python -m solara run app.py
 | [Change the timing](results/timing.md) | At speed 0.5, pressing early recovered the entire mean loss of 0.46649. At speed 2, a loss of 0.23172 remained. |
 | [Slow the clock down](results/two_speeds.md) | A clock that slows down at 0.6 lost 0.107 of revenue to delays. One steady speed that took the same time per lot lost 0.316. |
 | [Compare with rose auctions](results/roses.md) | The mixed market came closer on later price changes but predicted far too many declines between sales 1 and 2. |
+| [Let the winner take several units](results/units.md) | Set on two-unit rose lots only, the model predicts the first price drop in longer lots to within 0.40 points on average. It still has prices rising far too rarely. |
 
 The timing study also lets one bidder optimize expected surplus against
 nine delayed rivals in a single sale. The multi-lot experiment uses a
@@ -45,6 +46,7 @@ python study_timing.py
 python study_two_speeds.py
 python study_partial.py
 python study_roses.py
+python study_units.py
 python sweep.py 6
 ```
 

@@ -2,7 +2,8 @@
 
 ``k`` identical lots are sold one after another to ``n`` bidders who each want one lot.
 For every lot a clock starts at 1.0 and the price falls at a constant speed, or at a
-second, slower speed once it reaches ``slow_from``. Each bidder
+second, slower speed once it reaches ``slow_from``. With ``take_more`` a winner can
+take several lots at the price on the clock, as at the Aalsmeer flower auction. Each bidder
 still in the market picks a stop price when the lot opens (``valuations.py`` gives the
 rules for each value distribution). When the clock reaches a bidder's stop price the
 bidder decides to buy, and the button press reaches the clock ``delay`` time units later.
@@ -26,7 +27,7 @@ from mesa.experimental.mesa_signals import HasEmitters, Observable
 from mesa.experimental.scenarios import Scenario
 from mesa.experimental.states import ContinuousState, Threshold
 
-from strategies import STRATEGIES, best_response_stop
+from strategies import STRATEGIES, best_response_stop, option_share
 from valuations import VALUATIONS
 
 START_PRICE = 1.0
@@ -38,9 +39,9 @@ def _falling(clock: Clock) -> float:
 
 @dataclass(frozen=True)
 class Sale:
-    """One sold lot."""
+    """One stop of the clock: one lot, or more when the winner takes several."""
 
-    lot: int
+    lot: int  # counts the stops
     opened_at: float
     sold_at: float
     price: float  # what the clock shows one delay after the stop price
@@ -51,6 +52,7 @@ class Sale:
     bidders: int  # bidders still in the market when the lot opened
     bid: float = math.nan  # the winner's stop price
     delay: float = 0.0  # the winner's reaction delay
+    units: int = 1  # lots taken at this price
 
 
 class Bidder(mesa.Agent):
@@ -70,13 +72,18 @@ class Bidder(mesa.Agent):
         self.strategy = strategy
         self.delay = delay
         self.lot_won: int | None = None
-        self.paid = 0.0
+        self.units = 0
+        self.paid = 0.0  # per lot taken
 
     def target_price(self, lot: int) -> float:
         if self.strategy == "truthful":
             return self.value
+        model = self.model
+        if model.take_more and self.strategy == "equilibrium":
+            left = model.n_bidders - lot + 1
+            return self.value * option_share(left, model.lots_left, model.take_more)
         rule = getattr(self.model.valuation, self.strategy)
-        return float(rule(self.value, lot, self.model.n_bidders, self.model.n_lots))
+        return float(rule(self.value, lot, model.n_bidders, model.n_lots))
 
     def stop_price(self, lot: int) -> float:
         """The decision threshold, before the press travels to the clock."""
@@ -99,7 +106,7 @@ class Bidder(mesa.Agent):
 
     @property
     def surplus(self) -> float:
-        return self.value - self.paid if self.lot_won is not None else 0.0
+        return self.units * (self.value - self.paid)
 
 
 class Clock(mesa.Agent, HasEmitters):
@@ -182,6 +189,7 @@ class Clock(mesa.Agent, HasEmitters):
             bidders=len(self.bids),
             bid=bid,
             delay=winner.delay,
+            units=self.model.units_taken(),
         )
         self.best_bid = -math.inf
         for _, event in self._presses.values():
@@ -203,6 +211,10 @@ class SequentialDutchAuction(mesa.Model):
     share ``compensation`` of it.
     "best_response" optimizes bidder 0 against naive rivals in a single
     uniform auction. Explicit draws do not change its distributional beliefs.
+
+    ``take_more`` is the chance that a winner takes one more lot at the same price,
+    asked again after each lot. The winner still leaves after one stop of the clock.
+    ``equilibrium`` bidders then follow ``strategies.option_share``.
 
     ``slow_from`` and ``slow_speed`` slow every clock down once its price reaches
     ``slow_from``. The other timing policies assume one speed, so they reject this.
@@ -231,6 +243,7 @@ class SequentialDutchAuction(mesa.Model):
         compensation: float = 1.0,
         slow_from: float | None = None,
         slow_speed: float | None = None,
+        take_more: float = 0.0,
         scenario: Scenario | None = None,
     ):
         # ``scenario`` carries the seed and run id when run_scenarios builds the model
@@ -249,6 +262,11 @@ class SequentialDutchAuction(mesa.Model):
             )
         if not 0 <= compensation <= 1:
             raise ValueError("need 0 <= compensation <= 1")
+        if not 0 <= take_more <= 1:
+            raise ValueError("need 0 <= take_more <= 1")
+        if take_more and (valuation != "uniform" or timing == "best_response"):
+            raise ValueError("take_more needs uniform values and no best_response")
+        self.take_more = take_more
         self.timing = timing
         self.compensation = compensation
         self.mean_delay = mean_delay
@@ -304,6 +322,21 @@ class SequentialDutchAuction(mesa.Model):
         self.tape: list[SequentialDutchAuction] | None = [] if record else None
         self.open_lot()
 
+    @property
+    def lots_left(self) -> int:
+        return self.n_lots - sum(s.units for s in self.sales)
+
+    def units_taken(self) -> int:
+        """How many of the lots left the winner takes."""
+        taken = 1
+        while (
+            self.take_more
+            and taken < self.lots_left
+            and self.rng.random() < self.take_more
+        ):
+            taken += 1
+        return taken
+
     def _record(self) -> None:
         if self.tape is None:
             return
@@ -337,9 +370,10 @@ class SequentialDutchAuction(mesa.Model):
 
     def close_lot(self, sale: Sale, winner: Bidder) -> None:
         winner.lot_won = sale.lot
+        winner.units = sale.units
         winner.paid = sale.price
         self.sales.append(sale)
-        if len(self.sales) < self.n_lots:
+        if self.lots_left:
             self.schedule_event(self.open_lot, after=self.gap)
         else:
             self.running = False
@@ -351,7 +385,7 @@ class SequentialDutchAuction(mesa.Model):
         """
         longest = max(b.delay for b in self.bidders)
         # Not self.running: mesa#4905 removes it, and the sales say when to stop.
-        while len(self.sales) < self.n_lots:
+        while self.lots_left:
             self.run_for(START_PRICE / self.clock_speed + longest + self.gap)
 
     def sale_rows(self) -> list[dict]:

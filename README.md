@@ -1,5 +1,7 @@
 # Learning Mesa through auctions
 
+[![tests](https://github.com/HarshDubey23/GSoC-learning-space/actions/workflows/tests.yml/badge.svg)](https://github.com/HarshDubey23/GSoC-learning-space/actions/workflows/tests.yml)
+
 I'm [Harsh Dubey](motivation.md). I use this repository to work through
 agent-based modelling questions where I can check the simulation against
 a calculation or a real observation.

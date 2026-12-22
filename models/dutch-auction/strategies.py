@@ -3,8 +3,10 @@
 Every rule maps (value, lot, n, k) to a stop price. Values are private and drawn from
 U[0, 1]; ``n`` bidders compete for ``k`` identical lots sold one after another, and each
 bidder wants one lot. ``lot`` counts from 1, so ``m = n - lot + 1`` bidders are still in
-the market when that lot opens.
+the market when that lot opens. ``option_share`` drops the one-lot limit.
 """
+
+import functools
 
 
 def equilibrium(value: float, lot: int, n: int, k: int) -> float:
@@ -31,6 +33,30 @@ def myopic(value: float, lot: int, n: int, k: int) -> float:
 def truthful(value: float, lot: int, n: int, k: int) -> float:
     """Stop the clock at your own value: no shading at all."""
     return value
+
+
+@functools.cache
+def option_share(bidders: int, units: int, take_more: float) -> float:
+    """Share of the value to bid when the winner may take several units at one price.
+
+    After each unit the winner takes another with probability ``take_more`` while any
+    are left, then leaves. A bidder who waits may find nothing left to wait for, so
+    everyone shades less early on than under ``equilibrium``. ``take_more=0`` gives
+    ``equilibrium`` back and ``take_more=1`` gives ``myopic``. DERIVATIONS.md has the
+    steps. Values are uniform, and nobody knows how many units they will take.
+    """
+
+    def expected_units(left):
+        return sum(take_more**i for i in range(left))
+
+    waiting = sum(
+        take_more ** (taken - 1)
+        * (1 - take_more)
+        * expected_units(units - taken)
+        * (1 - option_share(bidders - 1, units - taken, take_more))
+        for taken in range(1, units)
+    )
+    return (bidders - 1) / bidders * (1 - waiting / expected_units(units))
 
 
 def rival_cdf(x: float, a: float, width: float) -> tuple[float, float]:

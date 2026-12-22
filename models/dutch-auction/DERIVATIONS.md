@@ -45,6 +45,47 @@ Both rules end at $5/6$. For a general continuous CDF, the numerical
 solver integrates the next bid curve against $d(F^r)$ and divides by
 $F(v)^r$. [Tests](tests/test_valuations.py) compare with the power family.
 
+## When the winner can take more than one
+
+At the flower auction the winner says how many units to take at the
+price on the clock. Suppose that after each unit the winner takes
+another with probability $w$ while any are left, then leaves. Nobody
+knows their own number in advance, and each unit is worth $v$.
+From $r$ units a winner expects to take $A_r=1+w+\dots+w^{r-1}$.
+
+Let $m$ bidders face $r$ units and bid $c_{m,r}v$. A bidder at the
+margin who loses to a rival with the same value is then the highest
+bidder left, so the next sale is certain, if there is one. The rival
+leaves $r-q$ units with probability $w^{q-1}(1-w)$. The first-order
+condition from the single lot becomes
+
+$$
+A_r\frac{d}{dv}\left[v^{m-1}c_{m,r}v\right]=(m-1)v^{m-1}
+\left[A_r-\sum_{q=1}^{r-1}w^{q-1}(1-w)A_{r-q}(1-c_{m-1,r-q})\right].
+$$
+
+Integrating from zero gives the recursion in
+[strategies.py](strategies.py), starting at $c_{m,1}=(m-1)/m$.
+
+$$
+c_{m,r}=\frac{m-1}{m}\left[1-\frac{1}{A_r}\sum_{q=1}^{r-1}
+w^{q-1}(1-w)A_{r-q}(1-c_{m-1,r-q})\right].
+$$
+
+At $w=0$ this is Weber's $(m-r)/m$. At $w=1$ it is the myopic
+$(m-1)/m$. In between, waiting is worth less than in Weber's auction
+because the units may be gone, so early bids are higher and prices
+fall on average when a later sale does happen. The next winner's
+value is the largest of $m-1$ uniform draws below the last one, so the
+mean log price change after $q$ units is
+
+$$
+\log\frac{c_{m-1,r-q}}{c_{m,r}}-\frac{1}{m-1}.
+$$
+
+[A test](tests/test_units.py) integrates the surplus of every other
+first bid without using the model, for two, three and four units.
+
 ## A flat mean can hide a lot of price changes
 
 In a homogeneous market the largest remaining value wins. The $j$-th

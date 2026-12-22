@@ -35,6 +35,9 @@ the model still got the frequency of price increases wrong later on.
 The next question I'd like to try is what happens when the winner can
 take more than one unit at the same price. That changes who comes back
 for the next sale, something rounding alone cannot do.
+[I tried it](models/dutch-auction/FINDINGS.md#letting-the-winner-take-more).
+It gets close to the average price drop, but it predicts far fewer
+price increases than the auction had.
 
 ## Where I want to contribute
 

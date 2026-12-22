@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays: does the model still run on Mesa's main branch?
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auction:
+    name: ${{ matrix.os }}, Mesa ${{ matrix.mesa }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, mesa: pinned }
+          - { os: windows-latest, mesa: pinned }
+          - { os: ubuntu-latest, mesa: main }
+    defaults:
+      run:
+        working-directory: models/dutch-auction
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - if: matrix.mesa == 'main'
+        run: python -m pip install --force-reinstall --no-deps "mesa @ git+https://github.com/mesa/mesa@main"
+      - run: python -m pytest -q

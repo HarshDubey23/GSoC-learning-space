@@ -158,9 +158,51 @@ frequency and its average size also answer different questions.
 These comparisons reuse sequences across ranks, and the last transition
 has only 27 observations. This is a descriptive check across ranks,
 with no independent market holdout. The field auction allowed buyers
-to take multiple units at one price. My model makes each winner leave
-after one. Introducing that choice and predicting how many transactions
-occur would be a stronger test than conditioning on the observed lengths.
+to take multiple units at one price. The scenarios above make each
+winner leave after one. The next section drops that limit.
+
+## Letting the winner take more
+
+Tables 4 and 5 of the same paper (p. 28) say how many units winners took
+and how the price moved. I add one number to the model, the chance that a
+winner takes one more unit at the same price. Two-unit lots set it: 940 of
+1,345 went in one sale, which gives 0.699. The mean change of -3.57% in the
+other 405 sets the number of bidders at 25. That is a fitted number, since the
+paper does not say how many people were bidding. [The bidding rule](DERIVATIONS.md#when-the-winner-can-take-more-than-one)
+follows from those two. Lots of three or more units are not used in the fit.
+
+| Units left | Change from sale 1 to 2, field | Predicted |
+| ---: | ---: | ---: |
+| 3 | -2.94% | -3.24% |
+| 4 | -2.35% | -2.88% |
+| 5 | -2.16% | -2.53% |
+| 6 | -2.06% | -2.21% |
+| 7 | -1.63% | -1.91% |
+| 8 | -0.64% | -1.64% |
+| 9 | -1.94% | -1.40% |
+| 10 | -1.12% | -1.18% |
+
+The mean miss is 0.40 points. Repeating the two-unit change for every
+length would miss by 1.71. The model gives a reason for the pattern: with
+few units left, the winner is more likely to take them all, so waiting is
+riskier and the first price is higher. Weber's rule alone predicts no mean change.
+
+[The full comparison](results/units.md) also shows where this fails.
+
+- **Prices rise far too rarely.** After a winner takes one unit, the model
+  raises the next price in 13% to 16% of lots. Table 2 has 46%. The average
+  change can be close while the individual changes are wrong.
+- **The split of three-unit lots is off.** The model has 48.8% going in one
+  sale, against 42.1%. Three-unit lots on their own give a chance of 0.652.
+- **Lots sold one unit at a time barely drop.** The first change is -0.73% in
+  those 128 lots and the model says -3.55%. In my model the number of units
+  taken says nothing about the price. In the field it seems to.
+- **The change from sale 2 to 3 fits less well**, with a mean miss of 0.69
+  points against 1.01 for repeating the two-unit change.
+
+Buyers here do not know in advance how many units they want, and every unit
+is worth the same to them. A buyer who knows they need three would bid
+differently. That is the assumption I would question first.
 
 ## How far the timing evidence goes
 
