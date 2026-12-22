@@ -131,6 +131,56 @@ def test_the_study_formulas_match_simulated_lots():
     assert abs(ones.mean() - p) < 4 * np.sqrt(p * (1 - p) / len(ones))
 
 
+def test_the_lot_sizes_give_back_the_sales_of_table_8():
+    take_more = 0.7
+    lots = study_units.lot_sizes(take_more)
+    sales = np.zeros(11)
+    for size, count in enumerate(lots, 1):
+        reach = np.zeros(11)  # chance that a sale starts with this many units left
+        reach[size] = 1
+        for left in range(size, 1, -1):
+            for taken in range(1, left):
+                reach[left - taken] += (
+                    reach[left] * take_more ** (taken - 1) * (1 - take_more)
+                )
+        sales += count * reach
+    assert sales[1:] == pytest.approx(study_units.SALES)
+    assert (lots > 0).all()
+
+
+def test_the_batch_matches_simulated_lots():
+    take_more, bidders, units = 0.5, 12, 4
+    lots = study_units.simulate(bidders, units, take_more, runs=1500)
+    prices = study_units.batch(bidders, [units] * 200_000, take_more)
+    moves = 100 * np.diff(np.log(prices), axis=1)
+    for j in range(units - 1):
+        mesa = np.array([d[j] for _, d in lots if len(d) > j])
+        fast = moves[~np.isnan(moves[:, j]), j]
+        assert abs(mesa.mean() - fast.mean()) < 4 * mesa.std() / np.sqrt(len(mesa))
+        goes_on = len(fast) / len(prices)
+        assert abs(len(mesa) / len(lots) - goes_on) < 4 * np.sqrt(
+            goes_on * (1 - goes_on) / len(lots)
+        )
+        rise = (fast > 0).mean()
+        assert abs((mesa > 0).mean() - rise) < 4 * np.sqrt(
+            rise * (1 - rise) / len(mesa)
+        )
+
+
+def test_the_noise_fills_the_spread_and_changes_nothing_else():
+    take_more, bidders = study_units.fit()
+    sizes = [2] * 200_000
+    quiet = study_units.batch(bidders, sizes, take_more)
+    noisy = study_units.batch(
+        bidders, sizes, take_more, study_units.missing_noise(bidders)
+    )
+    assert (np.isnan(quiet) == np.isnan(noisy)).all()
+    before, after = (100 * np.diff(np.log(p))[:, 0] for p in (quiet, noisy))
+    assert np.nanstd(before) == pytest.approx(100 / (bidders - 1), rel=0.02)
+    assert np.nanstd(after) == pytest.approx(study_units.field_spread(), rel=0.02)
+    assert np.nanmean(after) == pytest.approx(np.nanmean(before), abs=0.15)
+
+
 @pytest.mark.parametrize(
     "bad",
     [

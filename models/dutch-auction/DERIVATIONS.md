@@ -83,6 +83,12 @@ $$
 \log\frac{c_{m-1,r-q}}{c_{m,r}}-\frac{1}{m-1}.
 $$
 
+In a two-unit lot everything but the draw is constant, so the change has
+standard deviation $1/(n-1)$. If each sale adds its own noise with standard
+deviation $s$ to the log price, the change has variance
+$1/(n-1)^2+2s^2$. [The noise test](FINDINGS.md#why-the-price-does-not-rise-often-enough)
+sets $s$ from that.
+
 [A test](tests/test_units.py) integrates the surplus of every other
 first bid without using the model, for two, three and four units.
 

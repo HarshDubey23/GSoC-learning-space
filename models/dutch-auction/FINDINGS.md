@@ -189,9 +189,8 @@ riskier and the first price is higher. Weber's rule alone predicts no mean chang
 
 [The full comparison](results/units.md) also shows where this fails.
 
-- **Prices rise far too rarely.** After a winner takes one unit, the model
-  raises the next price in 13% to 16% of lots. Table 2 has 46%. The average
-  change can be close while the individual changes are wrong.
+- **Prices rise too rarely.** Between sales 1 and 2 the price goes up in 30.5%
+  of cases in the model and in 46% in Table 2. The next part looks at why.
 - **The split of three-unit lots is off.** The model has 48.8% going in one
   sale, against 42.1%. Three-unit lots on their own give a chance of 0.652.
 - **Lots sold one unit at a time barely drop.** The first change is -0.73% in
@@ -202,7 +201,45 @@ riskier and the first price is higher. Weber's rule alone predicts no mean chang
 
 Buyers here do not know in advance how many units they want, and every unit
 is worth the same to them. A buyer who knows they need three would bid
-differently. That is the assumption I would question first.
+differently.
+
+## Why the price does not rise often enough
+
+I first compared the 46% with the model's 13% to 16%. That was unfair. Those
+are the lots where the winner took exactly one unit, and the paper counts all
+of them. Table 8 has the number of sales by units left. With the chance of
+0.699 it gives 7,019 lots of one to ten units, and the paper has 7,034. Over
+that mix the model's share of rises is 30.5%.
+
+Part of the rest is spread. The two-unit change of -3.57% has a t-value of
+7.45 over 405 lots. If that is a plain test of the mean, single changes have a
+standard deviation of 9.6%. The model has 4.2%, and more bidders would make it
+smaller. So I give every sale its own random shift in price, with the standard
+deviation of 6.15% that fills the gap in two-unit lots. Bids ignore it and the
+average changes stay the same.
+
+![Left: the mean change from sale 1 to 2 against units left. Right: the share of price rises by sale, for the field, the model, and the model with noise](figures/8_units.png)
+
+Prices are rounded to match the ties between sales 1 and 2, as in the
+comparison above. Nothing else comes from Table 2.
+
+| | Rises 1→2 | Rises 2→3 | Rises 3→4 | Distance after sale 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Rose auctions | 46% | 29% | 22% | |
+| Model | 20% | 17% | 15% | 18.82 |
+| Model with noise | 31% | 30% | 28% | 8.79 |
+| Noise around a price that never moves | 40% | 40% | 40% | 14.00 |
+
+The distance halves, and noise alone does not get there. The closest market
+[above](#what-the-rose-auctions-rule-out) had 10.59 and needed half the
+bidders to be myopic. Here everyone follows the same equilibrium rule.
+
+**The first pair is still wrong**, 31% against 46%. The paper has more
+rises than falls there and still a mean change of -2.23%. That only adds up if
+the falls average at least 6.6% and are larger than the rises. Noise that is
+as likely to go up as down cannot make that shape. The table also cannot say
+what the noise is. Small differences between units, reaction times and buyers
+coming and going would all look like this.
 
 ## How far the timing evidence goes
 

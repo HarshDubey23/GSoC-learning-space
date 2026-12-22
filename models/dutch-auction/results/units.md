@@ -39,6 +39,24 @@ Mean miss 1→2, without the fitted change: 0.40 points. Repeating the two-unit 
 
 Mean miss 2→3, without the fitted change: 0.69 points. Repeating the two-unit change for every length misses by 1.01.
 
-## How often the price rises
+## Falls, ties and rises in all lots
 
-After a winner takes one unit, the model raises the next price in 13% of two-unit lots, up to 16% of ten-unit lots. Table 2 of the paper has 46% between sales 1 and 2.
+Table 8 and the chance above give 7019 lots of 1 to 10 units. The paper has 7,034.
+The t-value of the two-unit change puts its spread at 9.64%. The model has 4.17%. Noise of 6.15% per sale fills the gap.
+Shares are falls / ties / rises in percent, after rounding prices to a tick that gives the ties between sales 1 and 2. Table 2 is used for nothing else.
+
+| Sales | Field | Model | With noise | Noise only |
+|---|---:|---:|---:|---:|
+| 1→2 | 34.0 / 20.0 / 46.0 | 59.3 / 20.6 / 20.1 | 49.0 / 19.9 / 31.1 | 39.8 / 20.0 / 40.1 |
+| 2→3 | 42.0 / 29.0 / 29.0 | 61.6 / 21.0 / 17.4 | 49.6 / 20.5 / 29.8 | 39.8 / 20.0 / 40.2 |
+| 3→4 | 48.5 / 29.7 / 21.8 | 63.5 / 21.7 / 14.8 | 50.3 / 21.7 / 28.1 | 40.2 / 20.3 / 39.5 |
+| 4→5 | 47.0 / 31.0 / 22.0 | 65.8 / 22.4 / 11.7 | 51.6 / 22.2 / 26.2 | 40.3 / 19.7 / 40.0 |
+| 5→6 | 42.0 / 38.0 / 20.0 | 70.3 / 21.2 / 8.5 | 53.2 / 22.2 / 24.6 | 41.9 / 20.9 / 37.2 |
+| 6→7 | 18.8 / 51.5 / 29.7 | 71.0 / 22.2 / 6.8 | 48.7 / 26.7 / 24.6 | 43.3 / 18.3 / 38.4 |
+| Tick | | 0.012 | 0.044 | 0.050 |
+| Rises 1→2 before rounding | | 30.5 | 40.7 | 50.2 |
+| Distance after sale 2 | | 18.82 | 8.79 | 14.00 |
+
+Distance is the weighted total variation of [the first comparison](roses.md).
+
+After a winner takes exactly one unit the model raises the next price in 13% to 16% of lots. With 100 bidders in place of 25 it is 15% to 22%.
