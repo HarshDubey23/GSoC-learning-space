@@ -18,7 +18,6 @@ Later decisions use a ``Threshold`` crossing and each press is one scheduled eve
 from __future__ import annotations
 
 import copy
-import functools
 import math
 from dataclasses import asdict, dataclass
 
@@ -104,6 +103,10 @@ class Bidder(mesa.Agent):
             return min(START_PRICE, target + shift)
         return target
 
+    def press(self) -> None:
+        """The button press reaches the clock."""
+        self.model.clock.press(self)
+
     @property
     def surplus(self) -> float:
         return self.units * (self.value - self.paid)
@@ -133,8 +136,7 @@ class Clock(mesa.Agent, HasEmitters):
         self.sale: Sale | None = None
         # Highest stop price first; an exact tie keeps the bidder created first ahead.
         self._waiting = sorted(bids, key=lambda b: (-bids[b], b.unique_id))
-        # Mesa holds event callbacks weakly, so the clock keeps each press alive.
-        self._presses: dict[Bidder, tuple] = {}
+        self._presses = []
         # Set the limit before the price: setting the price arms the threshold,
         # and arming reads the limit (mesa#4336 discusses this order).
         self.best_bid = self._next_limit()
@@ -168,9 +170,10 @@ class Clock(mesa.Agent, HasEmitters):
             self.speed = self.model.slow_speed
         while self._waiting and self.bids[self._waiting[0]] >= reached:
             bidder = self._waiting.pop(0)
-            press = functools.partial(self.press, bidder)
-            event = self.model.schedule_event(press, after=bidder.delay)
-            self._presses[bidder] = (press, event)
+            # A method of the bidder and not a partial: Mesa holds callbacks weakly,
+            # and a deep copy of the model could lose a partial.
+            press = self.model.schedule_event(bidder.press, after=bidder.delay)
+            self._presses.append(press)
         # Moving the limit makes Mesa schedule the next crossing.
         self.best_bid = self._next_limit()
 
@@ -192,8 +195,8 @@ class Clock(mesa.Agent, HasEmitters):
             units=self.model.units_taken(),
         )
         self.best_bid = -math.inf
-        for _, event in self._presses.values():
-            event.cancel()
+        for press in self._presses:
+            press.cancel()
         self.model.close_lot(self.sale, winner)
 
 

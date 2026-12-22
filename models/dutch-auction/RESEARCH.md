@@ -442,7 +442,8 @@ both price paths.
   pickled. I first hit this in an earlier auction model and opened mesa#4907 for it.
   `test_a_pickle_taken_mid_lot_finishes_like_the_original` is marked as an expected
   failure; on the #4907 branch it passes. `copy.deepcopy` works today, and a deep copy
-  taken in the middle of a lot finishes exactly like the original run.
+  taken in the middle of a lot finishes exactly like the original run. Until 23 December
+  that was not true while a press was on its way, see the point about partials below.
 - **The order of assignment matters.** The threshold's limit (`best_bid`) has to be set
   before the price: setting the price arms the threshold, which reads the limit, and the
   other order raises `AttributeError: 'Clock' object has no attribute '_best_bid'`. This
@@ -456,8 +457,16 @@ both price paths.
   `decide` takes all bidders at the reached price at once.
 - **Mesa holds event callbacks weakly.** `schedule_event(functools.partial(...))` is
   refused ("function must be alive at Event creation"), and if the last reference goes
-  away before the event runs, the event does nothing and only warns. The clock keeps a
-  reference to every press it schedules.
+  away before the event runs, the event does nothing and only warns.
+- **A deep copy can lose a partial.** The clock used to schedule a partial of its own
+  method and keep a reference to it. A copy made between a press and its arrival could
+  still lose that press, so another bidder won. `copy.deepcopy` makes two copies of such
+  a partial, one for the event and one for the clock, and the event's copy is collected.
+  A press is now a method of the bidder, which has no such problem. The studies only copy
+  a market when a lot opens, when no press is on its way, so their results are the same.
+  The replay panel in the app copies the live market at any moment, so it was affected:
+  with a mean delay of 0.5, 120 of 3,876 copies (60 auctions, copied after every time
+  unit) ended with other sales than the market itself. Now none do.
 - **A slow clock costs empty steps.** Mesa's default step event still fires every time
   unit, so a lot at speed 1e-7 means ten million empty steps. I found this through a test
   that never finished.

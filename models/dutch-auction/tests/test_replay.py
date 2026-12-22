@@ -1,9 +1,12 @@
 """Exercise the same components and interventions used in the interactive demo."""
 
+import copy
+
 import pytest
 import solara
 
 from app import CHANGES, ClockView, Counterfactual, LiveAuction, PricePath
+from model import SequentialDutchAuction
 from study_delays import measures
 
 
@@ -37,3 +40,19 @@ def test_zero_floor_is_needed_to_reconcile_slopes():
     assert r["slope"] == pytest.approx(
         r["bid_slope"] - 2 * r["delay_slope"] + r["floor_slope"]
     )
+
+
+@pytest.mark.parametrize("seed", range(10))
+def test_a_copy_made_while_a_press_travels_ends_the_same(seed):
+    settings = dict(clock_speed=0.5, mean_delay=0.2, take_more=0.3, rng=seed)
+    original = SequentialDutchAuction(**settings)
+    original.run_to_end()
+    running = SequentialDutchAuction(**settings)
+    for sale in original.sales:
+        delay = next(b.delay for b in running.bidders if b.unique_id == sale.winner)
+        running.run_until(sale.sold_at - delay / 2)  # pressed, but not there yet
+        copied = copy.deepcopy(running)
+        copied.run_to_end()
+        assert copied.sales == original.sales
+    running.run_to_end()
+    assert running.sales == original.sales
