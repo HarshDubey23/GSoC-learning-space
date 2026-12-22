@@ -25,7 +25,14 @@ keep the first two winners, and change how the remaining bidders react.
 | [Work through the maths](models/dutch-auction/DERIVATIONS.md) | Derive the price path and check whether a delay changes the winner. |
 | [Original research notes](models/dutch-auction/RESEARCH.md) | Read the predictions, experiments and limitations for the first two rounds. |
 
-## What the model exposed in Mesa
+## [Rare events](models/rare-events/)
+
+How likely is something that happens once in 234 million runs? Saving Mesa's virus example
+while it is running gives an estimate in 12 seconds, which I checked against the exact chance.
+
+![Chance that the virus is still around: exact, from saved runs, and from separate runs](models/rare-events/chance.png)
+
+## What the auction exposed in Mesa
 
 - [Saving a running clock](https://github.com/mesa/mesa/pull/4907) exposed a
   serialization failure with a callable rate. The [regression test](models/dutch-auction/tests/test_model.py)

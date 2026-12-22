@@ -34,3 +34,4 @@ jobs:
       - if: matrix.mesa == 'main'
         run: python -m pip install --force-reinstall --no-deps "mesa @ git+https://github.com/mesa/mesa@main"
       - run: python -m pytest -q
+      - run: python -m pytest -q ../rare-events
