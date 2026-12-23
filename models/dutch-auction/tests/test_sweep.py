@@ -1,7 +1,7 @@
 """The scenario runner gives the same rows as the plain loop in experiments.py."""
 
 import csv
-import gzip
+from pathlib import Path
 
 import pytest
 
@@ -80,15 +80,19 @@ def test_from_dataframe_replications_keep_common_random_numbers():
 
 @pytest.mark.parametrize("name", ["sales", "bidders"])
 def test_the_first_stored_rows_come_back(name):
-    """Same columns and values. sweep.py checks every row, to the last digit."""
+    """Same columns and values. sweep.py checks every row, to the last digit.
+
+    ``tests/first_rows`` holds the first rows of the results, which are too large for git.
+    """
     config = next(iter(experiments.configurations()))
     rows = [
         {**config, "seed": seed, **experiments.first_round(row)}
         for seed in range(20)
         for row in getattr(experiments.run(config, seed), f"{name[:-1]}_rows")()
     ]
-    with gzip.open(experiments.RESULTS / f"{name}.csv.gz", "rt", newline="") as file:
-        for row, stored in zip(rows, csv.DictReader(file)):
+    path = Path(__file__).parent / "first_rows" / f"{name}.csv"
+    with path.open(newline="") as file:
+        for row, stored in zip(rows, csv.DictReader(file), strict=True):
             assert list(row) == list(stored)
             for key, value in row.items():
                 if isinstance(value, float):
