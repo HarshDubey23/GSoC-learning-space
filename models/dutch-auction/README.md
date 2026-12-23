@@ -33,6 +33,7 @@ python -m solara run app.py
 | [Slow the clock down](results/two_speeds.md) | A clock that slows down at 0.6 lost 0.107 of revenue to delays. One steady speed that took the same time per lot lost 0.316. |
 | [Compare with rose auctions](results/roses.md) | The mixed market came closer on later price changes but predicted far too many declines between sales 1 and 2. |
 | [Let the winner take several units](results/units.md) | Set on two-unit rose lots only, the model predicts the first price drop in longer lots to within 0.40 points on average. Prices rise too rarely, and [giving each sale its own noise](FINDINGS.md#why-the-price-does-not-rise-often-enough) explains part of that. |
+| [Vary every assumption at once](results/sensitivity.md) | [Each question has its own deciding assumption](FINDINGS.md#which-assumption-matters-most). Knowing the share of myopic bidders would remove only a third of the variance in the price trend, so a falling price alone does not show that bidders are myopic. |
 
 The timing study also lets one bidder optimize expected surplus against
 nine delayed rivals in a single sale. The multi-lot experiment uses a
@@ -47,6 +48,7 @@ python study_two_speeds.py
 python study_partial.py
 python study_roses.py
 python study_units.py
+python study_sensitivity.py 4  # about 10 minutes
 python sweep.py 6
 ```
 

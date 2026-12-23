@@ -241,6 +241,47 @@ as likely to go up as down cannot make that shape. The table also cannot say
 what the noise is. Small differences between units, reaction times and buyers
 coming and going would all look like this.
 
+## Which assumption matters most
+
+The rose tables don't say how many bidders there were, how they value a lot,
+how many of them look ahead or how fast they react. I had to assume all of it.
+So which of these would be worth measuring first?
+
+[study_sensitivity.py](study_sensitivity.py) varies them together, over 3,584
+combinations: 8 to 20 bidders, any share of myopic bidders, five shapes of
+values, and a price that falls by up to 0.4 while an average bidder reacts,
+with any share of that corrected. SciPy picks the combinations and Mesa's
+`run_scenarios` runs each one in the same 20 markets.
+
+![Three panels with the share of the variance each input is involved in, for the mean price, the price trend and the surplus lost](figures/9_sensitivity.png)
+
+**It depends on the question.** The [full table](results/sensitivity.md) has
+the intervals.
+
+- **The price level** depends mostly on what the values look like (0.60).
+  Whether bidders look ahead hardly matters (0.03).
+- **Who gets the lots** depends on how far the price falls during a reaction
+  (0.81). The share of myopic bidders does nothing here (0.00).
+- **The price trend** depends most on the share of myopic bidders, but knowing
+  that share exactly would remove only about a third of the variance (0.36).
+  The shape of the values (0.30) and the number of bidders (0.27) matter too.
+
+The last one limits what I can say about the roses. A falling price fits
+bidders who don't look ahead, but it can't show that they don't, as long as
+the number of bidders and their values are unknown.
+
+I started with six inputs. Clock speed and delay turned out to be one: only
+their product matters, the distance the price falls during a reaction. With
+the same product, the winners and prices are the same at every speed.
+[The test](tests/test_sensitivity.py) checks that, and compares the mean price
+and trend with [their exact values](theory.py).
+
+The answers hold for these ranges. A narrower range for the values would make
+them matter less. The intervals cover the choice of combinations and leave out
+the choice of markets. In 20 other markets the share of myopic bidders has
+0.56 for the trend instead of 0.43. The order stays the same there, except for
+one close pair in the surplus lost.
+
 ## How far the timing evidence goes
 
 [Katok and Kwasnica (2008), section 3.4](https://personal.utdallas.edu/~ekatok/dutch_post2.pdf)
