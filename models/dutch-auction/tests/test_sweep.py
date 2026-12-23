@@ -1,5 +1,10 @@
 """The scenario runner gives the same rows as the plain loop in experiments.py."""
 
+import csv
+import gzip
+
+import pytest
+
 import experiments
 from sweep import sweep
 
@@ -71,3 +76,22 @@ def test_from_dataframe_replications_keep_common_random_numbers():
     assert len(values) == 3
     assert all(len(draws) == 1 for draws in values.values())
     assert len(set().union(*values.values())) == 3  # and replications differ
+
+
+@pytest.mark.parametrize("name", ["sales", "bidders"])
+def test_the_first_stored_rows_come_back(name):
+    """Same columns and values. sweep.py checks every row, to the last digit."""
+    config = next(iter(experiments.configurations()))
+    rows = [
+        {**config, "seed": seed, **experiments.first_round(row)}
+        for seed in range(20)
+        for row in getattr(experiments.run(config, seed), f"{name[:-1]}_rows")()
+    ]
+    with gzip.open(experiments.RESULTS / f"{name}.csv.gz", "rt", newline="") as file:
+        for row, stored in zip(rows, csv.DictReader(file)):
+            assert list(row) == list(stored)
+            for key, value in row.items():
+                if isinstance(value, float):
+                    assert value == pytest.approx(float(stored[key]), abs=1e-12)
+                else:  # csv writes None as an empty cell
+                    assert ("" if value is None else str(value)) == stored[key]

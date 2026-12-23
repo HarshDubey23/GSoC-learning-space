@@ -44,8 +44,8 @@ def run(config: dict, seed: int) -> SequentialDutchAuction:
 
 
 def first_round(row: dict) -> dict:
-    """Drop the delay columns added later, so the checksums of the first round stand."""
-    return {k: v for k, v in row.items() if k not in ("bid", "delay")}
+    """Drop the columns added later, so the checksums of the first round stand."""
+    return {k: v for k, v in row.items() if k not in ("bid", "delay", "units")}
 
 
 def write(path: Path, rows: list[dict]) -> str:

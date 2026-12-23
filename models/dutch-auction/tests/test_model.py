@@ -5,6 +5,7 @@ import pickle
 
 import pytest
 
+import clocks
 from model import START_PRICE, SequentialDutchAuction
 from strategies import STRATEGIES, equilibrium, myopic, truthful
 
@@ -78,7 +79,7 @@ def test_bookkeeping(n_myopic, n_truthful):
     assert revenue + surplus == pytest.approx(
         sum(s.value for s in model.sales), abs=1e-12
     )
-    assert model.running is False
+    assert model.stopped
 
 
 def test_next_lot_opens_one_gap_after_a_sale():
@@ -150,11 +151,12 @@ def test_exact_tie_goes_to_the_first_bidder():
 
 
 def test_clock_reading_freezes_after_the_sale():
-    model = SequentialDutchAuction(n_bidders=3, n_lots=1, values=[0.2, 0.6, 0.4], rng=0)
+    model = SequentialDutchAuction(n_bidders=3, n_lots=2, values=[0.2, 0.6, 0.4], rng=0)
     model.run_for(1.0)
     assert model.clock.reading() == pytest.approx(START_PRICE - model.clock_speed)
-    model.run_to_end()
-    model.run_for(100)
+    while not model.sales:
+        model.run_for(1.0)
+    model.run_until(model.sales[0].sold_at + model.gap / 2)
     assert model.clock.reading() == model.sales[0].price
 
 
@@ -188,6 +190,7 @@ def test_a_deepcopy_taken_mid_lot_finishes_like_the_original():
 
 
 @pytest.mark.xfail(
+    clocks.API == "main",
     strict=True,
     raises=AttributeError,
     reason="Mesa main cannot pickle a ContinuousState with a callable rate (mesa#4907)",

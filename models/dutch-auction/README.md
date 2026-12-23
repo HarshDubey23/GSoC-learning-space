@@ -58,5 +58,21 @@ worker processes and checks that all 42,000 runs reproduce the stored
 [checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
-give the checks behind them. Mesa is pinned to [66b8c18](https://github.com/mesa/mesa/commit/66b8c1801f6a998b332756b6ec23c5c24dd84ff9).
+give the checks behind them. Mesa is pinned to [4c0f4cc](https://github.com/mesa/mesa/commit/4c0f4cc3b896da8f4879c6fb3b418b5ecfdd4f1d).
 One pickle test is an expected failure on that revision. Rewind uses in-memory copies.
+
+## Check another version of Mesa
+
+Mesa is still deciding how a value that changes over time should work. The
+[clock](clocks/) is written three times: for
+[Mesa main](clocks/main.py) and for the proposals
+[#5018](clocks/pr5018.py) and [#5045](clocks/pr5045.py). Everything else is the same
+code, so the same tests run on each of them:
+
+```bash
+python check_mesa.py main 5045 5018 ../mesa
+```
+
+A number is a pull request to Mesa, and the last one is a folder. The tests compare the
+sales with ledgers worked out without Mesa. The same can be run
+[on GitHub](https://github.com/HarshDubey23/GSoC-learning-space/actions/workflows/check-mesa.yml).

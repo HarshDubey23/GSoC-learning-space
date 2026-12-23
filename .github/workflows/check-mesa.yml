@@ -1,0 +1,28 @@
+name: check a Mesa pull request
+
+on:
+  workflow_dispatch:
+    inputs:
+      mesa:
+        description: Pull request numbers, branches or commits of mesa/mesa
+        default: main 5045 5018
+
+permissions:
+  contents: read
+
+jobs:
+  auction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: models/dutch-auction
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements.txt
+      - run: python check_mesa.py $MESA | tee -a "$GITHUB_STEP_SUMMARY"
+        env:
+          MESA: ${{ inputs.mesa }}

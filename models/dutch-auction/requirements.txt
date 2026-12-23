@@ -1,6 +1,6 @@
 # Tested with these versions. Mesa is pinned to the main-branch commit the model was
 # built on, because ContinuousState and Threshold are not in a released Mesa yet.
-mesa[viz] @ git+https://github.com/mesa/mesa@66b8c1801f6a998b332756b6ec23c5c24dd84ff9
+mesa[viz] @ git+https://github.com/mesa/mesa@4c0f4cc3b896da8f4879c6fb3b418b5ecfdd4f1d
 numpy==2.4.1
 scipy==1.18.1
 pandas==2.3.3

@@ -11,47 +11,23 @@ The first press stops the clock; that bidder pays what the clock shows and leave
 the next lot opens after a short gap. With no delays this is a sealed-bid auction; with
 delays the clock speed changes who wins and what they pay.
 
-The clock uses a Mesa ``ContinuousState``. Decisions at opening run immediately.
-Later decisions use a ``Threshold`` crossing and each press is one scheduled event.
+The clock (``clocks``) uses a Mesa ``ContinuousState``. Decisions at opening run
+immediately. Later decisions use a ``Threshold`` crossing and each press is one scheduled
+event.
 """
 
 from __future__ import annotations
 
 import copy
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import asdict
 
 import mesa
-from mesa.experimental.mesa_signals import HasEmitters, Observable
 from mesa.experimental.scenarios import Scenario
-from mesa.experimental.states import ContinuousState, Threshold
 
+from clocks import START_PRICE, Clock, Sale
 from strategies import STRATEGIES, best_response_stop, option_share
 from valuations import VALUATIONS
-
-START_PRICE = 1.0
-
-
-def _falling(clock: Clock) -> float:
-    return -clock.speed
-
-
-@dataclass(frozen=True)
-class Sale:
-    """One stop of the clock: one lot, or more when the winner takes several."""
-
-    lot: int  # counts the stops
-    opened_at: float
-    sold_at: float
-    price: float  # what the clock shows one delay after the stop price
-    clock_price: float  # the clock's own reading at the press, for checking
-    winner: int  # unique_id of the winning bidder
-    strategy: str
-    value: float
-    bidders: int  # bidders still in the market when the lot opened
-    bid: float = math.nan  # the winner's stop price
-    delay: float = 0.0  # the winner's reaction delay
-    units: int = 1  # lots taken at this price
 
 
 class Bidder(mesa.Agent):
@@ -103,6 +79,10 @@ class Bidder(mesa.Agent):
             return min(START_PRICE, target + shift)
         return target
 
+    def decide(self) -> None:
+        """The clock reached my stop price."""
+        self.model.clock.send(self)
+
     def press(self) -> None:
         """The button press reaches the clock."""
         self.model.clock.press(self)
@@ -110,94 +90,6 @@ class Bidder(mesa.Agent):
     @property
     def surplus(self) -> float:
         return self.units * (self.value - self.paid)
-
-
-class Clock(mesa.Agent, HasEmitters):
-    """The Dutch clock for one lot."""
-
-    price = ContinuousState(fallback_value=START_PRICE, rate=_falling)
-    # Observable, or the price would keep falling at the old speed after a change.
-    speed = Observable()
-    # The next price where something happens: a stop price, or the start of the slow part.
-    best_bid = Observable()
-    _decide = Threshold(
-        state=price, limit=best_bid, callback="decide", direction="falling"
-    )
-
-    def __init__(
-        self, model: SequentialDutchAuction, lot: int, bids: dict, speed: float
-    ):
-        super().__init__(model)
-        self.lot = lot
-        self.bids = bids
-        self.speed = self._fast = speed
-        self._slow_from = model.slow_from
-        self.opened_at = model.time
-        self.sale: Sale | None = None
-        # Highest stop price first; an exact tie keeps the bidder created first ahead.
-        self._waiting = sorted(bids, key=lambda b: (-bids[b], b.unique_id))
-        self._presses = []
-        # Set the limit before the price: setting the price arms the threshold,
-        # and arming reads the limit (mesa#4336 discusses this order).
-        self.best_bid = self._next_limit()
-        self.price = START_PRICE
-        # A limit at the opening price has no future crossing. Dispatch all
-        # opening decisions now, while their presses still incur the full delay.
-        if self.best_bid == START_PRICE:
-            self.decide()
-
-    def reading(self) -> float:
-        """The price shown on the clock: falling while open, frozen once sold."""
-        return self.price if self.sale is None else self.sale.price
-
-    def shown_after(self, price: float, delay: float) -> float:
-        """What the clock shows ``delay`` after it showed ``price``."""
-        slow_from = self.model.slow_from
-        fast = min(delay, max(0.0, (price - slow_from) / self._fast))
-        slow = self.model.slow_speed * (delay - fast)
-        return max(0.0, price - self._fast * fast - slow)
-
-    def _next_limit(self) -> float:
-        """-inf means nothing is left to wait for."""
-        bid = self.bids[self._waiting[0]] if self._waiting else -math.inf
-        return max(bid, self._slow_from)
-
-    def decide(self) -> None:
-        """The clock reached ``best_bid``: those bidders press, each after its delay."""
-        reached = self.best_bid
-        if reached == self._slow_from:
-            self._slow_from = -math.inf
-            self.speed = self.model.slow_speed
-        while self._waiting and self.bids[self._waiting[0]] >= reached:
-            bidder = self._waiting.pop(0)
-            # A method of the bidder and not a partial: Mesa holds callbacks weakly,
-            # and a deep copy of the model could lose a partial.
-            press = self.model.schedule_event(bidder.press, after=bidder.delay)
-            self._presses.append(press)
-        # Moving the limit makes Mesa schedule the next crossing.
-        self.best_bid = self._next_limit()
-
-    def press(self, winner: Bidder) -> None:
-        """The first press to arrive stops the clock."""
-        bid = self.bids[winner]
-        self.sale = Sale(
-            lot=self.lot,
-            opened_at=self.opened_at,
-            sold_at=self.model.time,
-            price=self.shown_after(bid, winner.delay),
-            clock_price=self.price,
-            winner=winner.unique_id,
-            strategy=winner.strategy,
-            value=winner.value,
-            bidders=len(self.bids),
-            bid=bid,
-            delay=winner.delay,
-            units=self.model.units_taken(),
-        )
-        self.best_bid = -math.inf
-        for press in self._presses:
-            press.cancel()
-        self.model.close_lot(self.sale, winner)
 
 
 class SequentialDutchAuction(mesa.Model):
@@ -369,7 +261,7 @@ class SequentialDutchAuction(mesa.Model):
             self._record()
         lot = len(self.sales) + 1
         bids = {b: b.stop_price(lot) for b in self.bidders if b.lot_won is None}
-        self.clock = Clock(self, lot, bids, self.clock_speed)
+        self.clock = Clock(self, lot, bids)
 
     def close_lot(self, sale: Sale, winner: Bidder) -> None:
         winner.lot_won = sale.lot
@@ -379,7 +271,7 @@ class SequentialDutchAuction(mesa.Model):
         if self.lots_left:
             self.schedule_event(self.open_lot, after=self.gap)
         else:
-            self.running = False
+            self.stop()
 
     def run_to_end(self) -> None:
         """Run until every lot is sold.
@@ -387,7 +279,6 @@ class SequentialDutchAuction(mesa.Model):
         A lot takes at most 1 / clock_speed + the longest delay + gap.
         """
         longest = max(b.delay for b in self.bidders)
-        # Not self.running: mesa#4905 removes it, and the sales say when to stop.
         while self.lots_left:
             self.run_for(START_PRICE / self.clock_speed + longest + self.gap)
 
