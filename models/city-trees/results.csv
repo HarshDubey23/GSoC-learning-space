@@ -1,0 +1,4001 @@
+trees,city,rule,saved,too_late
+10,0,nearest,9,0
+10,0,"nearest, skip lost",9,0
+10,0,first to die,9,1
+10,0,"first to die, skip lost",9,0
+10,1,nearest,8,0
+10,1,"nearest, skip lost",8,0
+10,1,first to die,8,2
+10,1,"first to die, skip lost",9,0
+10,2,nearest,8,0
+10,2,"nearest, skip lost",8,0
+10,2,first to die,9,1
+10,2,"first to die, skip lost",9,0
+10,3,nearest,10,0
+10,3,"nearest, skip lost",10,0
+10,3,first to die,10,0
+10,3,"first to die, skip lost",10,0
+10,4,nearest,10,0
+10,4,"nearest, skip lost",10,0
+10,4,first to die,10,0
+10,4,"first to die, skip lost",10,0
+10,5,nearest,9,0
+10,5,"nearest, skip lost",9,0
+10,5,first to die,10,0
+10,5,"first to die, skip lost",10,0
+10,6,nearest,10,0
+10,6,"nearest, skip lost",10,0
+10,6,first to die,10,0
+10,6,"first to die, skip lost",10,0
+10,7,nearest,9,0
+10,7,"nearest, skip lost",9,0
+10,7,first to die,10,0
+10,7,"first to die, skip lost",10,0
+10,8,nearest,9,0
+10,8,"nearest, skip lost",9,0
+10,8,first to die,10,0
+10,8,"first to die, skip lost",10,0
+10,9,nearest,10,0
+10,9,"nearest, skip lost",10,0
+10,9,first to die,10,0
+10,9,"first to die, skip lost",10,0
+10,10,nearest,10,0
+10,10,"nearest, skip lost",10,0
+10,10,first to die,10,0
+10,10,"first to die, skip lost",10,0
+10,11,nearest,10,0
+10,11,"nearest, skip lost",10,0
+10,11,first to die,10,0
+10,11,"first to die, skip lost",10,0
+10,12,nearest,10,0
+10,12,"nearest, skip lost",10,0
+10,12,first to die,10,0
+10,12,"first to die, skip lost",10,0
+10,13,nearest,10,0
+10,13,"nearest, skip lost",10,0
+10,13,first to die,10,0
+10,13,"first to die, skip lost",10,0
+10,14,nearest,9,1
+10,14,"nearest, skip lost",9,0
+10,14,first to die,10,0
+10,14,"first to die, skip lost",10,0
+10,15,nearest,9,0
+10,15,"nearest, skip lost",9,0
+10,15,first to die,9,1
+10,15,"first to die, skip lost",9,0
+10,16,nearest,10,0
+10,16,"nearest, skip lost",10,0
+10,16,first to die,10,0
+10,16,"first to die, skip lost",10,0
+10,17,nearest,10,0
+10,17,"nearest, skip lost",10,0
+10,17,first to die,10,0
+10,17,"first to die, skip lost",10,0
+10,18,nearest,10,0
+10,18,"nearest, skip lost",10,0
+10,18,first to die,10,0
+10,18,"first to die, skip lost",10,0
+10,19,nearest,10,0
+10,19,"nearest, skip lost",10,0
+10,19,first to die,10,0
+10,19,"first to die, skip lost",10,0
+10,20,nearest,10,0
+10,20,"nearest, skip lost",10,0
+10,20,first to die,10,0
+10,20,"first to die, skip lost",10,0
+10,21,nearest,10,0
+10,21,"nearest, skip lost",10,0
+10,21,first to die,10,0
+10,21,"first to die, skip lost",10,0
+10,22,nearest,10,0
+10,22,"nearest, skip lost",10,0
+10,22,first to die,10,0
+10,22,"first to die, skip lost",10,0
+10,23,nearest,10,0
+10,23,"nearest, skip lost",10,0
+10,23,first to die,10,0
+10,23,"first to die, skip lost",10,0
+10,24,nearest,10,0
+10,24,"nearest, skip lost",10,0
+10,24,first to die,10,0
+10,24,"first to die, skip lost",10,0
+10,25,nearest,9,0
+10,25,"nearest, skip lost",9,0
+10,25,first to die,9,1
+10,25,"first to die, skip lost",9,0
+10,26,nearest,9,0
+10,26,"nearest, skip lost",9,0
+10,26,first to die,10,0
+10,26,"first to die, skip lost",10,0
+10,27,nearest,9,0
+10,27,"nearest, skip lost",9,0
+10,27,first to die,10,0
+10,27,"first to die, skip lost",10,0
+10,28,nearest,10,0
+10,28,"nearest, skip lost",10,0
+10,28,first to die,10,0
+10,28,"first to die, skip lost",10,0
+10,29,nearest,10,0
+10,29,"nearest, skip lost",10,0
+10,29,first to die,10,0
+10,29,"first to die, skip lost",10,0
+10,30,nearest,10,0
+10,30,"nearest, skip lost",10,0
+10,30,first to die,10,0
+10,30,"first to die, skip lost",10,0
+10,31,nearest,9,0
+10,31,"nearest, skip lost",9,0
+10,31,first to die,10,0
+10,31,"first to die, skip lost",10,0
+10,32,nearest,10,0
+10,32,"nearest, skip lost",10,0
+10,32,first to die,10,0
+10,32,"first to die, skip lost",10,0
+10,33,nearest,7,1
+10,33,"nearest, skip lost",7,0
+10,33,first to die,10,0
+10,33,"first to die, skip lost",10,0
+10,34,nearest,9,0
+10,34,"nearest, skip lost",9,0
+10,34,first to die,10,0
+10,34,"first to die, skip lost",10,0
+10,35,nearest,7,0
+10,35,"nearest, skip lost",7,0
+10,35,first to die,10,0
+10,35,"first to die, skip lost",10,0
+10,36,nearest,10,0
+10,36,"nearest, skip lost",10,0
+10,36,first to die,10,0
+10,36,"first to die, skip lost",10,0
+10,37,nearest,10,0
+10,37,"nearest, skip lost",10,0
+10,37,first to die,10,0
+10,37,"first to die, skip lost",10,0
+10,38,nearest,10,0
+10,38,"nearest, skip lost",10,0
+10,38,first to die,10,0
+10,38,"first to die, skip lost",10,0
+10,39,nearest,10,0
+10,39,"nearest, skip lost",10,0
+10,39,first to die,10,0
+10,39,"first to die, skip lost",10,0
+10,40,nearest,9,0
+10,40,"nearest, skip lost",9,0
+10,40,first to die,10,0
+10,40,"first to die, skip lost",10,0
+10,41,nearest,10,0
+10,41,"nearest, skip lost",10,0
+10,41,first to die,10,0
+10,41,"first to die, skip lost",10,0
+10,42,nearest,9,1
+10,42,"nearest, skip lost",9,0
+10,42,first to die,10,0
+10,42,"first to die, skip lost",10,0
+10,43,nearest,9,0
+10,43,"nearest, skip lost",9,0
+10,43,first to die,10,0
+10,43,"first to die, skip lost",10,0
+10,44,nearest,10,0
+10,44,"nearest, skip lost",10,0
+10,44,first to die,10,0
+10,44,"first to die, skip lost",10,0
+10,45,nearest,9,1
+10,45,"nearest, skip lost",9,0
+10,45,first to die,10,0
+10,45,"first to die, skip lost",10,0
+10,46,nearest,10,0
+10,46,"nearest, skip lost",10,0
+10,46,first to die,10,0
+10,46,"first to die, skip lost",10,0
+10,47,nearest,9,0
+10,47,"nearest, skip lost",9,0
+10,47,first to die,10,0
+10,47,"first to die, skip lost",10,0
+10,48,nearest,10,0
+10,48,"nearest, skip lost",10,0
+10,48,first to die,10,0
+10,48,"first to die, skip lost",10,0
+10,49,nearest,10,0
+10,49,"nearest, skip lost",10,0
+10,49,first to die,10,0
+10,49,"first to die, skip lost",10,0
+20,0,nearest,18,0
+20,0,"nearest, skip lost",18,0
+20,0,first to die,19,1
+20,0,"first to die, skip lost",19,0
+20,1,nearest,19,0
+20,1,"nearest, skip lost",19,0
+20,1,first to die,20,0
+20,1,"first to die, skip lost",20,0
+20,2,nearest,19,0
+20,2,"nearest, skip lost",19,0
+20,2,first to die,20,0
+20,2,"first to die, skip lost",20,0
+20,3,nearest,19,0
+20,3,"nearest, skip lost",19,0
+20,3,first to die,19,1
+20,3,"first to die, skip lost",19,0
+20,4,nearest,17,1
+20,4,"nearest, skip lost",16,0
+20,4,first to die,19,1
+20,4,"first to die, skip lost",19,0
+20,5,nearest,20,0
+20,5,"nearest, skip lost",20,0
+20,5,first to die,20,0
+20,5,"first to die, skip lost",20,0
+20,6,nearest,18,1
+20,6,"nearest, skip lost",18,0
+20,6,first to die,19,1
+20,6,"first to die, skip lost",19,0
+20,7,nearest,19,0
+20,7,"nearest, skip lost",19,0
+20,7,first to die,19,1
+20,7,"first to die, skip lost",19,0
+20,8,nearest,20,0
+20,8,"nearest, skip lost",20,0
+20,8,first to die,20,0
+20,8,"first to die, skip lost",20,0
+20,9,nearest,19,0
+20,9,"nearest, skip lost",19,0
+20,9,first to die,20,0
+20,9,"first to die, skip lost",20,0
+20,10,nearest,19,1
+20,10,"nearest, skip lost",19,0
+20,10,first to die,20,0
+20,10,"first to die, skip lost",20,0
+20,11,nearest,19,1
+20,11,"nearest, skip lost",18,0
+20,11,first to die,19,1
+20,11,"first to die, skip lost",19,0
+20,12,nearest,17,1
+20,12,"nearest, skip lost",17,0
+20,12,first to die,18,2
+20,12,"first to die, skip lost",19,0
+20,13,nearest,18,1
+20,13,"nearest, skip lost",16,0
+20,13,first to die,20,0
+20,13,"first to die, skip lost",20,0
+20,14,nearest,18,0
+20,14,"nearest, skip lost",18,0
+20,14,first to die,19,1
+20,14,"first to die, skip lost",19,0
+20,15,nearest,17,0
+20,15,"nearest, skip lost",17,0
+20,15,first to die,19,1
+20,15,"first to die, skip lost",19,0
+20,16,nearest,18,0
+20,16,"nearest, skip lost",18,0
+20,16,first to die,18,2
+20,16,"first to die, skip lost",19,0
+20,17,nearest,20,0
+20,17,"nearest, skip lost",20,0
+20,17,first to die,20,0
+20,17,"first to die, skip lost",20,0
+20,18,nearest,17,1
+20,18,"nearest, skip lost",17,0
+20,18,first to die,20,0
+20,18,"first to die, skip lost",20,0
+20,19,nearest,16,0
+20,19,"nearest, skip lost",16,0
+20,19,first to die,19,1
+20,19,"first to die, skip lost",19,0
+20,20,nearest,20,0
+20,20,"nearest, skip lost",20,0
+20,20,first to die,20,0
+20,20,"first to die, skip lost",20,0
+20,21,nearest,16,1
+20,21,"nearest, skip lost",16,0
+20,21,first to die,18,2
+20,21,"first to die, skip lost",19,0
+20,22,nearest,19,0
+20,22,"nearest, skip lost",19,0
+20,22,first to die,19,1
+20,22,"first to die, skip lost",19,0
+20,23,nearest,18,0
+20,23,"nearest, skip lost",18,0
+20,23,first to die,19,1
+20,23,"first to die, skip lost",19,0
+20,24,nearest,19,0
+20,24,"nearest, skip lost",19,0
+20,24,first to die,20,0
+20,24,"first to die, skip lost",20,0
+20,25,nearest,19,0
+20,25,"nearest, skip lost",19,0
+20,25,first to die,19,1
+20,25,"first to die, skip lost",19,0
+20,26,nearest,19,0
+20,26,"nearest, skip lost",19,0
+20,26,first to die,20,0
+20,26,"first to die, skip lost",20,0
+20,27,nearest,19,0
+20,27,"nearest, skip lost",19,0
+20,27,first to die,20,0
+20,27,"first to die, skip lost",20,0
+20,28,nearest,18,0
+20,28,"nearest, skip lost",18,0
+20,28,first to die,20,0
+20,28,"first to die, skip lost",20,0
+20,29,nearest,18,0
+20,29,"nearest, skip lost",18,0
+20,29,first to die,19,1
+20,29,"first to die, skip lost",19,0
+20,30,nearest,17,1
+20,30,"nearest, skip lost",17,0
+20,30,first to die,20,0
+20,30,"first to die, skip lost",20,0
+20,31,nearest,17,1
+20,31,"nearest, skip lost",17,0
+20,31,first to die,20,0
+20,31,"first to die, skip lost",20,0
+20,32,nearest,17,0
+20,32,"nearest, skip lost",17,0
+20,32,first to die,18,1
+20,32,"first to die, skip lost",18,0
+20,33,nearest,18,0
+20,33,"nearest, skip lost",18,0
+20,33,first to die,20,0
+20,33,"first to die, skip lost",20,0
+20,34,nearest,16,0
+20,34,"nearest, skip lost",16,0
+20,34,first to die,18,2
+20,34,"first to die, skip lost",18,0
+20,35,nearest,18,0
+20,35,"nearest, skip lost",18,0
+20,35,first to die,20,0
+20,35,"first to die, skip lost",20,0
+20,36,nearest,19,0
+20,36,"nearest, skip lost",19,0
+20,36,first to die,20,0
+20,36,"first to die, skip lost",20,0
+20,37,nearest,20,0
+20,37,"nearest, skip lost",20,0
+20,37,first to die,20,0
+20,37,"first to die, skip lost",20,0
+20,38,nearest,18,1
+20,38,"nearest, skip lost",18,0
+20,38,first to die,20,0
+20,38,"first to die, skip lost",20,0
+20,39,nearest,17,0
+20,39,"nearest, skip lost",17,0
+20,39,first to die,19,1
+20,39,"first to die, skip lost",19,0
+20,40,nearest,19,0
+20,40,"nearest, skip lost",19,0
+20,40,first to die,20,0
+20,40,"first to die, skip lost",20,0
+20,41,nearest,18,1
+20,41,"nearest, skip lost",18,0
+20,41,first to die,20,0
+20,41,"first to die, skip lost",20,0
+20,42,nearest,17,0
+20,42,"nearest, skip lost",17,0
+20,42,first to die,19,1
+20,42,"first to die, skip lost",19,0
+20,43,nearest,18,0
+20,43,"nearest, skip lost",18,0
+20,43,first to die,18,2
+20,43,"first to die, skip lost",19,0
+20,44,nearest,19,0
+20,44,"nearest, skip lost",19,0
+20,44,first to die,20,0
+20,44,"first to die, skip lost",20,0
+20,45,nearest,17,0
+20,45,"nearest, skip lost",17,0
+20,45,first to die,20,0
+20,45,"first to die, skip lost",20,0
+20,46,nearest,18,0
+20,46,"nearest, skip lost",18,0
+20,46,first to die,18,2
+20,46,"first to die, skip lost",19,0
+20,47,nearest,19,0
+20,47,"nearest, skip lost",19,0
+20,47,first to die,20,0
+20,47,"first to die, skip lost",20,0
+20,48,nearest,19,0
+20,48,"nearest, skip lost",19,0
+20,48,first to die,20,0
+20,48,"first to die, skip lost",20,0
+20,49,nearest,20,0
+20,49,"nearest, skip lost",20,0
+20,49,first to die,20,0
+20,49,"first to die, skip lost",20,0
+30,0,nearest,26,0
+30,0,"nearest, skip lost",26,0
+30,0,first to die,30,0
+30,0,"first to die, skip lost",30,0
+30,1,nearest,28,0
+30,1,"nearest, skip lost",28,0
+30,1,first to die,29,1
+30,1,"first to die, skip lost",29,0
+30,2,nearest,28,0
+30,2,"nearest, skip lost",28,0
+30,2,first to die,30,0
+30,2,"first to die, skip lost",30,0
+30,3,nearest,27,1
+30,3,"nearest, skip lost",27,0
+30,3,first to die,30,0
+30,3,"first to die, skip lost",30,0
+30,4,nearest,27,1
+30,4,"nearest, skip lost",27,0
+30,4,first to die,25,4
+30,4,"first to die, skip lost",28,0
+30,5,nearest,24,0
+30,5,"nearest, skip lost",24,0
+30,5,first to die,30,0
+30,5,"first to die, skip lost",30,0
+30,6,nearest,25,0
+30,6,"nearest, skip lost",25,0
+30,6,first to die,27,1
+30,6,"first to die, skip lost",27,0
+30,7,nearest,25,0
+30,7,"nearest, skip lost",25,0
+30,7,first to die,29,1
+30,7,"first to die, skip lost",29,0
+30,8,nearest,27,0
+30,8,"nearest, skip lost",27,0
+30,8,first to die,30,0
+30,8,"first to die, skip lost",30,0
+30,9,nearest,27,1
+30,9,"nearest, skip lost",27,0
+30,9,first to die,30,0
+30,9,"first to die, skip lost",30,0
+30,10,nearest,27,1
+30,10,"nearest, skip lost",27,0
+30,10,first to die,30,0
+30,10,"first to die, skip lost",30,0
+30,11,nearest,26,0
+30,11,"nearest, skip lost",26,0
+30,11,first to die,28,1
+30,11,"first to die, skip lost",28,0
+30,12,nearest,24,0
+30,12,"nearest, skip lost",24,0
+30,12,first to die,28,2
+30,12,"first to die, skip lost",29,0
+30,13,nearest,25,1
+30,13,"nearest, skip lost",25,0
+30,13,first to die,28,1
+30,13,"first to die, skip lost",28,0
+30,14,nearest,28,0
+30,14,"nearest, skip lost",28,0
+30,14,first to die,30,0
+30,14,"first to die, skip lost",30,0
+30,15,nearest,29,0
+30,15,"nearest, skip lost",29,0
+30,15,first to die,30,0
+30,15,"first to die, skip lost",30,0
+30,16,nearest,23,1
+30,16,"nearest, skip lost",23,0
+30,16,first to die,25,3
+30,16,"first to die, skip lost",27,0
+30,17,nearest,28,0
+30,17,"nearest, skip lost",28,0
+30,17,first to die,30,0
+30,17,"first to die, skip lost",30,0
+30,18,nearest,26,0
+30,18,"nearest, skip lost",26,0
+30,18,first to die,30,0
+30,18,"first to die, skip lost",30,0
+30,19,nearest,23,0
+30,19,"nearest, skip lost",23,0
+30,19,first to die,24,4
+30,19,"first to die, skip lost",27,0
+30,20,nearest,26,0
+30,20,"nearest, skip lost",26,0
+30,20,first to die,29,1
+30,20,"first to die, skip lost",29,0
+30,21,nearest,26,1
+30,21,"nearest, skip lost",25,0
+30,21,first to die,30,0
+30,21,"first to die, skip lost",30,0
+30,22,nearest,29,0
+30,22,"nearest, skip lost",29,0
+30,22,first to die,30,0
+30,22,"first to die, skip lost",30,0
+30,23,nearest,25,0
+30,23,"nearest, skip lost",25,0
+30,23,first to die,26,2
+30,23,"first to die, skip lost",28,0
+30,24,nearest,26,0
+30,24,"nearest, skip lost",26,0
+30,24,first to die,28,1
+30,24,"first to die, skip lost",28,0
+30,25,nearest,27,0
+30,25,"nearest, skip lost",27,0
+30,25,first to die,28,2
+30,25,"first to die, skip lost",29,0
+30,26,nearest,26,1
+30,26,"nearest, skip lost",26,0
+30,26,first to die,30,0
+30,26,"first to die, skip lost",30,0
+30,27,nearest,28,0
+30,27,"nearest, skip lost",28,0
+30,27,first to die,30,0
+30,27,"first to die, skip lost",30,0
+30,28,nearest,26,0
+30,28,"nearest, skip lost",26,0
+30,28,first to die,29,1
+30,28,"first to die, skip lost",29,0
+30,29,nearest,27,1
+30,29,"nearest, skip lost",27,0
+30,29,first to die,29,1
+30,29,"first to die, skip lost",29,0
+30,30,nearest,26,0
+30,30,"nearest, skip lost",26,0
+30,30,first to die,30,0
+30,30,"first to die, skip lost",30,0
+30,31,nearest,24,0
+30,31,"nearest, skip lost",24,0
+30,31,first to die,29,1
+30,31,"first to die, skip lost",29,0
+30,32,nearest,27,0
+30,32,"nearest, skip lost",27,0
+30,32,first to die,30,0
+30,32,"first to die, skip lost",30,0
+30,33,nearest,27,0
+30,33,"nearest, skip lost",27,0
+30,33,first to die,30,0
+30,33,"first to die, skip lost",30,0
+30,34,nearest,24,0
+30,34,"nearest, skip lost",24,0
+30,34,first to die,24,3
+30,34,"first to die, skip lost",27,0
+30,35,nearest,25,0
+30,35,"nearest, skip lost",25,0
+30,35,first to die,28,2
+30,35,"first to die, skip lost",29,0
+30,36,nearest,29,0
+30,36,"nearest, skip lost",29,0
+30,36,first to die,30,0
+30,36,"first to die, skip lost",30,0
+30,37,nearest,26,1
+30,37,"nearest, skip lost",26,0
+30,37,first to die,27,3
+30,37,"first to die, skip lost",28,0
+30,38,nearest,25,0
+30,38,"nearest, skip lost",25,0
+30,38,first to die,25,5
+30,38,"first to die, skip lost",29,0
+30,39,nearest,26,1
+30,39,"nearest, skip lost",26,0
+30,39,first to die,29,1
+30,39,"first to die, skip lost",29,0
+30,40,nearest,27,1
+30,40,"nearest, skip lost",27,0
+30,40,first to die,30,0
+30,40,"first to die, skip lost",30,0
+30,41,nearest,28,0
+30,41,"nearest, skip lost",28,0
+30,41,first to die,30,0
+30,41,"first to die, skip lost",30,0
+30,42,nearest,28,0
+30,42,"nearest, skip lost",28,0
+30,42,first to die,30,0
+30,42,"first to die, skip lost",30,0
+30,43,nearest,29,0
+30,43,"nearest, skip lost",29,0
+30,43,first to die,29,1
+30,43,"first to die, skip lost",29,0
+30,44,nearest,24,0
+30,44,"nearest, skip lost",24,0
+30,44,first to die,25,3
+30,44,"first to die, skip lost",27,0
+30,45,nearest,27,0
+30,45,"nearest, skip lost",27,0
+30,45,first to die,28,2
+30,45,"first to die, skip lost",29,0
+30,46,nearest,26,0
+30,46,"nearest, skip lost",26,0
+30,46,first to die,30,0
+30,46,"first to die, skip lost",30,0
+30,47,nearest,25,2
+30,47,"nearest, skip lost",26,0
+30,47,first to die,30,0
+30,47,"first to die, skip lost",30,0
+30,48,nearest,28,0
+30,48,"nearest, skip lost",28,0
+30,48,first to die,30,0
+30,48,"first to die, skip lost",30,0
+30,49,nearest,29,0
+30,49,"nearest, skip lost",29,0
+30,49,first to die,30,0
+30,49,"first to die, skip lost",30,0
+40,0,nearest,33,0
+40,0,"nearest, skip lost",33,0
+40,0,first to die,32,6
+40,0,"first to die, skip lost",38,0
+40,1,nearest,36,0
+40,1,"nearest, skip lost",36,0
+40,1,first to die,39,1
+40,1,"first to die, skip lost",39,0
+40,2,nearest,35,0
+40,2,"nearest, skip lost",35,0
+40,2,first to die,39,1
+40,2,"first to die, skip lost",39,0
+40,3,nearest,32,0
+40,3,"nearest, skip lost",32,0
+40,3,first to die,40,0
+40,3,"first to die, skip lost",40,0
+40,4,nearest,36,0
+40,4,"nearest, skip lost",36,0
+40,4,first to die,40,0
+40,4,"first to die, skip lost",40,0
+40,5,nearest,36,0
+40,5,"nearest, skip lost",36,0
+40,5,first to die,38,1
+40,5,"first to die, skip lost",38,0
+40,6,nearest,33,0
+40,6,"nearest, skip lost",33,0
+40,6,first to die,40,0
+40,6,"first to die, skip lost",40,0
+40,7,nearest,34,1
+40,7,"nearest, skip lost",34,0
+40,7,first to die,40,0
+40,7,"first to die, skip lost",40,0
+40,8,nearest,34,0
+40,8,"nearest, skip lost",34,0
+40,8,first to die,40,0
+40,8,"first to die, skip lost",40,0
+40,9,nearest,36,1
+40,9,"nearest, skip lost",36,0
+40,9,first to die,40,0
+40,9,"first to die, skip lost",40,0
+40,10,nearest,34,0
+40,10,"nearest, skip lost",34,0
+40,10,first to die,37,3
+40,10,"first to die, skip lost",38,0
+40,11,nearest,34,0
+40,11,"nearest, skip lost",34,0
+40,11,first to die,38,2
+40,11,"first to die, skip lost",39,0
+40,12,nearest,35,0
+40,12,"nearest, skip lost",35,0
+40,12,first to die,40,0
+40,12,"first to die, skip lost",40,0
+40,13,nearest,29,2
+40,13,"nearest, skip lost",30,0
+40,13,first to die,29,9
+40,13,"first to die, skip lost",37,0
+40,14,nearest,37,0
+40,14,"nearest, skip lost",37,0
+40,14,first to die,40,0
+40,14,"first to die, skip lost",40,0
+40,15,nearest,35,0
+40,15,"nearest, skip lost",35,0
+40,15,first to die,40,0
+40,15,"first to die, skip lost",40,0
+40,16,nearest,30,1
+40,16,"nearest, skip lost",30,0
+40,16,first to die,35,3
+40,16,"first to die, skip lost",36,0
+40,17,nearest,35,0
+40,17,"nearest, skip lost",35,0
+40,17,first to die,38,2
+40,17,"first to die, skip lost",39,0
+40,18,nearest,36,0
+40,18,"nearest, skip lost",36,0
+40,18,first to die,38,2
+40,18,"first to die, skip lost",39,0
+40,19,nearest,36,1
+40,19,"nearest, skip lost",36,0
+40,19,first to die,39,1
+40,19,"first to die, skip lost",39,0
+40,20,nearest,30,0
+40,20,"nearest, skip lost",30,0
+40,20,first to die,36,3
+40,20,"first to die, skip lost",38,0
+40,21,nearest,33,0
+40,21,"nearest, skip lost",33,0
+40,21,first to die,38,2
+40,21,"first to die, skip lost",39,0
+40,22,nearest,31,1
+40,22,"nearest, skip lost",31,0
+40,22,first to die,36,2
+40,22,"first to die, skip lost",38,0
+40,23,nearest,33,0
+40,23,"nearest, skip lost",33,0
+40,23,first to die,34,5
+40,23,"first to die, skip lost",37,0
+40,24,nearest,36,1
+40,24,"nearest, skip lost",33,0
+40,24,first to die,39,1
+40,24,"first to die, skip lost",39,0
+40,25,nearest,33,0
+40,25,"nearest, skip lost",33,0
+40,25,first to die,38,2
+40,25,"first to die, skip lost",39,0
+40,26,nearest,32,1
+40,26,"nearest, skip lost",32,0
+40,26,first to die,36,3
+40,26,"first to die, skip lost",38,0
+40,27,nearest,35,0
+40,27,"nearest, skip lost",35,0
+40,27,first to die,36,2
+40,27,"first to die, skip lost",37,0
+40,28,nearest,35,1
+40,28,"nearest, skip lost",36,0
+40,28,first to die,39,1
+40,28,"first to die, skip lost",39,0
+40,29,nearest,38,1
+40,29,"nearest, skip lost",37,0
+40,29,first to die,39,1
+40,29,"first to die, skip lost",39,0
+40,30,nearest,36,0
+40,30,"nearest, skip lost",36,0
+40,30,first to die,40,0
+40,30,"first to die, skip lost",40,0
+40,31,nearest,34,0
+40,31,"nearest, skip lost",34,0
+40,31,first to die,37,3
+40,31,"first to die, skip lost",39,0
+40,32,nearest,36,0
+40,32,"nearest, skip lost",36,0
+40,32,first to die,40,0
+40,32,"first to die, skip lost",40,0
+40,33,nearest,35,0
+40,33,"nearest, skip lost",35,0
+40,33,first to die,40,0
+40,33,"first to die, skip lost",40,0
+40,34,nearest,31,1
+40,34,"nearest, skip lost",31,0
+40,34,first to die,32,2
+40,34,"first to die, skip lost",35,0
+40,35,nearest,31,0
+40,35,"nearest, skip lost",31,0
+40,35,first to die,30,6
+40,35,"first to die, skip lost",35,0
+40,36,nearest,38,0
+40,36,"nearest, skip lost",38,0
+40,36,first to die,40,0
+40,36,"first to die, skip lost",40,0
+40,37,nearest,34,0
+40,37,"nearest, skip lost",34,0
+40,37,first to die,40,0
+40,37,"first to die, skip lost",40,0
+40,38,nearest,33,0
+40,38,"nearest, skip lost",33,0
+40,38,first to die,40,0
+40,38,"first to die, skip lost",40,0
+40,39,nearest,34,1
+40,39,"nearest, skip lost",34,0
+40,39,first to die,31,9
+40,39,"first to die, skip lost",39,0
+40,40,nearest,34,0
+40,40,"nearest, skip lost",34,0
+40,40,first to die,39,1
+40,40,"first to die, skip lost",39,0
+40,41,nearest,33,0
+40,41,"nearest, skip lost",33,0
+40,41,first to die,37,3
+40,41,"first to die, skip lost",39,0
+40,42,nearest,34,0
+40,42,"nearest, skip lost",34,0
+40,42,first to die,40,0
+40,42,"first to die, skip lost",40,0
+40,43,nearest,35,0
+40,43,"nearest, skip lost",35,0
+40,43,first to die,38,2
+40,43,"first to die, skip lost",39,0
+40,44,nearest,29,1
+40,44,"nearest, skip lost",29,0
+40,44,first to die,31,4
+40,44,"first to die, skip lost",35,0
+40,45,nearest,32,0
+40,45,"nearest, skip lost",32,0
+40,45,first to die,30,6
+40,45,"first to die, skip lost",37,0
+40,46,nearest,35,0
+40,46,"nearest, skip lost",35,0
+40,46,first to die,38,2
+40,46,"first to die, skip lost",39,0
+40,47,nearest,35,1
+40,47,"nearest, skip lost",35,0
+40,47,first to die,39,1
+40,47,"first to die, skip lost",39,0
+40,48,nearest,34,1
+40,48,"nearest, skip lost",34,0
+40,48,first to die,39,1
+40,48,"first to die, skip lost",39,0
+40,49,nearest,36,0
+40,49,"nearest, skip lost",36,0
+40,49,first to die,38,2
+40,49,"first to die, skip lost",39,0
+50,0,nearest,41,1
+50,0,"nearest, skip lost",41,0
+50,0,first to die,48,2
+50,0,"first to die, skip lost",49,0
+50,1,nearest,44,0
+50,1,"nearest, skip lost",44,0
+50,1,first to die,50,0
+50,1,"first to die, skip lost",50,0
+50,2,nearest,41,0
+50,2,"nearest, skip lost",41,0
+50,2,first to die,50,0
+50,2,"first to die, skip lost",50,0
+50,3,nearest,41,2
+50,3,"nearest, skip lost",42,0
+50,3,first to die,47,3
+50,3,"first to die, skip lost",49,0
+50,4,nearest,40,0
+50,4,"nearest, skip lost",40,0
+50,4,first to die,49,1
+50,4,"first to die, skip lost",49,0
+50,5,nearest,41,1
+50,5,"nearest, skip lost",41,0
+50,5,first to die,50,0
+50,5,"first to die, skip lost",50,0
+50,6,nearest,40,1
+50,6,"nearest, skip lost",40,0
+50,6,first to die,45,3
+50,6,"first to die, skip lost",47,0
+50,7,nearest,39,0
+50,7,"nearest, skip lost",39,0
+50,7,first to die,44,4
+50,7,"first to die, skip lost",46,0
+50,8,nearest,39,0
+50,8,"nearest, skip lost",39,0
+50,8,first to die,49,1
+50,8,"first to die, skip lost",49,0
+50,9,nearest,45,0
+50,9,"nearest, skip lost",45,0
+50,9,first to die,50,0
+50,9,"first to die, skip lost",50,0
+50,10,nearest,40,1
+50,10,"nearest, skip lost",40,0
+50,10,first to die,45,4
+50,10,"first to die, skip lost",47,0
+50,11,nearest,42,0
+50,11,"nearest, skip lost",42,0
+50,11,first to die,48,2
+50,11,"first to die, skip lost",49,0
+50,12,nearest,41,0
+50,12,"nearest, skip lost",41,0
+50,12,first to die,50,0
+50,12,"first to die, skip lost",50,0
+50,13,nearest,40,0
+50,13,"nearest, skip lost",40,0
+50,13,first to die,47,2
+50,13,"first to die, skip lost",49,0
+50,14,nearest,42,0
+50,14,"nearest, skip lost",42,0
+50,14,first to die,49,1
+50,14,"first to die, skip lost",49,0
+50,15,nearest,45,0
+50,15,"nearest, skip lost",45,0
+50,15,first to die,49,1
+50,15,"first to die, skip lost",49,0
+50,16,nearest,38,0
+50,16,"nearest, skip lost",38,0
+50,16,first to die,47,3
+50,16,"first to die, skip lost",48,0
+50,17,nearest,42,0
+50,17,"nearest, skip lost",42,0
+50,17,first to die,46,3
+50,17,"first to die, skip lost",49,0
+50,18,nearest,40,2
+50,18,"nearest, skip lost",41,0
+50,18,first to die,47,3
+50,18,"first to die, skip lost",49,0
+50,19,nearest,39,2
+50,19,"nearest, skip lost",41,0
+50,19,first to die,46,2
+50,19,"first to die, skip lost",48,0
+50,20,nearest,38,1
+50,20,"nearest, skip lost",38,0
+50,20,first to die,41,6
+50,20,"first to die, skip lost",47,0
+50,21,nearest,39,0
+50,21,"nearest, skip lost",39,0
+50,21,first to die,41,6
+50,21,"first to die, skip lost",47,0
+50,22,nearest,43,0
+50,22,"nearest, skip lost",43,0
+50,22,first to die,50,0
+50,22,"first to die, skip lost",50,0
+50,23,nearest,45,0
+50,23,"nearest, skip lost",45,0
+50,23,first to die,50,0
+50,23,"first to die, skip lost",50,0
+50,24,nearest,39,0
+50,24,"nearest, skip lost",39,0
+50,24,first to die,47,2
+50,24,"first to die, skip lost",48,0
+50,25,nearest,35,0
+50,25,"nearest, skip lost",35,0
+50,25,first to die,32,11
+50,25,"first to die, skip lost",43,0
+50,26,nearest,42,0
+50,26,"nearest, skip lost",42,0
+50,26,first to die,50,0
+50,26,"first to die, skip lost",50,0
+50,27,nearest,39,1
+50,27,"nearest, skip lost",39,0
+50,27,first to die,48,2
+50,27,"first to die, skip lost",49,0
+50,28,nearest,40,0
+50,28,"nearest, skip lost",40,0
+50,28,first to die,49,1
+50,28,"first to die, skip lost",49,0
+50,29,nearest,46,0
+50,29,"nearest, skip lost",46,0
+50,29,first to die,50,0
+50,29,"first to die, skip lost",50,0
+50,30,nearest,42,0
+50,30,"nearest, skip lost",42,0
+50,30,first to die,50,0
+50,30,"first to die, skip lost",50,0
+50,31,nearest,39,0
+50,31,"nearest, skip lost",39,0
+50,31,first to die,38,9
+50,31,"first to die, skip lost",47,0
+50,32,nearest,42,0
+50,32,"nearest, skip lost",42,0
+50,32,first to die,48,1
+50,32,"first to die, skip lost",48,0
+50,33,nearest,41,1
+50,33,"nearest, skip lost",41,0
+50,33,first to die,50,0
+50,33,"first to die, skip lost",50,0
+50,34,nearest,39,0
+50,34,"nearest, skip lost",39,0
+50,34,first to die,42,4
+50,34,"first to die, skip lost",45,0
+50,35,nearest,37,0
+50,35,"nearest, skip lost",37,0
+50,35,first to die,36,9
+50,35,"first to die, skip lost",44,0
+50,36,nearest,35,0
+50,36,"nearest, skip lost",35,0
+50,36,first to die,35,8
+50,36,"first to die, skip lost",45,0
+50,37,nearest,42,2
+50,37,"nearest, skip lost",42,0
+50,37,first to die,50,0
+50,37,"first to die, skip lost",50,0
+50,38,nearest,41,0
+50,38,"nearest, skip lost",41,0
+50,38,first to die,47,3
+50,38,"first to die, skip lost",49,0
+50,39,nearest,39,1
+50,39,"nearest, skip lost",39,0
+50,39,first to die,44,4
+50,39,"first to die, skip lost",47,0
+50,40,nearest,43,1
+50,40,"nearest, skip lost",43,0
+50,40,first to die,47,2
+50,40,"first to die, skip lost",48,0
+50,41,nearest,44,0
+50,41,"nearest, skip lost",44,0
+50,41,first to die,50,0
+50,41,"first to die, skip lost",50,0
+50,42,nearest,39,1
+50,42,"nearest, skip lost",41,0
+50,42,first to die,50,0
+50,42,"first to die, skip lost",50,0
+50,43,nearest,41,0
+50,43,"nearest, skip lost",41,0
+50,43,first to die,48,2
+50,43,"first to die, skip lost",49,0
+50,44,nearest,38,1
+50,44,"nearest, skip lost",38,0
+50,44,first to die,42,5
+50,44,"first to die, skip lost",46,0
+50,45,nearest,40,0
+50,45,"nearest, skip lost",40,0
+50,45,first to die,42,4
+50,45,"first to die, skip lost",46,0
+50,46,nearest,42,1
+50,46,"nearest, skip lost",42,0
+50,46,first to die,47,2
+50,46,"first to die, skip lost",47,0
+50,47,nearest,41,0
+50,47,"nearest, skip lost",41,0
+50,47,first to die,48,1
+50,47,"first to die, skip lost",48,0
+50,48,nearest,40,1
+50,48,"nearest, skip lost",40,0
+50,48,first to die,46,2
+50,48,"first to die, skip lost",48,0
+50,49,nearest,44,0
+50,49,"nearest, skip lost",44,0
+50,49,first to die,48,2
+50,49,"first to die, skip lost",49,0
+60,0,nearest,47,0
+60,0,"nearest, skip lost",47,0
+60,0,first to die,49,7
+60,0,"first to die, skip lost",56,0
+60,1,nearest,43,2
+60,1,"nearest, skip lost",43,0
+60,1,first to die,51,6
+60,1,"first to die, skip lost",56,0
+60,2,nearest,52,0
+60,2,"nearest, skip lost",52,0
+60,2,first to die,57,1
+60,2,"first to die, skip lost",57,0
+60,3,nearest,47,0
+60,3,"nearest, skip lost",47,0
+60,3,first to die,38,15
+60,3,"first to die, skip lost",53,0
+60,4,nearest,43,0
+60,4,"nearest, skip lost",43,0
+60,4,first to die,44,9
+60,4,"first to die, skip lost",52,0
+60,5,nearest,46,1
+60,5,"nearest, skip lost",47,0
+60,5,first to die,52,6
+60,5,"first to die, skip lost",58,0
+60,6,nearest,50,0
+60,6,"nearest, skip lost",50,0
+60,6,first to die,59,1
+60,6,"first to die, skip lost",59,0
+60,7,nearest,46,1
+60,7,"nearest, skip lost",46,0
+60,7,first to die,45,10
+60,7,"first to die, skip lost",53,0
+60,8,nearest,45,0
+60,8,"nearest, skip lost",45,0
+60,8,first to die,50,5
+60,8,"first to die, skip lost",54,0
+60,9,nearest,48,0
+60,9,"nearest, skip lost",48,0
+60,9,first to die,58,2
+60,9,"first to die, skip lost",59,0
+60,10,nearest,49,0
+60,10,"nearest, skip lost",49,0
+60,10,first to die,54,5
+60,10,"first to die, skip lost",58,0
+60,11,nearest,47,0
+60,11,"nearest, skip lost",47,0
+60,11,first to die,54,4
+60,11,"first to die, skip lost",56,0
+60,12,nearest,45,2
+60,12,"nearest, skip lost",46,0
+60,12,first to die,51,7
+60,12,"first to die, skip lost",56,0
+60,13,nearest,44,1
+60,13,"nearest, skip lost",43,0
+60,13,first to die,45,9
+60,13,"first to die, skip lost",54,0
+60,14,nearest,46,0
+60,14,"nearest, skip lost",46,0
+60,14,first to die,56,2
+60,14,"first to die, skip lost",58,0
+60,15,nearest,47,0
+60,15,"nearest, skip lost",47,0
+60,15,first to die,52,6
+60,15,"first to die, skip lost",57,0
+60,16,nearest,50,2
+60,16,"nearest, skip lost",51,0
+60,16,first to die,59,1
+60,16,"first to die, skip lost",59,0
+60,17,nearest,48,0
+60,17,"nearest, skip lost",48,0
+60,17,first to die,55,4
+60,17,"first to die, skip lost",58,0
+60,18,nearest,49,0
+60,18,"nearest, skip lost",49,0
+60,18,first to die,52,5
+60,18,"first to die, skip lost",57,0
+60,19,nearest,50,0
+60,19,"nearest, skip lost",50,0
+60,19,first to die,57,2
+60,19,"first to die, skip lost",58,0
+60,20,nearest,45,1
+60,20,"nearest, skip lost",45,0
+60,20,first to die,52,2
+60,20,"first to die, skip lost",54,0
+60,21,nearest,47,1
+60,21,"nearest, skip lost",47,0
+60,21,first to die,52,5
+60,21,"first to die, skip lost",56,0
+60,22,nearest,45,0
+60,22,"nearest, skip lost",45,0
+60,22,first to die,52,5
+60,22,"first to die, skip lost",57,0
+60,23,nearest,44,0
+60,23,"nearest, skip lost",44,0
+60,23,first to die,53,3
+60,23,"first to die, skip lost",56,0
+60,24,nearest,44,2
+60,24,"nearest, skip lost",44,0
+60,24,first to die,50,4
+60,24,"first to die, skip lost",54,0
+60,25,nearest,46,2
+60,25,"nearest, skip lost",47,0
+60,25,first to die,58,1
+60,25,"first to die, skip lost",58,0
+60,26,nearest,47,0
+60,26,"nearest, skip lost",47,0
+60,26,first to die,52,6
+60,26,"first to die, skip lost",56,0
+60,27,nearest,44,0
+60,27,"nearest, skip lost",44,0
+60,27,first to die,51,6
+60,27,"first to die, skip lost",56,0
+60,28,nearest,49,0
+60,28,"nearest, skip lost",49,0
+60,28,first to die,60,0
+60,28,"first to die, skip lost",60,0
+60,29,nearest,51,0
+60,29,"nearest, skip lost",51,0
+60,29,first to die,58,2
+60,29,"first to die, skip lost",59,0
+60,30,nearest,49,1
+60,30,"nearest, skip lost",49,0
+60,30,first to die,60,0
+60,30,"first to die, skip lost",60,0
+60,31,nearest,42,1
+60,31,"nearest, skip lost",42,0
+60,31,first to die,51,7
+60,31,"first to die, skip lost",57,0
+60,32,nearest,46,2
+60,32,"nearest, skip lost",47,0
+60,32,first to die,55,4
+60,32,"first to die, skip lost",58,0
+60,33,nearest,52,1
+60,33,"nearest, skip lost",52,0
+60,33,first to die,55,4
+60,33,"first to die, skip lost",58,0
+60,34,nearest,44,0
+60,34,"nearest, skip lost",44,0
+60,34,first to die,51,6
+60,34,"first to die, skip lost",57,0
+60,35,nearest,41,0
+60,35,"nearest, skip lost",41,0
+60,35,first to die,33,16
+60,35,"first to die, skip lost",47,0
+60,36,nearest,42,1
+60,36,"nearest, skip lost",42,0
+60,36,first to die,41,13
+60,36,"first to die, skip lost",54,0
+60,37,nearest,47,0
+60,37,"nearest, skip lost",47,0
+60,37,first to die,51,7
+60,37,"first to die, skip lost",58,0
+60,38,nearest,44,0
+60,38,"nearest, skip lost",44,0
+60,38,first to die,34,19
+60,38,"first to die, skip lost",55,0
+60,39,nearest,49,0
+60,39,"nearest, skip lost",49,0
+60,39,first to die,54,4
+60,39,"first to die, skip lost",57,0
+60,40,nearest,43,0
+60,40,"nearest, skip lost",43,0
+60,40,first to die,40,16
+60,40,"first to die, skip lost",54,0
+60,41,nearest,49,0
+60,41,"nearest, skip lost",49,0
+60,41,first to die,60,0
+60,41,"first to die, skip lost",60,0
+60,42,nearest,45,0
+60,42,"nearest, skip lost",45,0
+60,42,first to die,49,7
+60,42,"first to die, skip lost",55,0
+60,43,nearest,47,0
+60,43,"nearest, skip lost",47,0
+60,43,first to die,57,2
+60,43,"first to die, skip lost",59,0
+60,44,nearest,48,0
+60,44,"nearest, skip lost",48,0
+60,44,first to die,49,8
+60,44,"first to die, skip lost",55,0
+60,45,nearest,46,2
+60,45,"nearest, skip lost",47,0
+60,45,first to die,56,3
+60,45,"first to die, skip lost",57,0
+60,46,nearest,46,0
+60,46,"nearest, skip lost",46,0
+60,46,first to die,58,2
+60,46,"first to die, skip lost",59,0
+60,47,nearest,47,0
+60,47,"nearest, skip lost",47,0
+60,47,first to die,56,2
+60,47,"first to die, skip lost",58,0
+60,48,nearest,49,0
+60,48,"nearest, skip lost",49,0
+60,48,first to die,60,0
+60,48,"first to die, skip lost",60,0
+60,49,nearest,52,0
+60,49,"nearest, skip lost",52,0
+60,49,first to die,60,0
+60,49,"first to die, skip lost",60,0
+70,0,nearest,56,0
+70,0,"nearest, skip lost",56,0
+70,0,first to die,62,5
+70,0,"first to die, skip lost",67,0
+70,1,nearest,52,1
+70,1,"nearest, skip lost",52,0
+70,1,first to die,40,21
+70,1,"first to die, skip lost",62,0
+70,2,nearest,54,0
+70,2,"nearest, skip lost",54,0
+70,2,first to die,55,11
+70,2,"first to die, skip lost",67,0
+70,3,nearest,51,1
+70,3,"nearest, skip lost",51,0
+70,3,first to die,45,16
+70,3,"first to die, skip lost",61,0
+70,4,nearest,55,0
+70,4,"nearest, skip lost",55,0
+70,4,first to die,60,8
+70,4,"first to die, skip lost",67,0
+70,5,nearest,58,0
+70,5,"nearest, skip lost",58,0
+70,5,first to die,47,16
+70,5,"first to die, skip lost",65,0
+70,6,nearest,53,0
+70,6,"nearest, skip lost",53,0
+70,6,first to die,62,5
+70,6,"first to die, skip lost",66,0
+70,7,nearest,50,0
+70,7,"nearest, skip lost",50,0
+70,7,first to die,54,8
+70,7,"first to die, skip lost",63,0
+70,8,nearest,49,1
+70,8,"nearest, skip lost",49,0
+70,8,first to die,49,15
+70,8,"first to die, skip lost",64,0
+70,9,nearest,54,1
+70,9,"nearest, skip lost",54,0
+70,9,first to die,59,9
+70,9,"first to die, skip lost",67,0
+70,10,nearest,51,1
+70,10,"nearest, skip lost",51,0
+70,10,first to die,48,13
+70,10,"first to die, skip lost",61,0
+70,11,nearest,51,1
+70,11,"nearest, skip lost",53,0
+70,11,first to die,49,17
+70,11,"first to die, skip lost",64,0
+70,12,nearest,54,0
+70,12,"nearest, skip lost",54,0
+70,12,first to die,46,13
+70,12,"first to die, skip lost",59,0
+70,13,nearest,55,0
+70,13,"nearest, skip lost",55,0
+70,13,first to die,59,9
+70,13,"first to die, skip lost",66,0
+70,14,nearest,57,1
+70,14,"nearest, skip lost",58,0
+70,14,first to die,52,12
+70,14,"first to die, skip lost",63,0
+70,15,nearest,54,0
+70,15,"nearest, skip lost",54,0
+70,15,first to die,56,10
+70,15,"first to die, skip lost",65,0
+70,16,nearest,53,1
+70,16,"nearest, skip lost",54,0
+70,16,first to die,58,6
+70,16,"first to die, skip lost",64,0
+70,17,nearest,53,0
+70,17,"nearest, skip lost",53,0
+70,17,first to die,41,21
+70,17,"first to die, skip lost",64,0
+70,18,nearest,52,0
+70,18,"nearest, skip lost",52,0
+70,18,first to die,55,10
+70,18,"first to die, skip lost",65,0
+70,19,nearest,55,1
+70,19,"nearest, skip lost",55,0
+70,19,first to die,59,8
+70,19,"first to die, skip lost",66,0
+70,20,nearest,56,0
+70,20,"nearest, skip lost",56,0
+70,20,first to die,63,3
+70,20,"first to die, skip lost",66,0
+70,21,nearest,53,1
+70,21,"nearest, skip lost",53,0
+70,21,first to die,53,12
+70,21,"first to die, skip lost",65,0
+70,22,nearest,54,0
+70,22,"nearest, skip lost",54,0
+70,22,first to die,68,1
+70,22,"first to die, skip lost",69,0
+70,23,nearest,52,0
+70,23,"nearest, skip lost",52,0
+70,23,first to die,55,12
+70,23,"first to die, skip lost",67,0
+70,24,nearest,54,0
+70,24,"nearest, skip lost",54,0
+70,24,first to die,56,8
+70,24,"first to die, skip lost",63,0
+70,25,nearest,53,1
+70,25,"nearest, skip lost",53,0
+70,25,first to die,55,10
+70,25,"first to die, skip lost",65,0
+70,26,nearest,54,0
+70,26,"nearest, skip lost",54,0
+70,26,first to die,46,18
+70,26,"first to die, skip lost",65,0
+70,27,nearest,52,1
+70,27,"nearest, skip lost",52,0
+70,27,first to die,50,11
+70,27,"first to die, skip lost",61,0
+70,28,nearest,50,2
+70,28,"nearest, skip lost",50,0
+70,28,first to die,59,6
+70,28,"first to die, skip lost",64,0
+70,29,nearest,56,2
+70,29,"nearest, skip lost",57,0
+70,29,first to die,48,12
+70,29,"first to die, skip lost",61,0
+70,30,nearest,55,1
+70,30,"nearest, skip lost",55,0
+70,30,first to die,59,6
+70,30,"first to die, skip lost",64,0
+70,31,nearest,50,0
+70,31,"nearest, skip lost",50,0
+70,31,first to die,63,5
+70,31,"first to die, skip lost",67,0
+70,32,nearest,54,3
+70,32,"nearest, skip lost",56,0
+70,32,first to die,45,17
+70,32,"first to die, skip lost",64,0
+70,33,nearest,53,1
+70,33,"nearest, skip lost",54,0
+70,33,first to die,55,9
+70,33,"first to die, skip lost",63,0
+70,34,nearest,51,4
+70,34,"nearest, skip lost",54,0
+70,34,first to die,58,8
+70,34,"first to die, skip lost",66,0
+70,35,nearest,55,0
+70,35,"nearest, skip lost",55,0
+70,35,first to die,70,0
+70,35,"first to die, skip lost",70,0
+70,36,nearest,53,0
+70,36,"nearest, skip lost",53,0
+70,36,first to die,53,11
+70,36,"first to die, skip lost",65,0
+70,37,nearest,52,1
+70,37,"nearest, skip lost",52,0
+70,37,first to die,39,21
+70,37,"first to die, skip lost",61,0
+70,38,nearest,59,1
+70,38,"nearest, skip lost",61,0
+70,38,first to die,63,6
+70,38,"first to die, skip lost",68,0
+70,39,nearest,53,2
+70,39,"nearest, skip lost",54,0
+70,39,first to die,48,13
+70,39,"first to die, skip lost",62,0
+70,40,nearest,49,1
+70,40,"nearest, skip lost",49,0
+70,40,first to die,51,11
+70,40,"first to die, skip lost",62,0
+70,41,nearest,55,0
+70,41,"nearest, skip lost",55,0
+70,41,first to die,68,1
+70,41,"first to die, skip lost",69,0
+70,42,nearest,53,0
+70,42,"nearest, skip lost",53,0
+70,42,first to die,45,17
+70,42,"first to die, skip lost",63,0
+70,43,nearest,52,0
+70,43,"nearest, skip lost",52,0
+70,43,first to die,47,17
+70,43,"first to die, skip lost",63,0
+70,44,nearest,50,0
+70,44,"nearest, skip lost",50,0
+70,44,first to die,59,7
+70,44,"first to die, skip lost",66,0
+70,45,nearest,55,0
+70,45,"nearest, skip lost",55,0
+70,45,first to die,56,7
+70,45,"first to die, skip lost",63,0
+70,46,nearest,59,0
+70,46,"nearest, skip lost",59,0
+70,46,first to die,64,3
+70,46,"first to die, skip lost",67,0
+70,47,nearest,51,1
+70,47,"nearest, skip lost",51,0
+70,47,first to die,57,7
+70,47,"first to die, skip lost",63,0
+70,48,nearest,52,0
+70,48,"nearest, skip lost",52,0
+70,48,first to die,45,18
+70,48,"first to die, skip lost",63,0
+70,49,nearest,54,0
+70,49,"nearest, skip lost",54,0
+70,49,first to die,55,13
+70,49,"first to die, skip lost",68,0
+80,0,nearest,66,0
+80,0,"nearest, skip lost",66,0
+80,0,first to die,50,20
+80,0,"first to die, skip lost",72,0
+80,1,nearest,57,1
+80,1,"nearest, skip lost",56,0
+80,1,first to die,50,16
+80,1,"first to die, skip lost",66,0
+80,2,nearest,59,1
+80,2,"nearest, skip lost",59,0
+80,2,first to die,61,13
+80,2,"first to die, skip lost",71,0
+80,3,nearest,55,2
+80,3,"nearest, skip lost",56,0
+80,3,first to die,55,18
+80,3,"first to die, skip lost",72,0
+80,4,nearest,59,0
+80,4,"nearest, skip lost",59,0
+80,4,first to die,33,30
+80,4,"first to die, skip lost",66,0
+80,5,nearest,56,3
+80,5,"nearest, skip lost",58,0
+80,5,first to die,38,30
+80,5,"first to die, skip lost",70,0
+80,6,nearest,64,0
+80,6,"nearest, skip lost",64,0
+80,6,first to die,56,13
+80,6,"first to die, skip lost",71,0
+80,7,nearest,58,1
+80,7,"nearest, skip lost",61,0
+80,7,first to die,65,9
+80,7,"first to die, skip lost",73,0
+80,8,nearest,59,1
+80,8,"nearest, skip lost",59,0
+80,8,first to die,47,18
+80,8,"first to die, skip lost",65,0
+80,9,nearest,60,0
+80,9,"nearest, skip lost",60,0
+80,9,first to die,62,10
+80,9,"first to die, skip lost",69,0
+80,10,nearest,54,0
+80,10,"nearest, skip lost",54,0
+80,10,first to die,45,21
+80,10,"first to die, skip lost",67,0
+80,11,nearest,62,0
+80,11,"nearest, skip lost",62,0
+80,11,first to die,43,26
+80,11,"first to die, skip lost",70,0
+80,12,nearest,59,1
+80,12,"nearest, skip lost",59,0
+80,12,first to die,49,20
+80,12,"first to die, skip lost",68,0
+80,13,nearest,59,0
+80,13,"nearest, skip lost",59,0
+80,13,first to die,51,18
+80,13,"first to die, skip lost",69,0
+80,14,nearest,63,0
+80,14,"nearest, skip lost",63,0
+80,14,first to die,44,20
+80,14,"first to die, skip lost",65,0
+80,15,nearest,62,0
+80,15,"nearest, skip lost",62,0
+80,15,first to die,41,25
+80,15,"first to die, skip lost",65,0
+80,16,nearest,62,1
+80,16,"nearest, skip lost",62,0
+80,16,first to die,62,10
+80,16,"first to die, skip lost",73,0
+80,17,nearest,59,0
+80,17,"nearest, skip lost",59,0
+80,17,first to die,30,31
+80,17,"first to die, skip lost",63,0
+80,18,nearest,58,0
+80,18,"nearest, skip lost",58,0
+80,18,first to die,51,19
+80,18,"first to die, skip lost",69,0
+80,19,nearest,66,0
+80,19,"nearest, skip lost",66,0
+80,19,first to die,55,13
+80,19,"first to die, skip lost",68,0
+80,20,nearest,59,1
+80,20,"nearest, skip lost",59,0
+80,20,first to die,53,17
+80,20,"first to die, skip lost",71,0
+80,21,nearest,59,0
+80,21,"nearest, skip lost",59,0
+80,21,first to die,52,17
+80,21,"first to die, skip lost",71,0
+80,22,nearest,59,1
+80,22,"nearest, skip lost",59,0
+80,22,first to die,57,16
+80,22,"first to die, skip lost",73,0
+80,23,nearest,58,1
+80,23,"nearest, skip lost",58,0
+80,23,first to die,51,19
+80,23,"first to die, skip lost",70,0
+80,24,nearest,55,1
+80,24,"nearest, skip lost",55,0
+80,24,first to die,46,21
+80,24,"first to die, skip lost",68,0
+80,25,nearest,55,2
+80,25,"nearest, skip lost",58,0
+80,25,first to die,49,19
+80,25,"first to die, skip lost",69,0
+80,26,nearest,57,0
+80,26,"nearest, skip lost",57,0
+80,26,first to die,50,18
+80,26,"first to die, skip lost",69,0
+80,27,nearest,59,2
+80,27,"nearest, skip lost",60,0
+80,27,first to die,35,29
+80,27,"first to die, skip lost",66,0
+80,28,nearest,60,0
+80,28,"nearest, skip lost",60,0
+80,28,first to die,41,23
+80,28,"first to die, skip lost",63,0
+80,29,nearest,60,0
+80,29,"nearest, skip lost",60,0
+80,29,first to die,47,18
+80,29,"first to die, skip lost",65,0
+80,30,nearest,63,1
+80,30,"nearest, skip lost",63,0
+80,30,first to die,47,19
+80,30,"first to die, skip lost",66,0
+80,31,nearest,60,1
+80,31,"nearest, skip lost",60,0
+80,31,first to die,53,18
+80,31,"first to die, skip lost",72,0
+80,32,nearest,52,1
+80,32,"nearest, skip lost",52,0
+80,32,first to die,47,18
+80,32,"first to die, skip lost",65,0
+80,33,nearest,55,0
+80,33,"nearest, skip lost",55,0
+80,33,first to die,41,24
+80,33,"first to die, skip lost",64,0
+80,34,nearest,59,0
+80,34,"nearest, skip lost",59,0
+80,34,first to die,51,14
+80,34,"first to die, skip lost",67,0
+80,35,nearest,60,1
+80,35,"nearest, skip lost",60,0
+80,35,first to die,52,21
+80,35,"first to die, skip lost",71,0
+80,36,nearest,60,1
+80,36,"nearest, skip lost",60,0
+80,36,first to die,56,15
+80,36,"first to die, skip lost",71,0
+80,37,nearest,60,0
+80,37,"nearest, skip lost",60,0
+80,37,first to die,52,18
+80,37,"first to die, skip lost",71,0
+80,38,nearest,58,0
+80,38,"nearest, skip lost",58,0
+80,38,first to die,41,25
+80,38,"first to die, skip lost",68,0
+80,39,nearest,62,0
+80,39,"nearest, skip lost",62,0
+80,39,first to die,45,21
+80,39,"first to die, skip lost",67,0
+80,40,nearest,56,0
+80,40,"nearest, skip lost",56,0
+80,40,first to die,62,11
+80,40,"first to die, skip lost",70,0
+80,41,nearest,62,1
+80,41,"nearest, skip lost",62,0
+80,41,first to die,44,25
+80,41,"first to die, skip lost",67,0
+80,42,nearest,57,2
+80,42,"nearest, skip lost",58,0
+80,42,first to die,48,16
+80,42,"first to die, skip lost",66,0
+80,43,nearest,54,2
+80,43,"nearest, skip lost",55,0
+80,43,first to die,40,26
+80,43,"first to die, skip lost",66,0
+80,44,nearest,58,0
+80,44,"nearest, skip lost",58,0
+80,44,first to die,47,19
+80,44,"first to die, skip lost",66,0
+80,45,nearest,64,0
+80,45,"nearest, skip lost",64,0
+80,45,first to die,36,29
+80,45,"first to die, skip lost",67,0
+80,46,nearest,57,0
+80,46,"nearest, skip lost",57,0
+80,46,first to die,57,16
+80,46,"first to die, skip lost",73,0
+80,47,nearest,54,0
+80,47,"nearest, skip lost",54,0
+80,47,first to die,44,20
+80,47,"first to die, skip lost",65,0
+80,48,nearest,62,1
+80,48,"nearest, skip lost",59,0
+80,48,first to die,64,10
+80,48,"first to die, skip lost",73,0
+80,49,nearest,62,1
+80,49,"nearest, skip lost",62,0
+80,49,first to die,54,15
+80,49,"first to die, skip lost",70,0
+90,0,nearest,65,0
+90,0,"nearest, skip lost",65,0
+90,0,first to die,64,12
+90,0,"first to die, skip lost",76,0
+90,1,nearest,62,4
+90,1,"nearest, skip lost",63,0
+90,1,first to die,41,30
+90,1,"first to die, skip lost",75,0
+90,2,nearest,64,1
+90,2,"nearest, skip lost",65,0
+90,2,first to die,45,24
+90,2,"first to die, skip lost",68,0
+90,3,nearest,64,1
+90,3,"nearest, skip lost",64,0
+90,3,first to die,32,31
+90,3,"first to die, skip lost",67,0
+90,4,nearest,58,2
+90,4,"nearest, skip lost",59,0
+90,4,first to die,39,30
+90,4,"first to die, skip lost",71,0
+90,5,nearest,62,0
+90,5,"nearest, skip lost",62,0
+90,5,first to die,58,16
+90,5,"first to die, skip lost",73,0
+90,6,nearest,65,1
+90,6,"nearest, skip lost",62,0
+90,6,first to die,28,30
+90,6,"first to die, skip lost",65,0
+90,7,nearest,66,1
+90,7,"nearest, skip lost",66,0
+90,7,first to die,48,32
+90,7,"first to die, skip lost",79,0
+90,8,nearest,64,0
+90,8,"nearest, skip lost",64,0
+90,8,first to die,51,23
+90,8,"first to die, skip lost",75,0
+90,9,nearest,68,0
+90,9,"nearest, skip lost",68,0
+90,9,first to die,39,35
+90,9,"first to die, skip lost",76,0
+90,10,nearest,67,0
+90,10,"nearest, skip lost",67,0
+90,10,first to die,39,31
+90,10,"first to die, skip lost",70,0
+90,11,nearest,60,0
+90,11,"nearest, skip lost",60,0
+90,11,first to die,32,34
+90,11,"first to die, skip lost",64,0
+90,12,nearest,65,1
+90,12,"nearest, skip lost",65,0
+90,12,first to die,51,18
+90,12,"first to die, skip lost",70,0
+90,13,nearest,69,0
+90,13,"nearest, skip lost",69,0
+90,13,first to die,40,27
+90,13,"first to die, skip lost",68,0
+90,14,nearest,60,2
+90,14,"nearest, skip lost",64,0
+90,14,first to die,39,27
+90,14,"first to die, skip lost",65,0
+90,15,nearest,73,0
+90,15,"nearest, skip lost",73,0
+90,15,first to die,50,23
+90,15,"first to die, skip lost",74,0
+90,16,nearest,67,2
+90,16,"nearest, skip lost",67,0
+90,16,first to die,36,36
+90,16,"first to die, skip lost",72,0
+90,17,nearest,64,0
+90,17,"nearest, skip lost",64,0
+90,17,first to die,38,26
+90,17,"first to die, skip lost",67,0
+90,18,nearest,66,0
+90,18,"nearest, skip lost",66,0
+90,18,first to die,42,31
+90,18,"first to die, skip lost",74,0
+90,19,nearest,68,0
+90,19,"nearest, skip lost",68,0
+90,19,first to die,46,24
+90,19,"first to die, skip lost",70,0
+90,20,nearest,69,2
+90,20,"nearest, skip lost",70,0
+90,20,first to die,52,22
+90,20,"first to die, skip lost",73,0
+90,21,nearest,70,0
+90,21,"nearest, skip lost",70,0
+90,21,first to die,42,28
+90,21,"first to die, skip lost",68,0
+90,22,nearest,60,1
+90,22,"nearest, skip lost",60,0
+90,22,first to die,36,27
+90,22,"first to die, skip lost",66,0
+90,23,nearest,61,1
+90,23,"nearest, skip lost",60,0
+90,23,first to die,50,25
+90,23,"first to die, skip lost",76,0
+90,24,nearest,67,0
+90,24,"nearest, skip lost",67,0
+90,24,first to die,46,26
+90,24,"first to die, skip lost",73,0
+90,25,nearest,63,0
+90,25,"nearest, skip lost",63,0
+90,25,first to die,30,32
+90,25,"first to die, skip lost",66,0
+90,26,nearest,67,3
+90,26,"nearest, skip lost",68,0
+90,26,first to die,29,36
+90,26,"first to die, skip lost",70,0
+90,27,nearest,58,5
+90,27,"nearest, skip lost",62,0
+90,27,first to die,50,20
+90,27,"first to die, skip lost",71,0
+90,28,nearest,61,0
+90,28,"nearest, skip lost",61,0
+90,28,first to die,52,19
+90,28,"first to die, skip lost",73,0
+90,29,nearest,63,0
+90,29,"nearest, skip lost",63,0
+90,29,first to die,39,31
+90,29,"first to die, skip lost",72,0
+90,30,nearest,64,1
+90,30,"nearest, skip lost",64,0
+90,30,first to die,49,23
+90,30,"first to die, skip lost",73,0
+90,31,nearest,66,0
+90,31,"nearest, skip lost",66,0
+90,31,first to die,38,31
+90,31,"first to die, skip lost",70,0
+90,32,nearest,67,1
+90,32,"nearest, skip lost",67,0
+90,32,first to die,39,30
+90,32,"first to die, skip lost",72,0
+90,33,nearest,67,0
+90,33,"nearest, skip lost",67,0
+90,33,first to die,50,22
+90,33,"first to die, skip lost",74,0
+90,34,nearest,62,0
+90,34,"nearest, skip lost",62,0
+90,34,first to die,38,30
+90,34,"first to die, skip lost",72,0
+90,35,nearest,67,3
+90,35,"nearest, skip lost",68,0
+90,35,first to die,54,19
+90,35,"first to die, skip lost",77,0
+90,36,nearest,66,1
+90,36,"nearest, skip lost",66,0
+90,36,first to die,40,26
+90,36,"first to die, skip lost",68,0
+90,37,nearest,64,0
+90,37,"nearest, skip lost",64,0
+90,37,first to die,35,34
+90,37,"first to die, skip lost",69,0
+90,38,nearest,65,0
+90,38,"nearest, skip lost",65,0
+90,38,first to die,33,36
+90,38,"first to die, skip lost",71,0
+90,39,nearest,58,1
+90,39,"nearest, skip lost",58,0
+90,39,first to die,38,31
+90,39,"first to die, skip lost",72,0
+90,40,nearest,62,1
+90,40,"nearest, skip lost",63,0
+90,40,first to die,29,39
+90,40,"first to die, skip lost",70,0
+90,41,nearest,64,0
+90,41,"nearest, skip lost",64,0
+90,41,first to die,53,17
+90,41,"first to die, skip lost",71,0
+90,42,nearest,61,0
+90,42,"nearest, skip lost",61,0
+90,42,first to die,37,28
+90,42,"first to die, skip lost",68,0
+90,43,nearest,62,1
+90,43,"nearest, skip lost",62,0
+90,43,first to die,42,28
+90,43,"first to die, skip lost",73,0
+90,44,nearest,53,1
+90,44,"nearest, skip lost",55,0
+90,44,first to die,42,25
+90,44,"first to die, skip lost",71,0
+90,45,nearest,63,1
+90,45,"nearest, skip lost",63,0
+90,45,first to die,34,32
+90,45,"first to die, skip lost",68,0
+90,46,nearest,67,0
+90,46,"nearest, skip lost",67,0
+90,46,first to die,52,20
+90,46,"first to die, skip lost",72,0
+90,47,nearest,62,0
+90,47,"nearest, skip lost",62,0
+90,47,first to die,42,25
+90,47,"first to die, skip lost",68,0
+90,48,nearest,65,3
+90,48,"nearest, skip lost",66,0
+90,48,first to die,60,18
+90,48,"first to die, skip lost",77,0
+90,49,nearest,62,1
+90,49,"nearest, skip lost",62,0
+90,49,first to die,45,25
+90,49,"first to die, skip lost",72,0
+100,0,nearest,74,0
+100,0,"nearest, skip lost",74,0
+100,0,first to die,39,37
+100,0,"first to die, skip lost",75,0
+100,1,nearest,68,0
+100,1,"nearest, skip lost",68,0
+100,1,first to die,34,32
+100,1,"first to die, skip lost",70,0
+100,2,nearest,65,1
+100,2,"nearest, skip lost",65,0
+100,2,first to die,27,37
+100,2,"first to die, skip lost",66,0
+100,3,nearest,73,0
+100,3,"nearest, skip lost",73,0
+100,3,first to die,36,30
+100,3,"first to die, skip lost",68,0
+100,4,nearest,68,1
+100,4,"nearest, skip lost",68,0
+100,4,first to die,28,42
+100,4,"first to die, skip lost",74,0
+100,5,nearest,69,2
+100,5,"nearest, skip lost",72,0
+100,5,first to die,43,32
+100,5,"first to die, skip lost",75,0
+100,6,nearest,70,1
+100,6,"nearest, skip lost",70,0
+100,6,first to die,46,29
+100,6,"first to die, skip lost",75,0
+100,7,nearest,70,0
+100,7,"nearest, skip lost",70,0
+100,7,first to die,39,32
+100,7,"first to die, skip lost",74,0
+100,8,nearest,62,2
+100,8,"nearest, skip lost",64,0
+100,8,first to die,45,33
+100,8,"first to die, skip lost",76,0
+100,9,nearest,68,0
+100,9,"nearest, skip lost",68,0
+100,9,first to die,43,31
+100,9,"first to die, skip lost",76,0
+100,10,nearest,71,0
+100,10,"nearest, skip lost",71,0
+100,10,first to die,45,29
+100,10,"first to die, skip lost",74,0
+100,11,nearest,66,1
+100,11,"nearest, skip lost",66,0
+100,11,first to die,33,38
+100,11,"first to die, skip lost",74,0
+100,12,nearest,69,2
+100,12,"nearest, skip lost",70,0
+100,12,first to die,35,31
+100,12,"first to die, skip lost",72,0
+100,13,nearest,72,0
+100,13,"nearest, skip lost",72,0
+100,13,first to die,47,30
+100,13,"first to die, skip lost",78,0
+100,14,nearest,71,1
+100,14,"nearest, skip lost",63,0
+100,14,first to die,34,34
+100,14,"first to die, skip lost",70,0
+100,15,nearest,74,1
+100,15,"nearest, skip lost",74,0
+100,15,first to die,38,36
+100,15,"first to die, skip lost",76,0
+100,16,nearest,66,0
+100,16,"nearest, skip lost",66,0
+100,16,first to die,27,44
+100,16,"first to die, skip lost",70,0
+100,17,nearest,72,1
+100,17,"nearest, skip lost",67,0
+100,17,first to die,28,42
+100,17,"first to die, skip lost",74,0
+100,18,nearest,75,0
+100,18,"nearest, skip lost",75,0
+100,18,first to die,41,34
+100,18,"first to die, skip lost",77,0
+100,19,nearest,66,1
+100,19,"nearest, skip lost",66,0
+100,19,first to die,35,33
+100,19,"first to die, skip lost",72,0
+100,20,nearest,71,0
+100,20,"nearest, skip lost",71,0
+100,20,first to die,44,31
+100,20,"first to die, skip lost",76,0
+100,21,nearest,68,0
+100,21,"nearest, skip lost",68,0
+100,21,first to die,47,28
+100,21,"first to die, skip lost",74,0
+100,22,nearest,65,1
+100,22,"nearest, skip lost",65,0
+100,22,first to die,23,45
+100,22,"first to die, skip lost",72,0
+100,23,nearest,71,0
+100,23,"nearest, skip lost",71,0
+100,23,first to die,36,36
+100,23,"first to die, skip lost",74,0
+100,24,nearest,68,1
+100,24,"nearest, skip lost",67,0
+100,24,first to die,32,40
+100,24,"first to die, skip lost",76,0
+100,25,nearest,67,1
+100,25,"nearest, skip lost",66,0
+100,25,first to die,37,34
+100,25,"first to die, skip lost",72,0
+100,26,nearest,71,1
+100,26,"nearest, skip lost",71,0
+100,26,first to die,42,31
+100,26,"first to die, skip lost",76,0
+100,27,nearest,70,1
+100,27,"nearest, skip lost",70,0
+100,27,first to die,24,46
+100,27,"first to die, skip lost",74,0
+100,28,nearest,67,1
+100,28,"nearest, skip lost",67,0
+100,28,first to die,29,38
+100,28,"first to die, skip lost",68,0
+100,29,nearest,69,0
+100,29,"nearest, skip lost",69,0
+100,29,first to die,30,38
+100,29,"first to die, skip lost",71,0
+100,30,nearest,65,2
+100,30,"nearest, skip lost",67,0
+100,30,first to die,25,39
+100,30,"first to die, skip lost",68,0
+100,31,nearest,57,1
+100,31,"nearest, skip lost",57,0
+100,31,first to die,42,26
+100,31,"first to die, skip lost",69,0
+100,32,nearest,68,0
+100,32,"nearest, skip lost",68,0
+100,32,first to die,44,28
+100,32,"first to die, skip lost",75,0
+100,33,nearest,76,0
+100,33,"nearest, skip lost",76,0
+100,33,first to die,46,29
+100,33,"first to die, skip lost",78,0
+100,34,nearest,68,2
+100,34,"nearest, skip lost",68,0
+100,34,first to die,41,35
+100,34,"first to die, skip lost",76,0
+100,35,nearest,68,1
+100,35,"nearest, skip lost",68,0
+100,35,first to die,28,46
+100,35,"first to die, skip lost",76,0
+100,36,nearest,75,1
+100,36,"nearest, skip lost",75,0
+100,36,first to die,35,33
+100,36,"first to die, skip lost",71,0
+100,37,nearest,72,0
+100,37,"nearest, skip lost",72,0
+100,37,first to die,37,35
+100,37,"first to die, skip lost",76,0
+100,38,nearest,63,1
+100,38,"nearest, skip lost",63,0
+100,38,first to die,36,32
+100,38,"first to die, skip lost",72,0
+100,39,nearest,65,0
+100,39,"nearest, skip lost",65,0
+100,39,first to die,38,31
+100,39,"first to die, skip lost",70,0
+100,40,nearest,70,1
+100,40,"nearest, skip lost",70,0
+100,40,first to die,44,31
+100,40,"first to die, skip lost",74,0
+100,41,nearest,70,0
+100,41,"nearest, skip lost",70,0
+100,41,first to die,40,30
+100,41,"first to die, skip lost",73,0
+100,42,nearest,71,1
+100,42,"nearest, skip lost",71,0
+100,42,first to die,40,33
+100,42,"first to die, skip lost",74,0
+100,43,nearest,67,4
+100,43,"nearest, skip lost",69,0
+100,43,first to die,49,28
+100,43,"first to die, skip lost",77,0
+100,44,nearest,69,0
+100,44,"nearest, skip lost",69,0
+100,44,first to die,43,27
+100,44,"first to die, skip lost",74,0
+100,45,nearest,68,0
+100,45,"nearest, skip lost",68,0
+100,45,first to die,52,26
+100,45,"first to die, skip lost",82,0
+100,46,nearest,66,2
+100,46,"nearest, skip lost",67,0
+100,46,first to die,40,31
+100,46,"first to die, skip lost",73,0
+100,47,nearest,64,2
+100,47,"nearest, skip lost",65,0
+100,47,first to die,34,33
+100,47,"first to die, skip lost",70,0
+100,48,nearest,65,2
+100,48,"nearest, skip lost",66,0
+100,48,first to die,50,29
+100,48,"first to die, skip lost",83,0
+100,49,nearest,71,1
+100,49,"nearest, skip lost",73,0
+100,49,first to die,47,28
+100,49,"first to die, skip lost",77,0
+110,0,nearest,76,0
+110,0,"nearest, skip lost",76,0
+110,0,first to die,40,36
+110,0,"first to die, skip lost",77,0
+110,1,nearest,67,2
+110,1,"nearest, skip lost",68,0
+110,1,first to die,48,32
+110,1,"first to die, skip lost",85,0
+110,2,nearest,72,0
+110,2,"nearest, skip lost",72,0
+110,2,first to die,33,41
+110,2,"first to die, skip lost",74,0
+110,3,nearest,76,2
+110,3,"nearest, skip lost",72,0
+110,3,first to die,28,43
+110,3,"first to die, skip lost",74,0
+110,4,nearest,67,3
+110,4,"nearest, skip lost",69,0
+110,4,first to die,35,35
+110,4,"first to die, skip lost",74,0
+110,5,nearest,76,1
+110,5,"nearest, skip lost",77,0
+110,5,first to die,34,41
+110,5,"first to die, skip lost",78,0
+110,6,nearest,76,1
+110,6,"nearest, skip lost",75,0
+110,6,first to die,28,48
+110,6,"first to die, skip lost",78,0
+110,7,nearest,80,1
+110,7,"nearest, skip lost",80,0
+110,7,first to die,35,39
+110,7,"first to die, skip lost",77,0
+110,8,nearest,71,3
+110,8,"nearest, skip lost",72,0
+110,8,first to die,41,36
+110,8,"first to die, skip lost",79,0
+110,9,nearest,74,0
+110,9,"nearest, skip lost",74,0
+110,9,first to die,29,43
+110,9,"first to die, skip lost",72,0
+110,10,nearest,80,0
+110,10,"nearest, skip lost",80,0
+110,10,first to die,43,32
+110,10,"first to die, skip lost",74,0
+110,11,nearest,64,1
+110,11,"nearest, skip lost",67,0
+110,11,first to die,30,37
+110,11,"first to die, skip lost",73,0
+110,12,nearest,74,1
+110,12,"nearest, skip lost",75,0
+110,12,first to die,43,31
+110,12,"first to die, skip lost",76,0
+110,13,nearest,78,0
+110,13,"nearest, skip lost",78,0
+110,13,first to die,42,33
+110,13,"first to die, skip lost",79,0
+110,14,nearest,67,1
+110,14,"nearest, skip lost",70,0
+110,14,first to die,40,35
+110,14,"first to die, skip lost",76,0
+110,15,nearest,73,1
+110,15,"nearest, skip lost",74,0
+110,15,first to die,45,31
+110,15,"first to die, skip lost",79,0
+110,16,nearest,81,0
+110,16,"nearest, skip lost",81,0
+110,16,first to die,35,41
+110,16,"first to die, skip lost",82,0
+110,17,nearest,73,1
+110,17,"nearest, skip lost",73,0
+110,17,first to die,43,33
+110,17,"first to die, skip lost",74,0
+110,18,nearest,74,1
+110,18,"nearest, skip lost",72,0
+110,18,first to die,44,36
+110,18,"first to die, skip lost",80,0
+110,19,nearest,72,1
+110,19,"nearest, skip lost",70,0
+110,19,first to die,30,41
+110,19,"first to die, skip lost",77,0
+110,20,nearest,75,3
+110,20,"nearest, skip lost",76,0
+110,20,first to die,46,30
+110,20,"first to die, skip lost",80,0
+110,21,nearest,76,1
+110,21,"nearest, skip lost",75,0
+110,21,first to die,28,43
+110,21,"first to die, skip lost",73,0
+110,22,nearest,68,0
+110,22,"nearest, skip lost",68,0
+110,22,first to die,26,46
+110,22,"first to die, skip lost",72,0
+110,23,nearest,74,0
+110,23,"nearest, skip lost",74,0
+110,23,first to die,35,41
+110,23,"first to die, skip lost",76,0
+110,24,nearest,66,4
+110,24,"nearest, skip lost",65,0
+110,24,first to die,31,38
+110,24,"first to die, skip lost",74,0
+110,25,nearest,69,1
+110,25,"nearest, skip lost",69,0
+110,25,first to die,40,37
+110,25,"first to die, skip lost",80,0
+110,26,nearest,76,1
+110,26,"nearest, skip lost",76,0
+110,26,first to die,34,38
+110,26,"first to die, skip lost",75,0
+110,27,nearest,75,1
+110,27,"nearest, skip lost",75,0
+110,27,first to die,40,35
+110,27,"first to die, skip lost",75,0
+110,28,nearest,70,0
+110,28,"nearest, skip lost",70,0
+110,28,first to die,30,40
+110,28,"first to die, skip lost",74,0
+110,29,nearest,73,0
+110,29,"nearest, skip lost",73,0
+110,29,first to die,36,33
+110,29,"first to die, skip lost",71,0
+110,30,nearest,75,1
+110,30,"nearest, skip lost",75,0
+110,30,first to die,51,27
+110,30,"first to die, skip lost",79,0
+110,31,nearest,69,0
+110,31,"nearest, skip lost",69,0
+110,31,first to die,19,48
+110,31,"first to die, skip lost",73,0
+110,32,nearest,68,4
+110,32,"nearest, skip lost",71,0
+110,32,first to die,31,44
+110,32,"first to die, skip lost",78,0
+110,33,nearest,67,2
+110,33,"nearest, skip lost",69,0
+110,33,first to die,33,41
+110,33,"first to die, skip lost",74,0
+110,34,nearest,72,0
+110,34,"nearest, skip lost",72,0
+110,34,first to die,35,39
+110,34,"first to die, skip lost",73,0
+110,35,nearest,75,1
+110,35,"nearest, skip lost",76,0
+110,35,first to die,31,46
+110,35,"first to die, skip lost",82,0
+110,36,nearest,70,1
+110,36,"nearest, skip lost",75,0
+110,36,first to die,26,45
+110,36,"first to die, skip lost",76,0
+110,37,nearest,73,1
+110,37,"nearest, skip lost",74,0
+110,37,first to die,39,34
+110,37,"first to die, skip lost",76,0
+110,38,nearest,72,0
+110,38,"nearest, skip lost",72,0
+110,38,first to die,26,40
+110,38,"first to die, skip lost",71,0
+110,39,nearest,68,2
+110,39,"nearest, skip lost",69,0
+110,39,first to die,41,36
+110,39,"first to die, skip lost",78,0
+110,40,nearest,75,0
+110,40,"nearest, skip lost",75,0
+110,40,first to die,31,39
+110,40,"first to die, skip lost",75,0
+110,41,nearest,76,1
+110,41,"nearest, skip lost",76,0
+110,41,first to die,28,44
+110,41,"first to die, skip lost",73,0
+110,42,nearest,77,0
+110,42,"nearest, skip lost",77,0
+110,42,first to die,33,38
+110,42,"first to die, skip lost",74,0
+110,43,nearest,69,1
+110,43,"nearest, skip lost",66,0
+110,43,first to die,39,30
+110,43,"first to die, skip lost",75,0
+110,44,nearest,70,2
+110,44,"nearest, skip lost",71,0
+110,44,first to die,28,42
+110,44,"first to die, skip lost",73,0
+110,45,nearest,78,0
+110,45,"nearest, skip lost",78,0
+110,45,first to die,36,40
+110,45,"first to die, skip lost",77,0
+110,46,nearest,70,1
+110,46,"nearest, skip lost",74,0
+110,46,first to die,28,42
+110,46,"first to die, skip lost",77,0
+110,47,nearest,73,0
+110,47,"nearest, skip lost",73,0
+110,47,first to die,34,36
+110,47,"first to die, skip lost",74,0
+110,48,nearest,73,1
+110,48,"nearest, skip lost",73,0
+110,48,first to die,32,40
+110,48,"first to die, skip lost",76,0
+110,49,nearest,77,1
+110,49,"nearest, skip lost",77,0
+110,49,first to die,22,51
+110,49,"first to die, skip lost",76,0
+120,0,nearest,86,1
+120,0,"nearest, skip lost",86,0
+120,0,first to die,44,33
+120,0,"first to die, skip lost",78,0
+120,1,nearest,76,0
+120,1,"nearest, skip lost",76,0
+120,1,first to die,16,51
+120,1,"first to die, skip lost",73,0
+120,2,nearest,72,1
+120,2,"nearest, skip lost",77,0
+120,2,first to die,30,44
+120,2,"first to die, skip lost",75,0
+120,3,nearest,78,0
+120,3,"nearest, skip lost",78,0
+120,3,first to die,27,45
+120,3,"first to die, skip lost",78,0
+120,4,nearest,68,0
+120,4,"nearest, skip lost",68,0
+120,4,first to die,16,57
+120,4,"first to die, skip lost",78,0
+120,5,nearest,85,0
+120,5,"nearest, skip lost",85,0
+120,5,first to die,31,47
+120,5,"first to die, skip lost",79,0
+120,6,nearest,75,3
+120,6,"nearest, skip lost",77,0
+120,6,first to die,26,47
+120,6,"first to die, skip lost",75,0
+120,7,nearest,86,2
+120,7,"nearest, skip lost",86,0
+120,7,first to die,29,47
+120,7,"first to die, skip lost",80,0
+120,8,nearest,74,1
+120,8,"nearest, skip lost",75,0
+120,8,first to die,29,43
+120,8,"first to die, skip lost",74,0
+120,9,nearest,81,1
+120,9,"nearest, skip lost",81,0
+120,9,first to die,31,44
+120,9,"first to die, skip lost",76,0
+120,10,nearest,79,1
+120,10,"nearest, skip lost",79,0
+120,10,first to die,23,50
+120,10,"first to die, skip lost",77,0
+120,11,nearest,87,2
+120,11,"nearest, skip lost",88,0
+120,11,first to die,29,46
+120,11,"first to die, skip lost",78,0
+120,12,nearest,79,4
+120,12,"nearest, skip lost",83,0
+120,12,first to die,38,36
+120,12,"first to die, skip lost",80,0
+120,13,nearest,78,0
+120,13,"nearest, skip lost",78,0
+120,13,first to die,30,44
+120,13,"first to die, skip lost",76,0
+120,14,nearest,74,0
+120,14,"nearest, skip lost",74,0
+120,14,first to die,33,44
+120,14,"first to die, skip lost",80,0
+120,15,nearest,81,1
+120,15,"nearest, skip lost",81,0
+120,15,first to die,20,54
+120,15,"first to die, skip lost",80,0
+120,16,nearest,74,2
+120,16,"nearest, skip lost",75,0
+120,16,first to die,30,38
+120,16,"first to die, skip lost",74,0
+120,17,nearest,76,1
+120,17,"nearest, skip lost",76,0
+120,17,first to die,19,54
+120,17,"first to die, skip lost",78,0
+120,18,nearest,77,0
+120,18,"nearest, skip lost",77,0
+120,18,first to die,30,42
+120,18,"first to die, skip lost",73,0
+120,19,nearest,77,2
+120,19,"nearest, skip lost",78,0
+120,19,first to die,31,43
+120,19,"first to die, skip lost",78,0
+120,20,nearest,79,0
+120,20,"nearest, skip lost",79,0
+120,20,first to die,33,45
+120,20,"first to die, skip lost",79,0
+120,21,nearest,77,2
+120,21,"nearest, skip lost",77,0
+120,21,first to die,32,36
+120,21,"first to die, skip lost",74,0
+120,22,nearest,74,1
+120,22,"nearest, skip lost",73,0
+120,22,first to die,30,42
+120,22,"first to die, skip lost",78,0
+120,23,nearest,75,2
+120,23,"nearest, skip lost",76,0
+120,23,first to die,25,47
+120,23,"first to die, skip lost",78,0
+120,24,nearest,82,1
+120,24,"nearest, skip lost",82,0
+120,24,first to die,31,48
+120,24,"first to die, skip lost",85,0
+120,25,nearest,81,1
+120,25,"nearest, skip lost",81,0
+120,25,first to die,34,46
+120,25,"first to die, skip lost",82,0
+120,26,nearest,84,2
+120,26,"nearest, skip lost",85,0
+120,26,first to die,27,48
+120,26,"first to die, skip lost",76,0
+120,27,nearest,78,0
+120,27,"nearest, skip lost",78,0
+120,27,first to die,24,47
+120,27,"first to die, skip lost",78,0
+120,28,nearest,79,2
+120,28,"nearest, skip lost",79,0
+120,28,first to die,24,53
+120,28,"first to die, skip lost",78,0
+120,29,nearest,76,1
+120,29,"nearest, skip lost",76,0
+120,29,first to die,23,48
+120,29,"first to die, skip lost",76,0
+120,30,nearest,70,0
+120,30,"nearest, skip lost",70,0
+120,30,first to die,31,41
+120,30,"first to die, skip lost",74,0
+120,31,nearest,72,0
+120,31,"nearest, skip lost",72,0
+120,31,first to die,27,41
+120,31,"first to die, skip lost",73,0
+120,32,nearest,79,1
+120,32,"nearest, skip lost",81,0
+120,32,first to die,41,33
+120,32,"first to die, skip lost",79,0
+120,33,nearest,76,1
+120,33,"nearest, skip lost",76,0
+120,33,first to die,25,45
+120,33,"first to die, skip lost",77,0
+120,34,nearest,78,0
+120,34,"nearest, skip lost",78,0
+120,34,first to die,27,46
+120,34,"first to die, skip lost",76,0
+120,35,nearest,80,0
+120,35,"nearest, skip lost",80,0
+120,35,first to die,30,46
+120,35,"first to die, skip lost",75,0
+120,36,nearest,82,0
+120,36,"nearest, skip lost",82,0
+120,36,first to die,32,43
+120,36,"first to die, skip lost",77,0
+120,37,nearest,77,2
+120,37,"nearest, skip lost",77,0
+120,37,first to die,41,37
+120,37,"first to die, skip lost",79,0
+120,38,nearest,77,2
+120,38,"nearest, skip lost",83,0
+120,38,first to die,22,50
+120,38,"first to die, skip lost",75,0
+120,39,nearest,75,1
+120,39,"nearest, skip lost",75,0
+120,39,first to die,27,46
+120,39,"first to die, skip lost",75,0
+120,40,nearest,78,2
+120,40,"nearest, skip lost",77,0
+120,40,first to die,36,38
+120,40,"first to die, skip lost",78,0
+120,41,nearest,74,1
+120,41,"nearest, skip lost",74,0
+120,41,first to die,41,33
+120,41,"first to die, skip lost",75,0
+120,42,nearest,80,3
+120,42,"nearest, skip lost",82,0
+120,42,first to die,33,40
+120,42,"first to die, skip lost",78,0
+120,43,nearest,78,2
+120,43,"nearest, skip lost",77,0
+120,43,first to die,25,44
+120,43,"first to die, skip lost",74,0
+120,44,nearest,75,0
+120,44,"nearest, skip lost",75,0
+120,44,first to die,27,44
+120,44,"first to die, skip lost",74,0
+120,45,nearest,79,1
+120,45,"nearest, skip lost",75,0
+120,45,first to die,28,43
+120,45,"first to die, skip lost",74,0
+120,46,nearest,81,1
+120,46,"nearest, skip lost",81,0
+120,46,first to die,32,43
+120,46,"first to die, skip lost",79,0
+120,47,nearest,76,0
+120,47,"nearest, skip lost",76,0
+120,47,first to die,26,44
+120,47,"first to die, skip lost",75,0
+120,48,nearest,78,1
+120,48,"nearest, skip lost",79,0
+120,48,first to die,32,45
+120,48,"first to die, skip lost",82,0
+120,49,nearest,75,0
+120,49,"nearest, skip lost",75,0
+120,49,first to die,31,45
+120,49,"first to die, skip lost",79,0
+130,0,nearest,84,0
+130,0,"nearest, skip lost",84,0
+130,0,first to die,35,43
+130,0,"first to die, skip lost",80,0
+130,1,nearest,78,1
+130,1,"nearest, skip lost",78,0
+130,1,first to die,32,48
+130,1,"first to die, skip lost",86,0
+130,2,nearest,80,1
+130,2,"nearest, skip lost",79,0
+130,2,first to die,24,49
+130,2,"first to die, skip lost",80,0
+130,3,nearest,87,3
+130,3,"nearest, skip lost",85,0
+130,3,first to die,33,41
+130,3,"first to die, skip lost",76,0
+130,4,nearest,83,2
+130,4,"nearest, skip lost",83,0
+130,4,first to die,31,49
+130,4,"first to die, skip lost",80,0
+130,5,nearest,78,1
+130,5,"nearest, skip lost",78,0
+130,5,first to die,27,47
+130,5,"first to die, skip lost",78,0
+130,6,nearest,87,1
+130,6,"nearest, skip lost",87,0
+130,6,first to die,23,54
+130,6,"first to die, skip lost",79,0
+130,7,nearest,90,0
+130,7,"nearest, skip lost",90,0
+130,7,first to die,19,56
+130,7,"first to die, skip lost",83,0
+130,8,nearest,76,1
+130,8,"nearest, skip lost",75,0
+130,8,first to die,32,43
+130,8,"first to die, skip lost",80,0
+130,9,nearest,84,2
+130,9,"nearest, skip lost",79,0
+130,9,first to die,24,49
+130,9,"first to die, skip lost",77,0
+130,10,nearest,85,2
+130,10,"nearest, skip lost",86,0
+130,10,first to die,36,45
+130,10,"first to die, skip lost",85,0
+130,11,nearest,79,1
+130,11,"nearest, skip lost",81,0
+130,11,first to die,24,50
+130,11,"first to die, skip lost",77,0
+130,12,nearest,87,1
+130,12,"nearest, skip lost",87,0
+130,12,first to die,30,46
+130,12,"first to die, skip lost",79,0
+130,13,nearest,84,2
+130,13,"nearest, skip lost",85,0
+130,13,first to die,25,51
+130,13,"first to die, skip lost",80,0
+130,14,nearest,82,0
+130,14,"nearest, skip lost",82,0
+130,14,first to die,26,46
+130,14,"first to die, skip lost",79,0
+130,15,nearest,84,0
+130,15,"nearest, skip lost",84,0
+130,15,first to die,23,54
+130,15,"first to die, skip lost",82,0
+130,16,nearest,82,0
+130,16,"nearest, skip lost",82,0
+130,16,first to die,20,53
+130,16,"first to die, skip lost",76,0
+130,17,nearest,78,0
+130,17,"nearest, skip lost",78,0
+130,17,first to die,22,51
+130,17,"first to die, skip lost",75,0
+130,18,nearest,76,2
+130,18,"nearest, skip lost",77,0
+130,18,first to die,20,53
+130,18,"first to die, skip lost",76,0
+130,19,nearest,83,0
+130,19,"nearest, skip lost",83,0
+130,19,first to die,21,47
+130,19,"first to die, skip lost",77,0
+130,20,nearest,84,2
+130,20,"nearest, skip lost",81,0
+130,20,first to die,22,52
+130,20,"first to die, skip lost",79,0
+130,21,nearest,79,1
+130,21,"nearest, skip lost",80,0
+130,21,first to die,34,42
+130,21,"first to die, skip lost",77,0
+130,22,nearest,81,3
+130,22,"nearest, skip lost",83,0
+130,22,first to die,25,47
+130,22,"first to die, skip lost",78,0
+130,23,nearest,85,0
+130,23,"nearest, skip lost",85,0
+130,23,first to die,27,50
+130,23,"first to die, skip lost",83,0
+130,24,nearest,79,1
+130,24,"nearest, skip lost",76,0
+130,24,first to die,38,36
+130,24,"first to die, skip lost",78,0
+130,25,nearest,80,3
+130,25,"nearest, skip lost",82,0
+130,25,first to die,28,46
+130,25,"first to die, skip lost",75,0
+130,26,nearest,87,0
+130,26,"nearest, skip lost",87,0
+130,26,first to die,32,50
+130,26,"first to die, skip lost",89,0
+130,27,nearest,82,1
+130,27,"nearest, skip lost",82,0
+130,27,first to die,21,52
+130,27,"first to die, skip lost",73,0
+130,28,nearest,85,0
+130,28,"nearest, skip lost",85,0
+130,28,first to die,29,48
+130,28,"first to die, skip lost",81,0
+130,29,nearest,79,0
+130,29,"nearest, skip lost",79,0
+130,29,first to die,18,55
+130,29,"first to die, skip lost",79,0
+130,30,nearest,84,0
+130,30,"nearest, skip lost",84,0
+130,30,first to die,31,45
+130,30,"first to die, skip lost",83,0
+130,31,nearest,75,1
+130,31,"nearest, skip lost",76,0
+130,31,first to die,21,54
+130,31,"first to die, skip lost",80,0
+130,32,nearest,87,2
+130,32,"nearest, skip lost",88,0
+130,32,first to die,23,52
+130,32,"first to die, skip lost",78,0
+130,33,nearest,75,0
+130,33,"nearest, skip lost",75,0
+130,33,first to die,24,52
+130,33,"first to die, skip lost",81,0
+130,34,nearest,80,1
+130,34,"nearest, skip lost",80,0
+130,34,first to die,12,57
+130,34,"first to die, skip lost",72,0
+130,35,nearest,80,0
+130,35,"nearest, skip lost",80,0
+130,35,first to die,26,44
+130,35,"first to die, skip lost",74,0
+130,36,nearest,85,2
+130,36,"nearest, skip lost",86,0
+130,36,first to die,23,54
+130,36,"first to die, skip lost",84,0
+130,37,nearest,89,4
+130,37,"nearest, skip lost",91,0
+130,37,first to die,30,45
+130,37,"first to die, skip lost",80,0
+130,38,nearest,80,0
+130,38,"nearest, skip lost",80,0
+130,38,first to die,24,48
+130,38,"first to die, skip lost",76,0
+130,39,nearest,79,1
+130,39,"nearest, skip lost",79,0
+130,39,first to die,28,43
+130,39,"first to die, skip lost",74,0
+130,40,nearest,86,0
+130,40,"nearest, skip lost",86,0
+130,40,first to die,33,41
+130,40,"first to die, skip lost",83,0
+130,41,nearest,79,1
+130,41,"nearest, skip lost",79,0
+130,41,first to die,19,57
+130,41,"first to die, skip lost",83,0
+130,42,nearest,84,1
+130,42,"nearest, skip lost",84,0
+130,42,first to die,30,44
+130,42,"first to die, skip lost",79,0
+130,43,nearest,78,2
+130,43,"nearest, skip lost",79,0
+130,43,first to die,27,48
+130,43,"first to die, skip lost",79,0
+130,44,nearest,77,1
+130,44,"nearest, skip lost",77,0
+130,44,first to die,26,47
+130,44,"first to die, skip lost",80,0
+130,45,nearest,76,4
+130,45,"nearest, skip lost",79,0
+130,45,first to die,31,46
+130,45,"first to die, skip lost",82,0
+130,46,nearest,82,1
+130,46,"nearest, skip lost",82,0
+130,46,first to die,26,47
+130,46,"first to die, skip lost",77,0
+130,47,nearest,90,1
+130,47,"nearest, skip lost",90,0
+130,47,first to die,27,53
+130,47,"first to die, skip lost",82,0
+130,48,nearest,82,1
+130,48,"nearest, skip lost",82,0
+130,48,first to die,39,39
+130,48,"first to die, skip lost",85,0
+130,49,nearest,78,2
+130,49,"nearest, skip lost",79,0
+130,49,first to die,26,44
+130,49,"first to die, skip lost",78,0
+140,0,nearest,88,1
+140,0,"nearest, skip lost",88,0
+140,0,first to die,27,50
+140,0,"first to die, skip lost",82,0
+140,1,nearest,84,2
+140,1,"nearest, skip lost",84,0
+140,1,first to die,24,45
+140,1,"first to die, skip lost",72,0
+140,2,nearest,83,4
+140,2,"nearest, skip lost",85,0
+140,2,first to die,18,56
+140,2,"first to die, skip lost",77,0
+140,3,nearest,84,1
+140,3,"nearest, skip lost",85,0
+140,3,first to die,24,45
+140,3,"first to die, skip lost",76,0
+140,4,nearest,85,0
+140,4,"nearest, skip lost",85,0
+140,4,first to die,20,59
+140,4,"first to die, skip lost",79,0
+140,5,nearest,87,1
+140,5,"nearest, skip lost",88,0
+140,5,first to die,28,49
+140,5,"first to die, skip lost",83,0
+140,6,nearest,82,1
+140,6,"nearest, skip lost",84,0
+140,6,first to die,27,51
+140,6,"first to die, skip lost",80,0
+140,7,nearest,86,6
+140,7,"nearest, skip lost",93,0
+140,7,first to die,24,58
+140,7,"first to die, skip lost",83,0
+140,8,nearest,84,1
+140,8,"nearest, skip lost",84,0
+140,8,first to die,19,52
+140,8,"first to die, skip lost",77,0
+140,9,nearest,84,1
+140,9,"nearest, skip lost",85,0
+140,9,first to die,18,53
+140,9,"first to die, skip lost",75,0
+140,10,nearest,86,1
+140,10,"nearest, skip lost",86,0
+140,10,first to die,19,59
+140,10,"first to die, skip lost",86,0
+140,11,nearest,94,0
+140,11,"nearest, skip lost",94,0
+140,11,first to die,37,43
+140,11,"first to die, skip lost",87,0
+140,12,nearest,86,1
+140,12,"nearest, skip lost",86,0
+140,12,first to die,24,54
+140,12,"first to die, skip lost",83,0
+140,13,nearest,85,1
+140,13,"nearest, skip lost",85,0
+140,13,first to die,30,44
+140,13,"first to die, skip lost",81,0
+140,14,nearest,86,3
+140,14,"nearest, skip lost",85,0
+140,14,first to die,22,50
+140,14,"first to die, skip lost",76,0
+140,15,nearest,84,1
+140,15,"nearest, skip lost",84,0
+140,15,first to die,32,50
+140,15,"first to die, skip lost",81,0
+140,16,nearest,85,2
+140,16,"nearest, skip lost",88,0
+140,16,first to die,26,49
+140,16,"first to die, skip lost",81,0
+140,17,nearest,90,1
+140,17,"nearest, skip lost",90,0
+140,17,first to die,19,58
+140,17,"first to die, skip lost",80,0
+140,18,nearest,89,3
+140,18,"nearest, skip lost",90,0
+140,18,first to die,24,50
+140,18,"first to die, skip lost",79,0
+140,19,nearest,78,1
+140,19,"nearest, skip lost",77,0
+140,19,first to die,21,55
+140,19,"first to die, skip lost",80,0
+140,20,nearest,84,1
+140,20,"nearest, skip lost",84,0
+140,20,first to die,20,55
+140,20,"first to die, skip lost",78,0
+140,21,nearest,79,3
+140,21,"nearest, skip lost",83,0
+140,21,first to die,28,49
+140,21,"first to die, skip lost",83,0
+140,22,nearest,83,0
+140,22,"nearest, skip lost",83,0
+140,22,first to die,31,45
+140,22,"first to die, skip lost",82,0
+140,23,nearest,90,0
+140,23,"nearest, skip lost",90,0
+140,23,first to die,26,55
+140,23,"first to die, skip lost",83,0
+140,24,nearest,90,1
+140,24,"nearest, skip lost",90,0
+140,24,first to die,22,60
+140,24,"first to die, skip lost",89,0
+140,25,nearest,87,1
+140,25,"nearest, skip lost",87,0
+140,25,first to die,30,49
+140,25,"first to die, skip lost",85,0
+140,26,nearest,90,0
+140,26,"nearest, skip lost",90,0
+140,26,first to die,36,45
+140,26,"first to die, skip lost",86,0
+140,27,nearest,84,2
+140,27,"nearest, skip lost",87,0
+140,27,first to die,25,54
+140,27,"first to die, skip lost",81,0
+140,28,nearest,80,0
+140,28,"nearest, skip lost",80,0
+140,28,first to die,15,58
+140,28,"first to die, skip lost",80,0
+140,29,nearest,86,0
+140,29,"nearest, skip lost",86,0
+140,29,first to die,35,42
+140,29,"first to die, skip lost",84,0
+140,30,nearest,86,0
+140,30,"nearest, skip lost",86,0
+140,30,first to die,30,50
+140,30,"first to die, skip lost",87,0
+140,31,nearest,76,0
+140,31,"nearest, skip lost",76,0
+140,31,first to die,30,45
+140,31,"first to die, skip lost",81,0
+140,32,nearest,88,1
+140,32,"nearest, skip lost",88,0
+140,32,first to die,24,47
+140,32,"first to die, skip lost",80,0
+140,33,nearest,79,0
+140,33,"nearest, skip lost",79,0
+140,33,first to die,28,51
+140,33,"first to die, skip lost",78,0
+140,34,nearest,79,3
+140,34,"nearest, skip lost",79,0
+140,34,first to die,23,47
+140,34,"first to die, skip lost",77,0
+140,35,nearest,84,0
+140,35,"nearest, skip lost",84,0
+140,35,first to die,27,52
+140,35,"first to die, skip lost",79,0
+140,36,nearest,86,0
+140,36,"nearest, skip lost",86,0
+140,36,first to die,32,47
+140,36,"first to die, skip lost",84,0
+140,37,nearest,88,2
+140,37,"nearest, skip lost",88,0
+140,37,first to die,24,52
+140,37,"first to die, skip lost",87,0
+140,38,nearest,91,0
+140,38,"nearest, skip lost",91,0
+140,38,first to die,15,67
+140,38,"first to die, skip lost",82,0
+140,39,nearest,84,1
+140,39,"nearest, skip lost",84,0
+140,39,first to die,23,51
+140,39,"first to die, skip lost",80,0
+140,40,nearest,90,0
+140,40,"nearest, skip lost",90,0
+140,40,first to die,29,54
+140,40,"first to die, skip lost",86,0
+140,41,nearest,80,3
+140,41,"nearest, skip lost",80,0
+140,41,first to die,26,49
+140,41,"first to die, skip lost",79,0
+140,42,nearest,83,0
+140,42,"nearest, skip lost",83,0
+140,42,first to die,22,53
+140,42,"first to die, skip lost",78,0
+140,43,nearest,81,0
+140,43,"nearest, skip lost",81,0
+140,43,first to die,22,51
+140,43,"first to die, skip lost",78,0
+140,44,nearest,85,1
+140,44,"nearest, skip lost",84,0
+140,44,first to die,26,44
+140,44,"first to die, skip lost",75,0
+140,45,nearest,78,1
+140,45,"nearest, skip lost",78,0
+140,45,first to die,25,51
+140,45,"first to die, skip lost",84,0
+140,46,nearest,86,1
+140,46,"nearest, skip lost",86,0
+140,46,first to die,11,56
+140,46,"first to die, skip lost",73,0
+140,47,nearest,88,1
+140,47,"nearest, skip lost",88,0
+140,47,first to die,34,49
+140,47,"first to die, skip lost",86,0
+140,48,nearest,78,1
+140,48,"nearest, skip lost",77,0
+140,48,first to die,28,48
+140,48,"first to die, skip lost",85,0
+140,49,nearest,87,0
+140,49,"nearest, skip lost",87,0
+140,49,first to die,24,51
+140,49,"first to die, skip lost",82,0
+150,0,nearest,95,1
+150,0,"nearest, skip lost",95,0
+150,0,first to die,21,53
+150,0,"first to die, skip lost",80,0
+150,1,nearest,88,1
+150,1,"nearest, skip lost",89,0
+150,1,first to die,29,49
+150,1,"first to die, skip lost",84,0
+150,2,nearest,82,2
+150,2,"nearest, skip lost",84,0
+150,2,first to die,23,50
+150,2,"first to die, skip lost",80,0
+150,3,nearest,85,2
+150,3,"nearest, skip lost",86,0
+150,3,first to die,19,56
+150,3,"first to die, skip lost",82,0
+150,4,nearest,83,0
+150,4,"nearest, skip lost",83,0
+150,4,first to die,21,51
+150,4,"first to die, skip lost",81,0
+150,5,nearest,92,0
+150,5,"nearest, skip lost",92,0
+150,5,first to die,33,51
+150,5,"first to die, skip lost",89,0
+150,6,nearest,88,1
+150,6,"nearest, skip lost",88,0
+150,6,first to die,16,58
+150,6,"first to die, skip lost",77,0
+150,7,nearest,93,1
+150,7,"nearest, skip lost",95,0
+150,7,first to die,24,55
+150,7,"first to die, skip lost",85,0
+150,8,nearest,88,1
+150,8,"nearest, skip lost",88,0
+150,8,first to die,18,60
+150,8,"first to die, skip lost",84,0
+150,9,nearest,90,1
+150,9,"nearest, skip lost",90,0
+150,9,first to die,27,50
+150,9,"first to die, skip lost",82,0
+150,10,nearest,92,0
+150,10,"nearest, skip lost",92,0
+150,10,first to die,16,56
+150,10,"first to die, skip lost",77,0
+150,11,nearest,99,3
+150,11,"nearest, skip lost",101,0
+150,11,first to die,22,53
+150,11,"first to die, skip lost",81,0
+150,12,nearest,92,1
+150,12,"nearest, skip lost",92,0
+150,12,first to die,22,48
+150,12,"first to die, skip lost",78,0
+150,13,nearest,84,3
+150,13,"nearest, skip lost",85,0
+150,13,first to die,28,51
+150,13,"first to die, skip lost",84,0
+150,14,nearest,88,0
+150,14,"nearest, skip lost",88,0
+150,14,first to die,17,61
+150,14,"first to die, skip lost",84,0
+150,15,nearest,90,1
+150,15,"nearest, skip lost",90,0
+150,15,first to die,22,58
+150,15,"first to die, skip lost",84,0
+150,16,nearest,82,3
+150,16,"nearest, skip lost",83,0
+150,16,first to die,21,56
+150,16,"first to die, skip lost",82,0
+150,17,nearest,92,0
+150,17,"nearest, skip lost",92,0
+150,17,first to die,16,55
+150,17,"first to die, skip lost",79,0
+150,18,nearest,86,0
+150,18,"nearest, skip lost",86,0
+150,18,first to die,22,55
+150,18,"first to die, skip lost",78,0
+150,19,nearest,84,0
+150,19,"nearest, skip lost",84,0
+150,19,first to die,27,51
+150,19,"first to die, skip lost",88,0
+150,20,nearest,92,0
+150,20,"nearest, skip lost",92,0
+150,20,first to die,20,54
+150,20,"first to die, skip lost",83,0
+150,21,nearest,87,1
+150,21,"nearest, skip lost",87,0
+150,21,first to die,25,49
+150,21,"first to die, skip lost",81,0
+150,22,nearest,83,1
+150,22,"nearest, skip lost",88,0
+150,22,first to die,19,55
+150,22,"first to die, skip lost",79,0
+150,23,nearest,92,2
+150,23,"nearest, skip lost",93,0
+150,23,first to die,17,57
+150,23,"first to die, skip lost",81,0
+150,24,nearest,85,1
+150,24,"nearest, skip lost",85,0
+150,24,first to die,22,55
+150,24,"first to die, skip lost",86,0
+150,25,nearest,92,2
+150,25,"nearest, skip lost",95,0
+150,25,first to die,29,52
+150,25,"first to die, skip lost",88,0
+150,26,nearest,93,0
+150,26,"nearest, skip lost",93,0
+150,26,first to die,25,54
+150,26,"first to die, skip lost",86,0
+150,27,nearest,88,0
+150,27,"nearest, skip lost",88,0
+150,27,first to die,23,56
+150,27,"first to die, skip lost",82,0
+150,28,nearest,81,2
+150,28,"nearest, skip lost",86,0
+150,28,first to die,19,58
+150,28,"first to die, skip lost",83,0
+150,29,nearest,82,3
+150,29,"nearest, skip lost",84,0
+150,29,first to die,25,48
+150,29,"first to die, skip lost",79,0
+150,30,nearest,87,1
+150,30,"nearest, skip lost",88,0
+150,30,first to die,20,58
+150,30,"first to die, skip lost",85,0
+150,31,nearest,83,2
+150,31,"nearest, skip lost",83,0
+150,31,first to die,27,47
+150,31,"first to die, skip lost",80,0
+150,32,nearest,89,2
+150,32,"nearest, skip lost",90,0
+150,32,first to die,21,53
+150,32,"first to die, skip lost",78,0
+150,33,nearest,84,0
+150,33,"nearest, skip lost",84,0
+150,33,first to die,23,53
+150,33,"first to die, skip lost",83,0
+150,34,nearest,90,0
+150,34,"nearest, skip lost",90,0
+150,34,first to die,19,58
+150,34,"first to die, skip lost",84,0
+150,35,nearest,82,1
+150,35,"nearest, skip lost",82,0
+150,35,first to die,17,56
+150,35,"first to die, skip lost",83,0
+150,36,nearest,95,0
+150,36,"nearest, skip lost",95,0
+150,36,first to die,29,58
+150,36,"first to die, skip lost",91,0
+150,37,nearest,93,3
+150,37,"nearest, skip lost",94,0
+150,37,first to die,20,55
+150,37,"first to die, skip lost",82,0
+150,38,nearest,93,1
+150,38,"nearest, skip lost",93,0
+150,38,first to die,18,58
+150,38,"first to die, skip lost",80,0
+150,39,nearest,91,1
+150,39,"nearest, skip lost",91,0
+150,39,first to die,25,53
+150,39,"first to die, skip lost",82,0
+150,40,nearest,85,2
+150,40,"nearest, skip lost",86,0
+150,40,first to die,20,54
+150,40,"first to die, skip lost",77,0
+150,41,nearest,82,1
+150,41,"nearest, skip lost",82,0
+150,41,first to die,28,49
+150,41,"first to die, skip lost",82,0
+150,42,nearest,96,1
+150,42,"nearest, skip lost",96,0
+150,42,first to die,19,57
+150,42,"first to die, skip lost",78,0
+150,43,nearest,83,0
+150,43,"nearest, skip lost",83,0
+150,43,first to die,28,49
+150,43,"first to die, skip lost",85,0
+150,44,nearest,86,0
+150,44,"nearest, skip lost",86,0
+150,44,first to die,14,57
+150,44,"first to die, skip lost",79,0
+150,45,nearest,88,1
+150,45,"nearest, skip lost",88,0
+150,45,first to die,23,52
+150,45,"first to die, skip lost",80,0
+150,46,nearest,94,1
+150,46,"nearest, skip lost",94,0
+150,46,first to die,21,57
+150,46,"first to die, skip lost",86,0
+150,47,nearest,91,0
+150,47,"nearest, skip lost",91,0
+150,47,first to die,22,57
+150,47,"first to die, skip lost",83,0
+150,48,nearest,84,1
+150,48,"nearest, skip lost",83,0
+150,48,first to die,36,45
+150,48,"first to die, skip lost",87,0
+150,49,nearest,88,1
+150,49,"nearest, skip lost",87,0
+150,49,first to die,22,53
+150,49,"first to die, skip lost",80,0
+160,0,nearest,94,2
+160,0,"nearest, skip lost",94,0
+160,0,first to die,14,66
+160,0,"first to die, skip lost",83,0
+160,1,nearest,84,2
+160,1,"nearest, skip lost",85,0
+160,1,first to die,28,55
+160,1,"first to die, skip lost",88,0
+160,2,nearest,82,3
+160,2,"nearest, skip lost",83,0
+160,2,first to die,18,59
+160,2,"first to die, skip lost",79,0
+160,3,nearest,91,2
+160,3,"nearest, skip lost",92,0
+160,3,first to die,19,55
+160,3,"first to die, skip lost",79,0
+160,4,nearest,87,1
+160,4,"nearest, skip lost",87,0
+160,4,first to die,16,51
+160,4,"first to die, skip lost",76,0
+160,5,nearest,91,2
+160,5,"nearest, skip lost",92,0
+160,5,first to die,23,58
+160,5,"first to die, skip lost",85,0
+160,6,nearest,90,1
+160,6,"nearest, skip lost",98,0
+160,6,first to die,19,63
+160,6,"first to die, skip lost",88,0
+160,7,nearest,93,0
+160,7,"nearest, skip lost",93,0
+160,7,first to die,22,54
+160,7,"first to die, skip lost",80,0
+160,8,nearest,87,4
+160,8,"nearest, skip lost",90,0
+160,8,first to die,21,57
+160,8,"first to die, skip lost",90,0
+160,9,nearest,86,1
+160,9,"nearest, skip lost",86,0
+160,9,first to die,17,53
+160,9,"first to die, skip lost",79,0
+160,10,nearest,94,3
+160,10,"nearest, skip lost",99,0
+160,10,first to die,27,52
+160,10,"first to die, skip lost",87,0
+160,11,nearest,101,0
+160,11,"nearest, skip lost",101,0
+160,11,first to die,18,59
+160,11,"first to die, skip lost",85,0
+160,12,nearest,95,1
+160,12,"nearest, skip lost",95,0
+160,12,first to die,28,48
+160,12,"first to die, skip lost",86,0
+160,13,nearest,100,2
+160,13,"nearest, skip lost",101,0
+160,13,first to die,17,61
+160,13,"first to die, skip lost",86,0
+160,14,nearest,95,0
+160,14,"nearest, skip lost",95,0
+160,14,first to die,11,69
+160,14,"first to die, skip lost",89,0
+160,15,nearest,95,1
+160,15,"nearest, skip lost",96,0
+160,15,first to die,30,47
+160,15,"first to die, skip lost",84,0
+160,16,nearest,88,1
+160,16,"nearest, skip lost",88,0
+160,16,first to die,16,57
+160,16,"first to die, skip lost",80,0
+160,17,nearest,91,1
+160,17,"nearest, skip lost",91,0
+160,17,first to die,19,51
+160,17,"first to die, skip lost",78,0
+160,18,nearest,90,2
+160,18,"nearest, skip lost",91,0
+160,18,first to die,20,51
+160,18,"first to die, skip lost",79,0
+160,19,nearest,90,0
+160,19,"nearest, skip lost",90,0
+160,19,first to die,23,56
+160,19,"first to die, skip lost",89,0
+160,20,nearest,89,1
+160,20,"nearest, skip lost",89,0
+160,20,first to die,20,53
+160,20,"first to die, skip lost",78,0
+160,21,nearest,87,1
+160,21,"nearest, skip lost",87,0
+160,21,first to die,29,48
+160,21,"first to die, skip lost",86,0
+160,22,nearest,91,0
+160,22,"nearest, skip lost",91,0
+160,22,first to die,21,59
+160,22,"first to die, skip lost",90,0
+160,23,nearest,96,5
+160,23,"nearest, skip lost",99,0
+160,23,first to die,10,67
+160,23,"first to die, skip lost",86,0
+160,24,nearest,95,0
+160,24,"nearest, skip lost",95,0
+160,24,first to die,25,52
+160,24,"first to die, skip lost",84,0
+160,25,nearest,89,1
+160,25,"nearest, skip lost",90,0
+160,25,first to die,22,58
+160,25,"first to die, skip lost",86,0
+160,26,nearest,97,0
+160,26,"nearest, skip lost",97,0
+160,26,first to die,18,58
+160,26,"first to die, skip lost",86,0
+160,27,nearest,95,0
+160,27,"nearest, skip lost",95,0
+160,27,first to die,20,64
+160,27,"first to die, skip lost",89,0
+160,28,nearest,92,0
+160,28,"nearest, skip lost",92,0
+160,28,first to die,33,46
+160,28,"first to die, skip lost",84,0
+160,29,nearest,92,0
+160,29,"nearest, skip lost",92,0
+160,29,first to die,10,57
+160,29,"first to die, skip lost",78,0
+160,30,nearest,92,2
+160,30,"nearest, skip lost",91,0
+160,30,first to die,20,56
+160,30,"first to die, skip lost",82,0
+160,31,nearest,86,3
+160,31,"nearest, skip lost",85,0
+160,31,first to die,15,58
+160,31,"first to die, skip lost",82,0
+160,32,nearest,94,1
+160,32,"nearest, skip lost",94,0
+160,32,first to die,18,59
+160,32,"first to die, skip lost",79,0
+160,33,nearest,89,1
+160,33,"nearest, skip lost",89,0
+160,33,first to die,12,59
+160,33,"first to die, skip lost",78,0
+160,34,nearest,86,4
+160,34,"nearest, skip lost",86,0
+160,34,first to die,24,55
+160,34,"first to die, skip lost",83,0
+160,35,nearest,88,2
+160,35,"nearest, skip lost",93,0
+160,35,first to die,12,62
+160,35,"first to die, skip lost",82,0
+160,36,nearest,97,2
+160,36,"nearest, skip lost",94,0
+160,36,first to die,19,60
+160,36,"first to die, skip lost",85,0
+160,37,nearest,92,1
+160,37,"nearest, skip lost",92,0
+160,37,first to die,23,59
+160,37,"first to die, skip lost",85,0
+160,38,nearest,95,0
+160,38,"nearest, skip lost",95,0
+160,38,first to die,11,67
+160,38,"first to die, skip lost",86,0
+160,39,nearest,96,1
+160,39,"nearest, skip lost",96,0
+160,39,first to die,17,63
+160,39,"first to die, skip lost",85,0
+160,40,nearest,93,1
+160,40,"nearest, skip lost",93,0
+160,40,first to die,27,56
+160,40,"first to die, skip lost",88,0
+160,41,nearest,92,0
+160,41,"nearest, skip lost",92,0
+160,41,first to die,19,55
+160,41,"first to die, skip lost",81,0
+160,42,nearest,89,2
+160,42,"nearest, skip lost",90,0
+160,42,first to die,14,65
+160,42,"first to die, skip lost",79,0
+160,43,nearest,88,1
+160,43,"nearest, skip lost",87,0
+160,43,first to die,18,58
+160,43,"first to die, skip lost",82,0
+160,44,nearest,86,2
+160,44,"nearest, skip lost",87,0
+160,44,first to die,9,67
+160,44,"first to die, skip lost",84,0
+160,45,nearest,95,0
+160,45,"nearest, skip lost",95,0
+160,45,first to die,17,61
+160,45,"first to die, skip lost",82,0
+160,46,nearest,90,0
+160,46,"nearest, skip lost",90,0
+160,46,first to die,22,54
+160,46,"first to die, skip lost",85,0
+160,47,nearest,91,1
+160,47,"nearest, skip lost",91,0
+160,47,first to die,14,61
+160,47,"first to die, skip lost",81,0
+160,48,nearest,89,4
+160,48,"nearest, skip lost",93,0
+160,48,first to die,17,60
+160,48,"first to die, skip lost",85,0
+160,49,nearest,97,1
+160,49,"nearest, skip lost",97,0
+160,49,first to die,14,65
+160,49,"first to die, skip lost",83,0
+170,0,nearest,97,1
+170,0,"nearest, skip lost",97,0
+170,0,first to die,17,61
+170,0,"first to die, skip lost",88,0
+170,1,nearest,93,1
+170,1,"nearest, skip lost",94,0
+170,1,first to die,21,56
+170,1,"first to die, skip lost",81,0
+170,2,nearest,89,1
+170,2,"nearest, skip lost",90,0
+170,2,first to die,18,56
+170,2,"first to die, skip lost",81,0
+170,3,nearest,99,0
+170,3,"nearest, skip lost",99,0
+170,3,first to die,32,54
+170,3,"first to die, skip lost",89,0
+170,4,nearest,96,0
+170,4,"nearest, skip lost",96,0
+170,4,first to die,19,59
+170,4,"first to die, skip lost",83,0
+170,5,nearest,92,2
+170,5,"nearest, skip lost",93,0
+170,5,first to die,20,54
+170,5,"first to die, skip lost",78,0
+170,6,nearest,95,0
+170,6,"nearest, skip lost",95,0
+170,6,first to die,12,65
+170,6,"first to die, skip lost",85,0
+170,7,nearest,89,2
+170,7,"nearest, skip lost",89,0
+170,7,first to die,20,58
+170,7,"first to die, skip lost",88,0
+170,8,nearest,86,2
+170,8,"nearest, skip lost",86,0
+170,8,first to die,17,61
+170,8,"first to die, skip lost",89,0
+170,9,nearest,94,4
+170,9,"nearest, skip lost",97,0
+170,9,first to die,26,51
+170,9,"first to die, skip lost",80,0
+170,10,nearest,102,3
+170,10,"nearest, skip lost",105,0
+170,10,first to die,19,58
+170,10,"first to die, skip lost",82,0
+170,11,nearest,97,0
+170,11,"nearest, skip lost",97,0
+170,11,first to die,12,64
+170,11,"first to die, skip lost",83,0
+170,12,nearest,97,1
+170,12,"nearest, skip lost",97,0
+170,12,first to die,22,58
+170,12,"first to die, skip lost",87,0
+170,13,nearest,102,0
+170,13,"nearest, skip lost",102,0
+170,13,first to die,17,65
+170,13,"first to die, skip lost",89,0
+170,14,nearest,97,2
+170,14,"nearest, skip lost",98,0
+170,14,first to die,24,55
+170,14,"first to die, skip lost",86,0
+170,15,nearest,96,1
+170,15,"nearest, skip lost",96,0
+170,15,first to die,23,59
+170,15,"first to die, skip lost",88,0
+170,16,nearest,96,3
+170,16,"nearest, skip lost",100,0
+170,16,first to die,21,56
+170,16,"first to die, skip lost",85,0
+170,17,nearest,92,1
+170,17,"nearest, skip lost",93,0
+170,17,first to die,17,57
+170,17,"first to die, skip lost",82,0
+170,18,nearest,97,1
+170,18,"nearest, skip lost",95,0
+170,18,first to die,17,62
+170,18,"first to die, skip lost",86,0
+170,19,nearest,89,3
+170,19,"nearest, skip lost",91,0
+170,19,first to die,12,64
+170,19,"first to die, skip lost",80,0
+170,20,nearest,87,2
+170,20,"nearest, skip lost",88,0
+170,20,first to die,19,56
+170,20,"first to die, skip lost",83,0
+170,21,nearest,93,3
+170,21,"nearest, skip lost",95,0
+170,21,first to die,12,60
+170,21,"first to die, skip lost",80,0
+170,22,nearest,90,0
+170,22,"nearest, skip lost",90,0
+170,22,first to die,14,64
+170,22,"first to die, skip lost",85,0
+170,23,nearest,96,4
+170,23,"nearest, skip lost",98,0
+170,23,first to die,25,53
+170,23,"first to die, skip lost",84,0
+170,24,nearest,101,1
+170,24,"nearest, skip lost",101,0
+170,24,first to die,29,57
+170,24,"first to die, skip lost",93,0
+170,25,nearest,92,2
+170,25,"nearest, skip lost",93,0
+170,25,first to die,16,65
+170,25,"first to die, skip lost",85,0
+170,26,nearest,95,1
+170,26,"nearest, skip lost",96,0
+170,26,first to die,19,58
+170,26,"first to die, skip lost",83,0
+170,27,nearest,93,1
+170,27,"nearest, skip lost",93,0
+170,27,first to die,15,64
+170,27,"first to die, skip lost",88,0
+170,28,nearest,90,0
+170,28,"nearest, skip lost",90,0
+170,28,first to die,26,58
+170,28,"first to die, skip lost",95,0
+170,29,nearest,98,1
+170,29,"nearest, skip lost",96,0
+170,29,first to die,14,62
+170,29,"first to die, skip lost",83,0
+170,30,nearest,94,1
+170,30,"nearest, skip lost",94,0
+170,30,first to die,19,60
+170,30,"first to die, skip lost",88,0
+170,31,nearest,86,3
+170,31,"nearest, skip lost",88,0
+170,31,first to die,20,57
+170,31,"first to die, skip lost",86,0
+170,32,nearest,101,0
+170,32,"nearest, skip lost",101,0
+170,32,first to die,18,60
+170,32,"first to die, skip lost",88,0
+170,33,nearest,86,1
+170,33,"nearest, skip lost",87,0
+170,33,first to die,19,64
+170,33,"first to die, skip lost",89,0
+170,34,nearest,95,1
+170,34,"nearest, skip lost",95,0
+170,34,first to die,12,65
+170,34,"first to die, skip lost",85,0
+170,35,nearest,88,3
+170,35,"nearest, skip lost",90,0
+170,35,first to die,20,54
+170,35,"first to die, skip lost",85,0
+170,36,nearest,99,0
+170,36,"nearest, skip lost",99,0
+170,36,first to die,23,61
+170,36,"first to die, skip lost",87,0
+170,37,nearest,97,1
+170,37,"nearest, skip lost",98,0
+170,37,first to die,18,62
+170,37,"first to die, skip lost",85,0
+170,38,nearest,92,1
+170,38,"nearest, skip lost",93,0
+170,38,first to die,13,63
+170,38,"first to die, skip lost",82,0
+170,39,nearest,97,2
+170,39,"nearest, skip lost",98,0
+170,39,first to die,20,57
+170,39,"first to die, skip lost",85,0
+170,40,nearest,91,3
+170,40,"nearest, skip lost",93,0
+170,40,first to die,33,52
+170,40,"first to die, skip lost",88,0
+170,41,nearest,89,2
+170,41,"nearest, skip lost",97,0
+170,41,first to die,22,58
+170,41,"first to die, skip lost",83,0
+170,42,nearest,93,2
+170,42,"nearest, skip lost",93,0
+170,42,first to die,19,58
+170,42,"first to die, skip lost",85,0
+170,43,nearest,94,0
+170,43,"nearest, skip lost",94,0
+170,43,first to die,19,58
+170,43,"first to die, skip lost",86,0
+170,44,nearest,93,3
+170,44,"nearest, skip lost",94,0
+170,44,first to die,13,54
+170,44,"first to die, skip lost",80,0
+170,45,nearest,88,5
+170,45,"nearest, skip lost",91,0
+170,45,first to die,21,59
+170,45,"first to die, skip lost",87,0
+170,46,nearest,88,2
+170,46,"nearest, skip lost",90,0
+170,46,first to die,27,51
+170,46,"first to die, skip lost",83,0
+170,47,nearest,99,0
+170,47,"nearest, skip lost",99,0
+170,47,first to die,19,63
+170,47,"first to die, skip lost",87,0
+170,48,nearest,89,5
+170,48,"nearest, skip lost",92,0
+170,48,first to die,14,63
+170,48,"first to die, skip lost",82,0
+170,49,nearest,97,0
+170,49,"nearest, skip lost",97,0
+170,49,first to die,23,58
+170,49,"first to die, skip lost",85,0
+180,0,nearest,98,0
+180,0,"nearest, skip lost",98,0
+180,0,first to die,14,59
+180,0,"first to die, skip lost",83,0
+180,1,nearest,97,1
+180,1,"nearest, skip lost",97,0
+180,1,first to die,19,65
+180,1,"first to die, skip lost",89,0
+180,2,nearest,87,6
+180,2,"nearest, skip lost",93,0
+180,2,first to die,20,52
+180,2,"first to die, skip lost",79,0
+180,3,nearest,96,1
+180,3,"nearest, skip lost",96,0
+180,3,first to die,8,65
+180,3,"first to die, skip lost",86,0
+180,4,nearest,98,2
+180,4,"nearest, skip lost",103,0
+180,4,first to die,12,72
+180,4,"first to die, skip lost",89,0
+180,5,nearest,94,0
+180,5,"nearest, skip lost",94,0
+180,5,first to die,24,56
+180,5,"first to die, skip lost",85,0
+180,6,nearest,97,1
+180,6,"nearest, skip lost",99,0
+180,6,first to die,12,62
+180,6,"first to die, skip lost",81,0
+180,7,nearest,93,1
+180,7,"nearest, skip lost",100,0
+180,7,first to die,12,66
+180,7,"first to die, skip lost",85,0
+180,8,nearest,96,2
+180,8,"nearest, skip lost",97,0
+180,8,first to die,16,64
+180,8,"first to die, skip lost",86,0
+180,9,nearest,99,1
+180,9,"nearest, skip lost",99,0
+180,9,first to die,13,67
+180,9,"first to die, skip lost",89,0
+180,10,nearest,95,2
+180,10,"nearest, skip lost",96,0
+180,10,first to die,11,61
+180,10,"first to die, skip lost",84,0
+180,11,nearest,102,1
+180,11,"nearest, skip lost",102,0
+180,11,first to die,19,56
+180,11,"first to die, skip lost",85,0
+180,12,nearest,97,5
+180,12,"nearest, skip lost",100,0
+180,12,first to die,14,61
+180,12,"first to die, skip lost",82,0
+180,13,nearest,98,0
+180,13,"nearest, skip lost",98,0
+180,13,first to die,17,62
+180,13,"first to die, skip lost",82,0
+180,14,nearest,99,5
+180,14,"nearest, skip lost",103,0
+180,14,first to die,12,68
+180,14,"first to die, skip lost",92,0
+180,15,nearest,104,0
+180,15,"nearest, skip lost",104,0
+180,15,first to die,12,67
+180,15,"first to die, skip lost",86,0
+180,16,nearest,91,1
+180,16,"nearest, skip lost",92,0
+180,16,first to die,18,61
+180,16,"first to die, skip lost",82,0
+180,17,nearest,97,2
+180,17,"nearest, skip lost",100,0
+180,17,first to die,24,53
+180,17,"first to die, skip lost",86,0
+180,18,nearest,98,0
+180,18,"nearest, skip lost",98,0
+180,18,first to die,26,56
+180,18,"first to die, skip lost",89,0
+180,19,nearest,92,1
+180,19,"nearest, skip lost",92,0
+180,19,first to die,20,58
+180,19,"first to die, skip lost",83,0
+180,20,nearest,104,1
+180,20,"nearest, skip lost",104,0
+180,20,first to die,17,61
+180,20,"first to die, skip lost",84,0
+180,21,nearest,101,3
+180,21,"nearest, skip lost",102,0
+180,21,first to die,16,61
+180,21,"first to die, skip lost",88,0
+180,22,nearest,90,3
+180,22,"nearest, skip lost",96,0
+180,22,first to die,13,70
+180,22,"first to die, skip lost",84,0
+180,23,nearest,103,0
+180,23,"nearest, skip lost",103,0
+180,23,first to die,25,59
+180,23,"first to die, skip lost",92,0
+180,24,nearest,89,3
+180,24,"nearest, skip lost",89,0
+180,24,first to die,13,58
+180,24,"first to die, skip lost",83,0
+180,25,nearest,99,3
+180,25,"nearest, skip lost",101,0
+180,25,first to die,19,65
+180,25,"first to die, skip lost",91,0
+180,26,nearest,98,1
+180,26,"nearest, skip lost",98,0
+180,26,first to die,17,64
+180,26,"first to die, skip lost",86,0
+180,27,nearest,98,1
+180,27,"nearest, skip lost",98,0
+180,27,first to die,22,59
+180,27,"first to die, skip lost",91,0
+180,28,nearest,96,2
+180,28,"nearest, skip lost",93,0
+180,28,first to die,25,58
+180,28,"first to die, skip lost",82,0
+180,29,nearest,99,1
+180,29,"nearest, skip lost",99,0
+180,29,first to die,21,56
+180,29,"first to die, skip lost",85,0
+180,30,nearest,90,3
+180,30,"nearest, skip lost",90,0
+180,30,first to die,14,59
+180,30,"first to die, skip lost",82,0
+180,31,nearest,94,1
+180,31,"nearest, skip lost",94,0
+180,31,first to die,15,58
+180,31,"first to die, skip lost",80,0
+180,32,nearest,105,0
+180,32,"nearest, skip lost",105,0
+180,32,first to die,14,67
+180,32,"first to die, skip lost",88,0
+180,33,nearest,94,0
+180,33,"nearest, skip lost",94,0
+180,33,first to die,22,55
+180,33,"first to die, skip lost",89,0
+180,34,nearest,98,0
+180,34,"nearest, skip lost",98,0
+180,34,first to die,19,61
+180,34,"first to die, skip lost",80,0
+180,35,nearest,90,3
+180,35,"nearest, skip lost",92,0
+180,35,first to die,11,61
+180,35,"first to die, skip lost",83,0
+180,36,nearest,102,0
+180,36,"nearest, skip lost",102,0
+180,36,first to die,13,66
+180,36,"first to die, skip lost",86,0
+180,37,nearest,98,1
+180,37,"nearest, skip lost",98,0
+180,37,first to die,11,67
+180,37,"first to die, skip lost",85,0
+180,38,nearest,99,0
+180,38,"nearest, skip lost",99,0
+180,38,first to die,19,61
+180,38,"first to die, skip lost",90,0
+180,39,nearest,96,2
+180,39,"nearest, skip lost",97,0
+180,39,first to die,18,63
+180,39,"first to die, skip lost",82,0
+180,40,nearest,97,1
+180,40,"nearest, skip lost",97,0
+180,40,first to die,13,66
+180,40,"first to die, skip lost",88,0
+180,41,nearest,94,1
+180,41,"nearest, skip lost",94,0
+180,41,first to die,27,48
+180,41,"first to die, skip lost",83,0
+180,42,nearest,103,0
+180,42,"nearest, skip lost",103,0
+180,42,first to die,14,62
+180,42,"first to die, skip lost",79,0
+180,43,nearest,95,2
+180,43,"nearest, skip lost",96,0
+180,43,first to die,20,59
+180,43,"first to die, skip lost",86,0
+180,44,nearest,94,0
+180,44,"nearest, skip lost",94,0
+180,44,first to die,12,64
+180,44,"first to die, skip lost",84,0
+180,45,nearest,89,1
+180,45,"nearest, skip lost",86,0
+180,45,first to die,27,55
+180,45,"first to die, skip lost",90,0
+180,46,nearest,93,1
+180,46,"nearest, skip lost",95,0
+180,46,first to die,17,61
+180,46,"first to die, skip lost",87,0
+180,47,nearest,100,3
+180,47,"nearest, skip lost",102,0
+180,47,first to die,16,64
+180,47,"first to die, skip lost",90,0
+180,48,nearest,98,0
+180,48,"nearest, skip lost",98,0
+180,48,first to die,17,65
+180,48,"first to die, skip lost",90,0
+180,49,nearest,100,3
+180,49,"nearest, skip lost",103,0
+180,49,first to die,19,67
+180,49,"first to die, skip lost",85,0
+190,0,nearest,105,0
+190,0,"nearest, skip lost",105,0
+190,0,first to die,25,59
+190,0,"first to die, skip lost",93,0
+190,1,nearest,102,1
+190,1,"nearest, skip lost",102,0
+190,1,first to die,16,63
+190,1,"first to die, skip lost",90,0
+190,2,nearest,97,0
+190,2,"nearest, skip lost",97,0
+190,2,first to die,13,63
+190,2,"first to die, skip lost",81,0
+190,3,nearest,99,1
+190,3,"nearest, skip lost",96,0
+190,3,first to die,13,59
+190,3,"first to die, skip lost",83,0
+190,4,nearest,100,1
+190,4,"nearest, skip lost",100,0
+190,4,first to die,16,69
+190,4,"first to die, skip lost",88,0
+190,5,nearest,101,0
+190,5,"nearest, skip lost",101,0
+190,5,first to die,10,62
+190,5,"first to die, skip lost",82,0
+190,6,nearest,96,0
+190,6,"nearest, skip lost",96,0
+190,6,first to die,19,62
+190,6,"first to die, skip lost",86,0
+190,7,nearest,106,1
+190,7,"nearest, skip lost",105,0
+190,7,first to die,16,63
+190,7,"first to die, skip lost",86,0
+190,8,nearest,100,3
+190,8,"nearest, skip lost",102,0
+190,8,first to die,15,65
+190,8,"first to die, skip lost",85,0
+190,9,nearest,97,1
+190,9,"nearest, skip lost",101,0
+190,9,first to die,17,63
+190,9,"first to die, skip lost",87,0
+190,10,nearest,106,1
+190,10,"nearest, skip lost",106,0
+190,10,first to die,10,65
+190,10,"first to die, skip lost",88,0
+190,11,nearest,106,1
+190,11,"nearest, skip lost",106,0
+190,11,first to die,15,66
+190,11,"first to die, skip lost",90,0
+190,12,nearest,103,1
+190,12,"nearest, skip lost",103,0
+190,12,first to die,15,63
+190,12,"first to die, skip lost",87,0
+190,13,nearest,105,2
+190,13,"nearest, skip lost",106,0
+190,13,first to die,21,63
+190,13,"first to die, skip lost",86,0
+190,14,nearest,104,0
+190,14,"nearest, skip lost",104,0
+190,14,first to die,15,63
+190,14,"first to die, skip lost",89,0
+190,15,nearest,100,2
+190,15,"nearest, skip lost",103,0
+190,15,first to die,21,62
+190,15,"first to die, skip lost",90,0
+190,16,nearest,96,2
+190,16,"nearest, skip lost",97,0
+190,16,first to die,22,55
+190,16,"first to die, skip lost",82,0
+190,17,nearest,101,0
+190,17,"nearest, skip lost",101,0
+190,17,first to die,19,62
+190,17,"first to die, skip lost",86,0
+190,18,nearest,96,3
+190,18,"nearest, skip lost",98,0
+190,18,first to die,15,63
+190,18,"first to die, skip lost",88,0
+190,19,nearest,97,2
+190,19,"nearest, skip lost",98,0
+190,19,first to die,15,63
+190,19,"first to die, skip lost",84,0
+190,20,nearest,90,2
+190,20,"nearest, skip lost",100,0
+190,20,first to die,8,64
+190,20,"first to die, skip lost",83,0
+190,21,nearest,98,3
+190,21,"nearest, skip lost",100,0
+190,21,first to die,15,63
+190,21,"first to die, skip lost",86,0
+190,22,nearest,101,3
+190,22,"nearest, skip lost",96,0
+190,22,first to die,14,67
+190,22,"first to die, skip lost",87,0
+190,23,nearest,94,4
+190,23,"nearest, skip lost",98,0
+190,23,first to die,9,71
+190,23,"first to die, skip lost",86,0
+190,24,nearest,101,2
+190,24,"nearest, skip lost",102,0
+190,24,first to die,19,60
+190,24,"first to die, skip lost",85,0
+190,25,nearest,98,1
+190,25,"nearest, skip lost",98,0
+190,25,first to die,19,61
+190,25,"first to die, skip lost",91,0
+190,26,nearest,98,1
+190,26,"nearest, skip lost",95,0
+190,26,first to die,24,57
+190,26,"first to die, skip lost",93,0
+190,27,nearest,102,1
+190,27,"nearest, skip lost",102,0
+190,27,first to die,10,68
+190,27,"first to die, skip lost",91,0
+190,28,nearest,102,3
+190,28,"nearest, skip lost",102,0
+190,28,first to die,15,68
+190,28,"first to die, skip lost",90,0
+190,29,nearest,105,0
+190,29,"nearest, skip lost",105,0
+190,29,first to die,14,65
+190,29,"first to die, skip lost",90,0
+190,30,nearest,99,1
+190,30,"nearest, skip lost",100,0
+190,30,first to die,21,57
+190,30,"first to die, skip lost",80,0
+190,31,nearest,96,1
+190,31,"nearest, skip lost",96,0
+190,31,first to die,8,71
+190,31,"first to die, skip lost",86,0
+190,32,nearest,101,1
+190,32,"nearest, skip lost",102,0
+190,32,first to die,10,65
+190,32,"first to die, skip lost",83,0
+190,33,nearest,86,3
+190,33,"nearest, skip lost",95,0
+190,33,first to die,14,62
+190,33,"first to die, skip lost",86,0
+190,34,nearest,93,4
+190,34,"nearest, skip lost",96,0
+190,34,first to die,20,58
+190,34,"first to die, skip lost",88,0
+190,35,nearest,95,1
+190,35,"nearest, skip lost",95,0
+190,35,first to die,11,72
+190,35,"first to die, skip lost",86,0
+190,36,nearest,98,4
+190,36,"nearest, skip lost",100,0
+190,36,first to die,18,61
+190,36,"first to die, skip lost",89,0
+190,37,nearest,106,0
+190,37,"nearest, skip lost",106,0
+190,37,first to die,16,64
+190,37,"first to die, skip lost",87,0
+190,38,nearest,102,1
+190,38,"nearest, skip lost",102,0
+190,38,first to die,15,62
+190,38,"first to die, skip lost",88,0
+190,39,nearest,94,0
+190,39,"nearest, skip lost",94,0
+190,39,first to die,9,68
+190,39,"first to die, skip lost",84,0
+190,40,nearest,100,1
+190,40,"nearest, skip lost",98,0
+190,40,first to die,15,63
+190,40,"first to die, skip lost",89,0
+190,41,nearest,97,1
+190,41,"nearest, skip lost",97,0
+190,41,first to die,14,58
+190,41,"first to die, skip lost",85,0
+190,42,nearest,97,3
+190,42,"nearest, skip lost",104,0
+190,42,first to die,14,65
+190,42,"first to die, skip lost",84,0
+190,43,nearest,105,0
+190,43,"nearest, skip lost",105,0
+190,43,first to die,20,59
+190,43,"first to die, skip lost",88,0
+190,44,nearest,91,0
+190,44,"nearest, skip lost",91,0
+190,44,first to die,16,62
+190,44,"first to die, skip lost",83,0
+190,45,nearest,93,1
+190,45,"nearest, skip lost",96,0
+190,45,first to die,13,63
+190,45,"first to die, skip lost",84,0
+190,46,nearest,97,0
+190,46,"nearest, skip lost",97,0
+190,46,first to die,7,72
+190,46,"first to die, skip lost",87,0
+190,47,nearest,99,4
+190,47,"nearest, skip lost",97,0
+190,47,first to die,12,65
+190,47,"first to die, skip lost",85,0
+190,48,nearest,97,2
+190,48,"nearest, skip lost",97,0
+190,48,first to die,13,65
+190,48,"first to die, skip lost",86,0
+190,49,nearest,96,2
+190,49,"nearest, skip lost",95,0
+190,49,first to die,15,62
+190,49,"first to die, skip lost",86,0
+200,0,nearest,107,1
+200,0,"nearest, skip lost",104,0
+200,0,first to die,13,65
+200,0,"first to die, skip lost",90,0
+200,1,nearest,107,0
+200,1,"nearest, skip lost",107,0
+200,1,first to die,9,70
+200,1,"first to die, skip lost",86,0
+200,2,nearest,97,0
+200,2,"nearest, skip lost",97,0
+200,2,first to die,18,60
+200,2,"first to die, skip lost",89,0
+200,3,nearest,98,3
+200,3,"nearest, skip lost",100,0
+200,3,first to die,17,62
+200,3,"first to die, skip lost",85,0
+200,4,nearest,108,0
+200,4,"nearest, skip lost",108,0
+200,4,first to die,12,66
+200,4,"first to die, skip lost",89,0
+200,5,nearest,108,1
+200,5,"nearest, skip lost",108,0
+200,5,first to die,12,66
+200,5,"first to die, skip lost",87,0
+200,6,nearest,104,0
+200,6,"nearest, skip lost",104,0
+200,6,first to die,16,60
+200,6,"first to die, skip lost",92,0
+200,7,nearest,96,1
+200,7,"nearest, skip lost",96,0
+200,7,first to die,14,64
+200,7,"first to die, skip lost",93,0
+200,8,nearest,100,1
+200,8,"nearest, skip lost",100,0
+200,8,first to die,13,65
+200,8,"first to die, skip lost",88,0
+200,9,nearest,98,3
+200,9,"nearest, skip lost",101,0
+200,9,first to die,9,67
+200,9,"first to die, skip lost",84,0
+200,10,nearest,99,1
+200,10,"nearest, skip lost",100,0
+200,10,first to die,11,66
+200,10,"first to die, skip lost",88,0
+200,11,nearest,102,1
+200,11,"nearest, skip lost",102,0
+200,11,first to die,26,54
+200,11,"first to die, skip lost",87,0
+200,12,nearest,108,1
+200,12,"nearest, skip lost",108,0
+200,12,first to die,18,60
+200,12,"first to die, skip lost",92,0
+200,13,nearest,104,3
+200,13,"nearest, skip lost",106,0
+200,13,first to die,10,68
+200,13,"first to die, skip lost",90,0
+200,14,nearest,97,2
+200,14,"nearest, skip lost",98,0
+200,14,first to die,11,67
+200,14,"first to die, skip lost",91,0
+200,15,nearest,101,1
+200,15,"nearest, skip lost",102,0
+200,15,first to die,21,59
+200,15,"first to die, skip lost",92,0
+200,16,nearest,97,4
+200,16,"nearest, skip lost",97,0
+200,16,first to die,15,64
+200,16,"first to die, skip lost",88,0
+200,17,nearest,102,2
+200,17,"nearest, skip lost",102,0
+200,17,first to die,18,62
+200,17,"first to die, skip lost",89,0
+200,18,nearest,97,4
+200,18,"nearest, skip lost",101,0
+200,18,first to die,16,61
+200,18,"first to die, skip lost",87,0
+200,19,nearest,99,2
+200,19,"nearest, skip lost",100,0
+200,19,first to die,24,59
+200,19,"first to die, skip lost",90,0
+200,20,nearest,108,1
+200,20,"nearest, skip lost",108,0
+200,20,first to die,16,70
+200,20,"first to die, skip lost",89,0
+200,21,nearest,104,0
+200,21,"nearest, skip lost",104,0
+200,21,first to die,19,62
+200,21,"first to die, skip lost",90,0
+200,22,nearest,102,0
+200,22,"nearest, skip lost",102,0
+200,22,first to die,18,63
+200,22,"first to die, skip lost",93,0
+200,23,nearest,105,5
+200,23,"nearest, skip lost",109,0
+200,23,first to die,18,64
+200,23,"first to die, skip lost",91,0
+200,24,nearest,112,1
+200,24,"nearest, skip lost",111,0
+200,24,first to die,22,57
+200,24,"first to die, skip lost",93,0
+200,25,nearest,104,0
+200,25,"nearest, skip lost",104,0
+200,25,first to die,9,63
+200,25,"first to die, skip lost",82,0
+200,26,nearest,103,2
+200,26,"nearest, skip lost",102,0
+200,26,first to die,12,66
+200,26,"first to die, skip lost",88,0
+200,27,nearest,105,1
+200,27,"nearest, skip lost",101,0
+200,27,first to die,17,63
+200,27,"first to die, skip lost",90,0
+200,28,nearest,99,5
+200,28,"nearest, skip lost",103,0
+200,28,first to die,16,64
+200,28,"first to die, skip lost",86,0
+200,29,nearest,94,6
+200,29,"nearest, skip lost",101,0
+200,29,first to die,16,61
+200,29,"first to die, skip lost",82,0
+200,30,nearest,102,2
+200,30,"nearest, skip lost",102,0
+200,30,first to die,14,64
+200,30,"first to die, skip lost",85,0
+200,31,nearest,101,1
+200,31,"nearest, skip lost",102,0
+200,31,first to die,17,60
+200,31,"first to die, skip lost",86,0
+200,32,nearest,108,1
+200,32,"nearest, skip lost",108,0
+200,32,first to die,22,61
+200,32,"first to die, skip lost",92,0
+200,33,nearest,108,2
+200,33,"nearest, skip lost",110,0
+200,33,first to die,14,67
+200,33,"first to die, skip lost",87,0
+200,34,nearest,103,0
+200,34,"nearest, skip lost",103,0
+200,34,first to die,20,69
+200,34,"first to die, skip lost",88,0
+200,35,nearest,101,0
+200,35,"nearest, skip lost",101,0
+200,35,first to die,11,63
+200,35,"first to die, skip lost",83,0
+200,36,nearest,101,2
+200,36,"nearest, skip lost",101,0
+200,36,first to die,16,65
+200,36,"first to die, skip lost",86,0
+200,37,nearest,104,1
+200,37,"nearest, skip lost",104,0
+200,37,first to die,14,65
+200,37,"first to die, skip lost",84,0
+200,38,nearest,105,2
+200,38,"nearest, skip lost",106,0
+200,38,first to die,18,58
+200,38,"first to die, skip lost",86,0
+200,39,nearest,101,1
+200,39,"nearest, skip lost",101,0
+200,39,first to die,20,65
+200,39,"first to die, skip lost",86,0
+200,40,nearest,100,4
+200,40,"nearest, skip lost",103,0
+200,40,first to die,8,66
+200,40,"first to die, skip lost",84,0
+200,41,nearest,97,1
+200,41,"nearest, skip lost",98,0
+200,41,first to die,14,64
+200,41,"first to die, skip lost",86,0
+200,42,nearest,101,3
+200,42,"nearest, skip lost",103,0
+200,42,first to die,10,67
+200,42,"first to die, skip lost",92,0
+200,43,nearest,102,0
+200,43,"nearest, skip lost",102,0
+200,43,first to die,16,66
+200,43,"first to die, skip lost",90,0
+200,44,nearest,99,0
+200,44,"nearest, skip lost",99,0
+200,44,first to die,20,56
+200,44,"first to die, skip lost",83,0
+200,45,nearest,99,1
+200,45,"nearest, skip lost",99,0
+200,45,first to die,18,60
+200,45,"first to die, skip lost",93,0
+200,46,nearest,101,1
+200,46,"nearest, skip lost",101,0
+200,46,first to die,11,67
+200,46,"first to die, skip lost",89,0
+200,47,nearest,111,1
+200,47,"nearest, skip lost",111,0
+200,47,first to die,15,67
+200,47,"first to die, skip lost",90,0
+200,48,nearest,108,0
+200,48,"nearest, skip lost",108,0
+200,48,first to die,10,71
+200,48,"first to die, skip lost",87,0
+200,49,nearest,97,0
+200,49,"nearest, skip lost",97,0
+200,49,first to die,15,65
+200,49,"first to die, skip lost",87,0
