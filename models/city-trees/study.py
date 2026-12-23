@@ -1,6 +1,6 @@
-"""Compare the four rules in the same 50 cities, for one truck and 10 to 200 trees.
+"""Compare the three rules in the same 30 cities, for one truck and 20 to 200 trees.
 
-Writes results.csv and rules.png. Takes two minutes with 4 processes.
+Writes results.csv and rules.png. Takes about a minute with 4 processes.
 """
 
 from multiprocessing import Pool
@@ -12,11 +12,10 @@ from model import City, CityScenario
 
 RULES = {
     "nearest": (False, False),
-    "nearest, skip lost": (False, True),
     "first to die": (True, False),
     "first to die, skip lost": (True, True),
 }
-CITIES = 50
+CITIES = 30
 
 
 def one_city(job):
@@ -56,14 +55,14 @@ def draw(results):
             va="center",
         )
     ax.set(xlabel="Trees in the city", ylabel="Trees saved (%)", ylim=(0, 100))
-    ax.set_xlim(10, 200)
+    ax.set_xlim(20, 200)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#e1e0d9", linewidth=0.8)
     fig.savefig("rules.png", dpi=150)
 
 
 if __name__ == "__main__":
-    jobs = [(n, seed) for n in range(10, 201, 10) for seed in range(CITIES)]
+    jobs = [(n, seed) for n in range(20, 201, 20) for seed in range(CITIES)]
     with Pool(4) as pool:
         rows = [row for rows in pool.imap(one_city, jobs, 20) for row in rows]
     results = pd.DataFrame(rows, columns=["trees", "city", "rule", "saved", "too_late"])

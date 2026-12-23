@@ -45,11 +45,23 @@ def most_that_can_be_saved(deadlines, hours):
 @pytest.mark.parametrize("trees", [20, 100, 200])
 @pytest.mark.parametrize("seed", range(10))
 def test_first_to_die_is_the_best_rule_without_driving(trees, seed):
-    scenario = {"trees": trees, "trucks": 1, "speed": float("inf"), "rng": seed}
+    scenario = {"trees": trees, "trucks": 1, "speed": 1e9, "rng": seed}
     deadlines = [t.time_left for t in City(CityScenario(**scenario)).trees]
     best = most_that_can_be_saved(deadlines, 0.5)
     assert run(**scenario, first_to_die=True, skip_lost=True).saved == best
     assert run(**scenario).saved <= best
+
+
+def test_the_truck_turns_around_when_its_tree_dies():
+    city = City(CityScenario(trees=2, trucks=1, speed=1, first_to_die=True, rng=1))
+    truck = city.trucks[0]
+    first, second = sorted(city.trees, key=lambda tree: tree.time_left)
+    city.run_until(1.5)
+    assert truck.tree is first
+    first.water = 0.1
+    city.run_until(3.5)
+    assert first.status == "dead"
+    assert (truck.tree, truck.too_late) == (second, 1)
 
 
 @pytest.mark.parametrize("trucks", [1, 3])

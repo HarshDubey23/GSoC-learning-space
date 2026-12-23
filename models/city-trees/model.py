@@ -51,45 +51,66 @@ class Tree(HasEmitters, FixedAgent):
         self.drying = 0.0
 
 
-class Visit(Action):
-    """Drive to a tree and give it water. It only helps if the tree is still alive."""
+def blocks_between(a, b):
+    return sum(abs(p - q) for p, q in zip(a.coordinate, b.coordinate, strict=True))
 
-    def __init__(self, truck, tree):
-        super().__init__(truck, duration=truck.visit_time(tree))
-        self.tree = tree
+
+class Drive(Action):
+    """Drive one block, so the truck can change its mind at every corner."""
+
+    def __init__(self, truck):
+        super().__init__(truck, duration=1 / truck.model.scenario.speed)
 
     def on_complete(self):
-        self.agent.cell = self.tree.cell
-        if self.tree.status == "waiting":
-            self.tree.get_water_bag()
-        else:
-            self.agent.too_late += 1
+        truck = self.agent
+        truck.cell = min(
+            truck.cell.neighborhood, key=lambda c: blocks_between(c, truck.tree.cell)
+        )
+
+
+class Water(Action):
+    """Give water to a tree. It only helps if the tree is still alive at the end."""
+
+    def __init__(self, truck):
+        super().__init__(truck, duration=truck.model.scenario.watering_time)
+
+    def on_complete(self):
+        if self.agent.tree.status == "waiting":
+            self.agent.tree.get_water_bag()
 
 
 class Truck(HasActions, CellAgent):
-    """A truck that chooses the next tree whenever it is done with the last one."""
+    """A truck that goes to one tree at a time, and turns around if the tree dies."""
 
     def __init__(self, model, cell):
         super().__init__(model)
         self.cell = cell
-        self.too_late = 0  # visits to a tree that was already dead
+        self.tree = None
+        self.too_late = 0  # trees that died while this truck was on its way
 
     def visit_time(self, tree):
-        x, y = self.cell.coordinate
-        to_x, to_y = tree.cell.coordinate
-        blocks = abs(x - to_x) + abs(y - to_y)
+        blocks = blocks_between(self.cell, tree.cell)
         return blocks / self.model.scenario.speed + self.model.scenario.watering_time
 
     def on_idle(self, previous=None):
+        if self.tree is None or self.tree.status != "waiting":
+            self.too_late += self.tree is not None and self.tree.status == "dead"
+            self.tree = self.choose_tree()
+        if self.tree is not None:
+            there = self.cell is self.tree.cell
+            self.start_action(Water(self) if there else Drive(self))
+
+    def choose_tree(self):
         rule = self.model.scenario
         trees = [t for t in self.model.trees if t.status == "waiting" and not t.truck]
         if rule.skip_lost:
             trees = [t for t in trees if self.visit_time(t) < t.time_left]
-        if trees:
-            key = (lambda t: t.time_left) if rule.first_to_die else self.visit_time
-            tree = min(trees, key=key)
-            tree.truck = self
-            self.start_action(Visit(self, tree))
+        if not trees:
+            return None
+        key = (lambda t: t.time_left) if rule.first_to_die else self.visit_time
+        tree = min(trees, key=key)
+        tree.truck = self
+        return tree
 
 
 class City(Model):

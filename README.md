@@ -35,9 +35,9 @@ while it is running gives an estimate in 12 seconds, which I checked against the
 ## [Trees in a heat wave](models/city-trees/)
 
 Should a water truck drive to the nearest tree, or to the one that will die first? With 40 trees
-the second rule is better. With 120 trees it saves 24% of them, against 65% for the nearest tree.
+the second rule is better. With 120 trees it saves 36% of them, against 65% for the nearest tree.
 
-![Share of the trees that is saved, for 10 to 200 trees and three rules](models/city-trees/rules.png)
+![Share of the trees that is saved, for 20 to 200 trees and three rules](models/city-trees/rules.png)
 
 ## What the auction exposed in Mesa
 
