@@ -19,6 +19,10 @@ class CityScenario(Scenario):
     watering_time: float = 0.5
     first_to_die: bool = False  # otherwise the nearest tree
     skip_lost: bool = False  # skip trees that would be dead on arrival
+    # A truck avoids the trees that trucks within this many blocks are going to. 38 blocks
+    # is the whole city, 0 only the trucks at the same corner, and -1 is no radio.
+    radio: int = 38
+    one_depot: bool = True  # otherwise each truck starts at a random corner
     hours: float = 100.0
 
 
@@ -33,7 +37,6 @@ class Tree(HasEmitters, FixedAgent):
         super().__init__(model)
         self.cell = cell
         self.status = "waiting"
-        self.truck = None
         self.drying = cell.heat
         self.water = water
 
@@ -102,15 +105,20 @@ class Truck(HasActions, CellAgent):
 
     def choose_tree(self):
         rule = self.model.scenario
-        trees = [t for t in self.model.trees if t.status == "waiting" and not t.truck]
+        taken = [
+            truck.tree
+            for truck in self.model.trucks
+            if truck is not self and blocks_between(self.cell, truck.cell) <= rule.radio
+        ]
+        trees = [
+            t for t in self.model.trees if t.status == "waiting" and t not in taken
+        ]
         if rule.skip_lost:
             trees = [t for t in trees if self.visit_time(t) < t.time_left]
         if not trees:
             return None
         key = (lambda t: t.time_left) if rule.first_to_die else self.visit_time
-        tree = min(trees, key=key)
-        tree.truck = self
-        return tree
+        return min(trees, key=key)
 
 
 class City(Model):
@@ -129,7 +137,11 @@ class City(Model):
 
         cells = self.random.sample(list(self.grid.all_cells), s.trees)
         self.trees = [Tree(self, c, self.random.uniform(0, 100)) for c in cells]
-        self.trucks = [Truck(self, self.grid[0, 0]) for _ in range(s.trucks)]
+        if s.one_depot:
+            corners = [self.grid[0, 0]] * s.trucks
+        else:
+            corners = self.random.sample(list(self.grid.all_cells), s.trucks)
+        self.trucks = [Truck(self, corner) for corner in corners]
         for truck in self.trucks:
             self.schedule_event(truck.on_idle, at=0)
         self.schedule_event(self.stop, at=s.hours)

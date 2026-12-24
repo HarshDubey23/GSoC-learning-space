@@ -69,6 +69,13 @@ model_params = {
         "values": [False, True],
         "label": "Skip trees that are lost",
     },
+    "radio": Slider("Radio range in blocks (-1: no radio)", 38, -1, 38, 1),
+    "one_depot": {
+        "type": "Select",
+        "value": True,
+        "values": [True, False],
+        "label": "All trucks start at one depot",
+    },
 }
 
 model = City(CityScenario(trees=60, trucks=1, rng=1))

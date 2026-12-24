@@ -28,7 +28,8 @@ keep the first two winners, and change how the remaining bidders react.
 ## [Rare events](models/rare-events/)
 
 How likely is something that happens once in 234 million runs? Saving Mesa's virus example
-while it is running gives an estimate in 12 seconds, which I checked against the exact chance.
+while it is running gives an estimate in 11 seconds, which I checked against the exact chance.
+The saved runs also show how the virus lasts so long: one person doesn't get better.
 
 ![Chance that the virus is still around: exact, from saved runs, and from separate runs](models/rare-events/chance.png)
 
@@ -36,6 +37,8 @@ while it is running gives an estimate in 12 seconds, which I checked against the
 
 Should a water truck drive to the nearest tree, or to the one that will die first? With 40 trees
 the second rule is better. With 120 trees it saves 36% of them, against 65% for the nearest tree.
+With several trucks it depends on how far they can talk to each other: without a radio, four trucks
+from one depot save no more than one.
 
 ![Share of the trees that is saved, for 20 to 200 trees and three rules](models/city-trees/rules.png)
 
