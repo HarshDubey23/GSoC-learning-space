@@ -8,8 +8,11 @@ the chance, and one to calculate it:
 - ``by_saving`` saves the runs that are still going every few days, and starts the next
   runs from those. The chances of the parts multiply to the chance of the whole.
 - ``exact`` follows the probability of all 3**10 states of the network.
+
+``exact_ill_for`` and the runs that ``by_saving`` ends with show how the virus lasts.
 """
 
+import math
 import pickle
 import random
 from itertools import pairwise
@@ -18,10 +21,46 @@ import numpy as np
 from mesa.examples import VirusOnNetwork
 from mesa.examples.basic.virus_on_network.agents import State
 
+# Written out and not drawn from a seed, because another version of Mesa can turn the same
+# seed into other random numbers, and so into another network.
+LINKS = [(0, 2), (0, 7), (0, 8), (1, 3), (1, 7), (1, 9), (2, 5), (2, 6), (3, 6)]
+LINKS += [(3, 8), (3, 9), (4, 8), (5, 7), (5, 8), (5, 9), (7, 9), (8, 9)]
 
-def outbreak(seed=3, **parameters):
-    """Create the model that every run starts from."""
-    return VirusOnNetwork(rng=seed, **parameters)
+
+class Outbreak(VirusOnNetwork):
+    """Mesa's virus example on a given network, which knows since when everybody is ill.
+
+    Nobody is ill for more than ``longest`` days. Mesa's example has no such limit.
+    """
+
+    def __init__(self, links=LINKS, patient=7, longest=math.inf):
+        """Create the model that every run starts from, with one person who is ill."""
+        nodes = 1 + max((node for link in links for node in link), default=0)
+        super().__init__(
+            num_nodes=nodes, avg_node_degree=0, initial_outbreak_size=0, rng=0
+        )
+        cells = {cell.coordinate: cell for cell in self.grid.all_cells}
+        for one, other in links:
+            self.grid.add_connection(cells[one], cells[other])
+        self.longest = longest
+        for agent in self.agents:
+            agent.ill_since = None
+        first = cells[patient].agents[0]
+        first.state = State.INFECTED
+        first.ill_since = 0
+
+    def step(self):
+        """Do a day of Mesa's model, and keep up how long everybody is ill."""
+        super().step()
+        for agent in self.agents:
+            if agent.state is not State.INFECTED:
+                agent.ill_since = None
+            elif agent.ill_since is None:
+                agent.ill_since = self.time
+            elif self.time - agent.ill_since >= self.longest:
+                agent.state = State.SUSCEPTIBLE
+                agent.ill_since = None
+                agent.try_gain_resistance()
 
 
 def is_alive(model):
@@ -50,7 +89,10 @@ def by_waiting(start, days, runs, seed, every=10):
 
 
 def by_saving(start, days, runs, seed, every=10):
-    """Estimate the same chances, with ``runs`` runs for each part of the time."""
+    """Estimate the same chances, with ``runs`` runs for each part of the time.
+
+    Also returns the saved runs that lasted until the end.
+    """
     rng = random.Random(seed)
     saved = [pickle.dumps(start)]
     chances = [1.0]
@@ -60,11 +102,18 @@ def by_saving(start, days, runs, seed, every=10):
         chances.append(chances[-1] * len(saved) / runs)
         if not saved:
             break
-    return chances + [0.0] * (days // every + 1 - len(chances))
+    return chances + [0.0] * (days // every + 1 - len(chances)), saved
 
 
 def exact(start, days):
-    """Calculate the chance that the virus is alive after 0, 1, ... ``days`` days."""
+    """Calculate the chance that the virus is alive after 0, 1, ... ``days`` days.
+
+    Also returns the mean number of people who are ill on each of these days.
+    """
+    if start.longest < math.inf:
+        raise ValueError(
+            "This only works if there is no limit to how long people are ill."
+        )
     agents = sorted(start.agents, key=lambda agent: agent.cell.coordinate)
     n = len(agents)
     spread = agents[0].virus_spread_chance
@@ -81,7 +130,7 @@ def exact(start, days):
         [[1, leaves * (1 - resists), 0], [0, 1 - leaves, 0], [0, leaves * resists, 1]]
     )
     nobody_infected = np.ix_(*[[0, 2]] * n)
-    alive = [1.0]
+    alive, ill = [1.0], [1.0]
     for _ in range(days):
         after = np.zeros_like(chance)
         for infected in np.ndindex((2,) * n):
@@ -100,4 +149,18 @@ def exact(start, days):
         after[nobody_infected] = 0
         chance = after
         alive.append(chance.sum())
-    return alive
+        ill.append(sum(chance.take(1, axis=node).sum() for node in range(n)))
+    return alive, ill
+
+
+def exact_ill_for(ill, stays_ill=0.88):
+    """Calculate how long the people who are ill on the last day have been ill.
+
+    Returns the share who are ill for at least 0, 1, 2, ... days. Whoever is ill stays ill
+    with the same chance each day, whatever the others do. So the mean number of people who
+    are ill all the time from some day on is the number on that day, times that chance for
+    every day since.
+    """
+    return [
+        number * stays_ill**days / ill[-1] for days, number in enumerate(reversed(ill))
+    ]
