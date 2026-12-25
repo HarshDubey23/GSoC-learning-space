@@ -40,6 +40,9 @@ the second rule is better. With 120 trees it saves 36% of them, against 65% for 
 With several trucks it depends on how far they can talk to each other: without a radio, four trucks
 from one depot save no more than one.
 
+A truck that first tries both rules on a copy of the city does better than either of them, but only
+if it knows how dry the trees are.
+
 ![Share of the trees that is saved, for 20 to 200 trees and three rules](models/city-trees/rules.png)
 
 ## What the auction exposed in Mesa

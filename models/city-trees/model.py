@@ -1,5 +1,7 @@
 """Trees dry out in a heat wave. Which one should the water truck visit first?"""
 
+import copy
+
 from mesa import Model
 from mesa.discrete_space import CellAgent, FixedAgent, OrthogonalVonNeumannGrid
 from mesa.experimental.actions import Action, HasActions
@@ -19,6 +21,8 @@ class CityScenario(Scenario):
     watering_time: float = 0.5
     first_to_die: bool = False  # otherwise the nearest tree
     skip_lost: bool = False  # skip trees that would be dead on arrival
+    look_ahead: bool = False  # try both rules on a copy of the city before each choice
+    error: float = 0.0  # how wrong trucks can be about the water in a tree, 0.5 is 50%
     # A truck avoids the trees that trucks within this many blocks are going to. 38 blocks
     # is the whole city, 0 only the trucks at the same corner, and -1 is no radio.
     radio: int = 38
@@ -39,10 +43,12 @@ class Tree(HasEmitters, FixedAgent):
         self.status = "waiting"
         self.drying = cell.heat
         self.water = water
+        self.guess = 1.0  # what the trucks think, as a share of the real water
 
     @property
     def time_left(self):
-        return self.water / self.drying
+        """How long the trucks think that this tree can still wait."""
+        return self.water * self.guess / self.drying
 
     def die(self):
         self.status = "dead"
@@ -88,6 +94,8 @@ class Truck(HasActions, CellAgent):
     def __init__(self, model, cell):
         super().__init__(model)
         self.cell = cell
+        self.first_to_die = model.scenario.first_to_die
+        self.look_ahead = model.scenario.look_ahead
         self.tree = None
         self.too_late = 0  # trees that died while this truck was on its way
 
@@ -104,6 +112,24 @@ class Truck(HasActions, CellAgent):
             self.start_action(Water(self) if there else Drive(self))
 
     def choose_tree(self):
+        if self.look_ahead:
+            return self.next_tree(max([False, True], key=self.saved_with))
+        return self.next_tree(self.first_to_die)
+
+    def saved_with(self, first_to_die):
+        """Copy the whole city, and count the trees that this rule saves in the copy."""
+        city = copy.deepcopy(self.model)
+        for tree in city.trees:
+            if tree.status == "waiting":
+                tree.water, tree.guess = tree.water * tree.guess, 1.0
+        for truck in city.trucks:
+            truck.look_ahead, truck.first_to_die = False, first_to_die
+        # This truck is choosing a tree right now, so it has to do that in the copy too
+        city.trucks[self.model.trucks.index(self)].on_idle()
+        city.run_until(city.scenario.hours)
+        return city.saved
+
+    def next_tree(self, first_to_die):
         rule = self.model.scenario
         taken = [
             truck.tree
@@ -117,7 +143,7 @@ class Truck(HasActions, CellAgent):
             trees = [t for t in trees if self.visit_time(t) < t.time_left]
         if not trees:
             return None
-        key = (lambda t: t.time_left) if rule.first_to_die else self.visit_time
+        key = (lambda t: t.time_left) if first_to_die else self.visit_time
         return min(trees, key=key)
 
 
@@ -142,6 +168,8 @@ class City(Model):
         else:
             corners = self.random.sample(list(self.grid.all_cells), s.trucks)
         self.trucks = [Truck(self, corner) for corner in corners]
+        for tree in self.trees:
+            tree.guess = self.random.uniform(1 - s.error, 1 + s.error)
         for truck in self.trucks:
             self.schedule_event(truck.on_idle, at=0)
         self.schedule_event(self.stop, at=s.hours)

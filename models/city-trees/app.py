@@ -69,7 +69,14 @@ model_params = {
         "values": [False, True],
         "label": "Skip trees that are lost",
     },
-    "radio": Slider("Radio range in blocks (-1: no radio)", 38, -1, 38, 1),
+    "look_ahead": {
+        "type": "Select",
+        "value": False,
+        "values": [False, True],
+        "label": "Try both rules on a copy first (slow)",
+    },
+    "error": Slider("Error in the water", 0.0, 0.0, 1.0, 0.25),
+    "radio": Slider("Radio range (-1: none)", 38, -1, 38, 1),
     "one_depot": {
         "type": "Select",
         "value": True,

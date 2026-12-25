@@ -1,7 +1,10 @@
+from itertools import pairwise
+
 import pytest
 import solara
 
-from model import City, CityScenario
+from ahead import small_city
+from model import City, CityScenario, Truck
 
 ALL_RULES = [(False, False), (False, True), (True, False), (True, True)]
 
@@ -111,6 +114,54 @@ def test_a_truck_only_hears_the_trucks_within_the_range():
         asking.cell, other.cell = city.grid[0, 0], city.grid[3, 4]
         other.tree = asking.choose_tree()
         assert (asking.choose_tree() is not other.tree) == avoids
+
+
+@pytest.fixture
+def promises(monkeypatch):
+    """The number of trees that each copy saves, for both rules at each choice."""
+    promises = []
+
+    def note_promise(truck, first_to_die, saved_with=Truck.saved_with):
+        promises.append(saved_with(truck, first_to_die))
+        return promises[-1]
+
+    monkeypatch.setattr(Truck, "saved_with", note_promise)
+    return promises
+
+
+@pytest.mark.parametrize(
+    ("trees", "trucks", "seed"), [(30, 1, 1), (40, 1, 6), (40, 2, 3)]
+)
+def test_looking_ahead_keeps_its_promises(trees, trucks, seed, promises):
+    scenario = {"trees": trees, "trucks": trucks, "skip_lost": True, "rng": seed}
+    saved = run(**scenario, look_ahead=True).saved
+    choices = list(zip(promises[::2], promises[1::2], strict=True))
+
+    # At the start, a copy saves what a city with that rule saves
+    both = [run(**scenario, first_to_die=rule).saved for rule in (False, True)]
+    assert list(choices[0]) == both
+    # Going on with the chosen rule keeps the promise, so a choice never makes it worse
+    for now, later in pairwise(choices):
+        chosen = now.index(max(now))
+        assert later[chosen] == max(now)
+    assert saved == max(choices[-1]) >= max(both)
+
+
+@pytest.mark.parametrize("seed", range(4))
+def test_no_rule_beats_the_best_route(seed):
+    _, nearest, first, ahead, best = small_city(seed)
+    assert max(nearest, first) <= ahead <= best
+
+
+@pytest.mark.parametrize(("guess", "promise"), [(1.0, 0), (100.0, 1)])
+def test_a_truck_plans_with_what_it_thinks(guess, promise, promises):
+    city = City(CityScenario(trees=1, trucks=1, skip_lost=True, look_ahead=True, rng=1))
+    (tree,), (truck,) = city.trees, city.trucks
+    tree.water, tree.guess = 0.6, guess  # it dies before the truck can water it
+    city.run_until(0.1)
+    assert promises == [promise, promise]
+    city.run_until(5)
+    assert (city.saved, truck.too_late) == (0, promise)
 
 
 def test_all_rules_start_with_the_same_city():

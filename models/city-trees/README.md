@@ -48,6 +48,31 @@ first, and with a radio for the whole city that rule saves 98%, against 83%.
 This also changes the answer from above. One truck with 200 trees should take the nearest one. But
 4 trucks with a good radio have enough time, and then the tree that dies first is better again.
 
+## Does it help to look ahead?
+
+The truck can also try both rules before it picks a tree. It copies the whole city with
+`copy.deepcopy`, lets one copy go on with each rule until the end of the heat wave, and then does
+what the better copy did first. At the next tree it does the same again.
+
+![Trees saved by the two rules and by looking ahead](ahead.png)
+
+**It helps when there is too much to do.** With 40 trees it changes nothing, and with 80 hardly
+anything. With 120 trees or more it saves 5 more trees on average than the better of the two rules,
+and it saves more in every single city.
+
+**It comes close to the best route.** In 30 cities with only 12 trees, and a slow truck, all routes
+can be tried. The best ones save 324 trees together, looking ahead 319, and the two rules 311 and
+276.
+
+**But only if the truck knows its city.** In the figure on the right it is wrong about the water in
+each tree. Up to 25% wrong, looking ahead still saves 3.5 trees more than going to the nearest one.
+At 50% there is no clear difference. And at 100% it saves only 67 trees, against 78 for the nearest
+tree, and it is worse in every city. A plan with wrong numbers is worse than a simple rule that
+hardly needs them.
+
+As long as the truck is right, looking ahead can't be worse than both rules. The better copy shows
+how many trees the truck can still save, and going on with that rule saves exactly that many.
+
 ## The model
 
 - The city has 20 x 20 blocks. A `heat` property layer goes from 1 at the edge to 2 in the centre.
@@ -63,9 +88,9 @@ This also changes the answer from above. One truck with 200 trees should take th
 There is no `step` method. A run of 100 hours only does something when a tree dies or an
 action ends, and a `DataRecorder` stores the number of saved and dead trees every hour.
 
-Both figures show the mean of 30 cities, the first one for one truck. All rules are tried in the
-same cities. The standard error of each difference between two rules is at most 1.5 percentage
-points.
+All figures show the mean of 30 cities, the first and the last one for one truck. All rules are
+tried in the same cities. The standard error of each difference between two rules is at most 1.5
+percentage points.
 
 ## A mistake in the first version
 
@@ -81,15 +106,17 @@ rules hardly changed.
   ([Moore, 1968](https://doi.org/10.1287/mnsc.15.1.102)). Going to the tree that dies first and
   skipping lost trees saves exactly that number, in 30 cities.
 - Every tree ends up saved or dead, for all rules, and the last recorded row agrees with the trees.
+- A copy that goes on with the rule that the truck picked saves as many trees as the truck expected,
+  at every choice. That only works if a copy goes on exactly like the city.
 - Four trucks without a radio are at the same corner as one truck would be, after every hour. With
   a radio for the whole city, two trucks never go to the same tree.
 
 ## What it leaves out
 
-- The truck knows the water of every tree, and sees at the next corner when another truck has
-  saved the tree it is going to. A real one would have to measure or guess it.
+- The truck sees at the next corner when another truck has saved the tree it is going to.
+- A guess about a tree never gets better, not even when the truck drives past it.
 - The range of the radio is only varied for 200 trees and 4 trucks.
-- It never plans further than one tree. A rule that looks at the whole route should do better.
+- Looking ahead only compares two rules. The best route could save more trees.
 - One bag of water saves a tree for good, and the truck never has to refill.
 - The map is drawn once per hour, so the truck still seems to jump.
 
@@ -98,7 +125,8 @@ rules hardly changed.
 ```
 pip install -r ../dutch-auction/requirements.txt
 solara run app.py     # watch one city
-python -m pytest      # a minute
+python -m pytest      # two minutes
 python study.py       # results.csv and rules.png, a minute
 python radio.py       # radio.csv and radio.png, five minutes
+python ahead.py       # ahead.csv and ahead.png, an hour
 ```
