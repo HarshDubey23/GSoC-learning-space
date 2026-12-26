@@ -58,7 +58,7 @@ worker processes and checks that all 42,000 runs reproduce the stored
 [checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
-give the checks behind them. Mesa is pinned to [4c0f4cc](https://github.com/mesa/mesa/commit/4c0f4cc3b896da8f4879c6fb3b418b5ecfdd4f1d).
+give the checks behind them. Mesa is pinned to [e7582b7](https://github.com/mesa/mesa/commit/e7582b7c58245d5e4b8d6db5e47d8569ab5a626b).
 One pickle test is an expected failure on that revision. Rewind uses in-memory copies.
 
 ## Check another version of Mesa

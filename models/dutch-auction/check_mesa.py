@@ -1,11 +1,11 @@
-"""Does this model still give the exact results on another version of Mesa?
+"""Do the three models still give the same results on another version of Mesa?
 
     python check_mesa.py main 5045 5018 ../mesa
 
 A number is a pull request to mesa/mesa, a word is a branch or commit there, and
-anything with a slash or a dot is a folder with Mesa in it. Each one runs the tests,
-which compare the clock with ledgers worked out without Mesa, and then times one lot
-with 4,000 bidders.
+anything with a slash or a dot is a folder with Mesa in it. Each one runs the tests of
+the three models, and then times one auction lot with 4,000 bidders. The tests of the
+auction compare its clock with ledgers worked out without Mesa.
 """
 
 import os
@@ -16,6 +16,11 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).parent
+MODELS = {
+    "Auction": "tests",
+    "Rare events": "../rare-events",
+    "City trees": "../city-trees",
+}
 
 
 def timed() -> float:
@@ -56,9 +61,13 @@ def check(path: str) -> str:
             check=False,  # a failing version is a row in the table
         )
 
-    tests = python("-m", "pytest", "-q", "tests").stdout.strip().splitlines()
+    def tests(folder):
+        # One at a time, because two of the models have a model.py
+        last = python("-m", "pytest", "-q", folder).stdout.strip().splitlines()[-1]
+        return last.split(" in ")[0]
+
     speed = python(__file__, "--timed").stdout.strip() or "| | |"
-    return f"{tests[-1].split(' in ')[0]} {speed}"
+    return f"{' | '.join(map(tests, MODELS.values()))} {speed}"
 
 
 if __name__ == "__main__":
@@ -67,8 +76,8 @@ if __name__ == "__main__":
 
         print(f"| {API} | {timed():.3f} s |")
     else:
-        print("| Mesa | Tests | Clock | One lot, 4,000 bidders |")
-        print("|---|---|---|---|")
+        print(f"| Mesa | {' | '.join(MODELS)} | Clock | One lot, 4,000 bidders |")
+        print("|---" * (len(MODELS) + 3) + "|")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
             for name in sys.argv[1:] or ["main"]:
                 print(f"| {name} | {check(fetch(name, folder))}", flush=True)

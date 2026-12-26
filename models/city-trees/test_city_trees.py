@@ -77,7 +77,7 @@ def test_every_tree_ends_up_saved_or_dead(first_to_die, skip_lost, trucks):
     assert city.saved + city.dead == 90
     if skip_lost:
         assert sum(truck.too_late for truck in city.trucks) == 0
-    last = city.recorder.get_table_dataframe("trees").iloc[-1]
+    last = city.recorder.datasets["trees"].to_pandas().iloc[-1]
     assert (last.saved, last.dead) == (city.saved, city.dead)
 
 

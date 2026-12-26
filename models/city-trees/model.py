@@ -5,7 +5,7 @@ import copy
 from mesa import Model
 from mesa.discrete_space import CellAgent, FixedAgent, OrthogonalVonNeumannGrid
 from mesa.experimental.actions import Action, HasActions
-from mesa.experimental.data_collection import DataRecorder
+from mesa.experimental.data_collection import Recorder
 from mesa.experimental.mesa_signals import HasEmitters, Observable
 from mesa.experimental.scenarios import Scenario
 from mesa.experimental.states import ContinuousState, Threshold
@@ -174,10 +174,8 @@ class City(Model):
             self.schedule_event(truck.on_idle, at=0)
         self.schedule_event(self.stop, at=s.hours)
 
-        self.recorder = DataRecorder(self)
-        self.data_registry.track_model(self, "trees", ["saved", "dead"]).record(
-            self.recorder
-        )
+        self.recorder = Recorder(self)
+        self.recorder.record(self.states.track_model("trees", ["saved", "dead"]))
 
     @property
     def saved(self):

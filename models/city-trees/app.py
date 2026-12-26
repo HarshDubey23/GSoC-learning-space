@@ -34,7 +34,7 @@ def draw_space(ax):
 
 def counts_until_now(model):
     """The recorder stores a time when the model leaves it, so add the current one."""
-    counts = model.recorder.get_table_dataframe("trees")
+    counts = model.recorder.datasets["trees"].to_pandas()
     counts.loc[len(counts)] = [model.time, model.saved, model.dead]
     return counts
 
