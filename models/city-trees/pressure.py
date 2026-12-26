@@ -20,6 +20,11 @@ The trees of a city ask for a number of hours of work, and the trucks have a num
    choosing the rule with it loses fewer trees than always using one rule.
 4. It goes wrong most often where the radio is short or the information is wrong. Both hurt
    the tree that dies first more, and `pressure` doesn't know about them.
+
+Added after these runs, but before any run in a city of another size:
+
+5. The limit from cities of 20 x 20 blocks also works in cities of 12 x 12 to 32 x 32, because
+   the size is a part of `pressure`. The number of trees per truck doesn't have that.
 """
 
 from concurrent.futures import ProcessPoolExecutor

@@ -4,7 +4,8 @@ import pytest
 import solara
 
 from ahead import small_city
-from model import City, CityScenario, Truck
+from model import City, CityScenario, Truck, blocks_between
+from pressure import pressure
 
 ALL_RULES = [(False, False), (False, True), (True, False), (True, True)]
 
@@ -183,3 +184,15 @@ def test_the_app_shows_the_current_time():
     now = app.counts_until_now(app.model).iloc[-1]
     assert list(now) == [50, app.model.saved, app.model.dead]
     rc.close()
+
+
+def test_pressure_counts_the_work_in_a_real_city():
+    """A city full of trees, so nothing depends on where the trees happen to be."""
+    design = CityScenario(trees=400, trucks=3, speed=16.0, watering_time=0.4)
+    city = City(design)
+    corners = list(city.grid.all_cells)
+    blocks = [blocks_between(a, b) for a in corners for b in corners]
+    hours_per_visit = sum(blocks) / len(blocks) / 16.0 + 0.4
+    # A full tree in this heat lasts 100 / heat hours, and all amounts are as likely
+    trees_per_hour = sum(cell.heat / 100 for cell in corners)
+    assert pressure(design) == pytest.approx(trees_per_hour * hours_per_visit / 3)
