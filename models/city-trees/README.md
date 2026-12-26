@@ -48,6 +48,40 @@ first, and with a radio for the whole city that rule saves 98%, against 83%.
 This also changes the answer from above. One truck with 200 trees should take the nearest one. But
 4 trucks with a good radio have enough time, and then the tree that dies first is better again.
 
+## One number that says which rule to use
+
+The best rule changes with the trees, the trucks, their speed and the radio. Can a city know it in
+advance? `pressure` is the number of hours of work that come in for each hour that a truck has. In
+every hour, a share of `heat / 100` of the trees reaches its last hour, and each of them needs the
+watering time and a drive between two random places.
+
+![Trees gained by going to the first to die, against pressure](pressure.png)
+
+Each point is another mix of trees, trucks, speed, watering time, radio and error, all drawn at
+random. The dashed line is the best limit in cities of 20 x 20 blocks.
+
+**It works, also in cities of another size.** Below 1, the tree that dies first is the better rule
+in 95% of the mixes. Above 2, it is in 5%. This is what each choice loses in the cities on the
+right, compared with the better rule for every mix:
+
+| Choice | Trees lost |
+|---|---|
+| `pressure`, with the limit from 20 x 20 blocks | 0.6% |
+| Trees per truck, with its best limit from 20 x 20 blocks | 1.1% |
+| Always the first to die | 1.3% |
+| Always the nearest | 6.3% |
+
+**It doesn't know that trucks can do the same work twice.** With a radio of 4 blocks or less and
+an error above 50%, it loses 4.2% of the trees in the cities on the left, against 0.5% with a
+better radio.
+
+**It isn't the best number.** The hours of driving alone lose 0.4%. That makes sense, because
+going to the nearest tree only saves driving. Without any driving, the tree that dies first is the
+better rule for every pressure.
+
+I wrote down in [pressure.py](pressure.py) what I expected before I ran it. All five predictions
+were right, but none of them was about driving alone.
+
 ## Does it help to look ahead?
 
 The truck can also try both rules before it picks a tree. It copies the whole city with
@@ -88,9 +122,9 @@ how many trees the truck can still save, and going on with that rule saves exact
 There is no `step` method. A run of 100 hours only does something when a tree dies or an
 action ends, and a `DataRecorder` stores the number of saved and dead trees every hour.
 
-All figures show the mean of 30 cities, the first and the last one for one truck. All rules are
-tried in the same cities. The standard error of each difference between two rules is at most 1.5
-percentage points.
+All figures except the one about pressure show the mean of 30 cities, the first and the last one
+for one truck. All rules are tried in the same cities. The standard error of each difference
+between two rules is at most 1.5 percentage points.
 
 ## A mistake in the first version
 
@@ -115,7 +149,8 @@ rules hardly changed.
 
 - The truck sees at the next corner when another truck has saved the tree it is going to.
 - A guess about a tree never gets better, not even when the truck drives past it.
-- The range of the radio is only varied for 200 trees and 4 trucks.
+- `pressure` is only tested for trees that start with a random amount of water. After a wet or a
+  dry spring all trees could have about the same.
 - Looking ahead only compares two rules. The best route could save more trees.
 - One bag of water saves a tree for good, and the truck never has to refill.
 - The map is drawn once per hour, so the truck still seems to jump.
@@ -129,4 +164,5 @@ python -m pytest      # two minutes
 python study.py       # results.csv and rules.png, a minute
 python radio.py       # radio.csv and radio.png, five minutes
 python ahead.py       # ahead.csv and ahead.png, an hour
+python pressure.py    # pressure.csv and pressure.png, 20 minutes
 ```
