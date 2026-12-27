@@ -45,6 +45,11 @@ if it knows how dry the trees are.
 
 ![Share of the trees that is saved, for 20 to 200 trees and three rules](models/city-trees/rules.png)
 
+## [Moving a model to Mesa 4](tools/mesa4check/)
+
+A small script that lists the lines of a Mesa 3 model that need a change for
+Mesa 4, and a count of how often 492 public projects run into each change.
+
 ## What the auction exposed in Mesa
 
 - [Saving a running clock](https://github.com/mesa/mesa/pull/4907) exposed a
