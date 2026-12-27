@@ -110,8 +110,8 @@ how many trees the truck can still save, and going on with that rule saves exact
 ## The model
 
 - The city has 20 x 20 blocks. A `heat` property layer goes from 1 at the edge to 2 in the centre.
-- The water of a tree is a `ContinuousState` that falls at the speed of the heat in its cell. A
-  `Threshold` at zero lets the tree die at the exact moment, between two hours.
+- The water of a tree is a `ContinuousValue` that falls at the speed of the heat in its cell.
+  `when_below(0, ...)` lets the tree die at the exact moment, between two hours.
 - Each tree starts with 0 to 100 units of water, chosen at random.
 - The truck drives 20 blocks per hour, with one `Action` for each block, and watering a tree is
   another `Action` of half an hour. After each one, `on_idle` checks if the tree is still alive.

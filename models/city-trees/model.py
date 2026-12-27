@@ -5,10 +5,9 @@ import copy
 from mesa import Model
 from mesa.discrete_space import CellAgent, FixedAgent, OrthogonalVonNeumannGrid
 from mesa.experimental.actions import Action, HasActions
+from mesa.experimental.continuous_values import ContinuousValue
 from mesa.experimental.data_collection import Recorder
-from mesa.experimental.mesa_signals import HasEmitters, Observable
 from mesa.experimental.scenarios import Scenario
-from mesa.experimental.states import ContinuousState, Threshold
 
 
 class CityScenario(Scenario):
@@ -30,34 +29,30 @@ class CityScenario(Scenario):
     hours: float = 100.0
 
 
-class Tree(HasEmitters, FixedAgent):
+class Tree(FixedAgent):
     """A tree that loses water all the time, and dies when it has none left."""
-
-    drying = Observable(1.0)
-    water = ContinuousState(100.0, rate=lambda tree: -tree.drying)
-    dries_out = Threshold(water, limit=0.0, callback="die", direction="falling")
 
     def __init__(self, model, cell, water):
         super().__init__(model)
         self.cell = cell
         self.status = "waiting"
-        self.drying = cell.heat
-        self.water = water
+        self.water = ContinuousValue(self, water, rate=-cell.heat)
+        self.water.when_below(0, self.die)
         self.guess = 1.0  # what the trucks think, as a share of the real water
 
     @property
     def time_left(self):
         """How long the trucks think that this tree can still wait."""
-        return self.water * self.guess / self.drying
+        return self.water.value * self.guess / -self.water.rate
 
     def die(self):
         self.status = "dead"
-        self.drying = 0.0
+        self.water.rate = 0
 
     def get_water_bag(self):
         """A bag of water at the trunk is enough for the rest of the heat wave."""
         self.status = "saved"
-        self.drying = 0.0
+        self.water.rate = 0
 
 
 def blocks_between(a, b):
@@ -121,7 +116,7 @@ class Truck(HasActions, CellAgent):
         city = copy.deepcopy(self.model)
         for tree in city.trees:
             if tree.status == "waiting":
-                tree.water, tree.guess = tree.water * tree.guess, 1.0
+                tree.water.value, tree.guess = tree.water.value * tree.guess, 1.0
         for truck in city.trucks:
             truck.look_ahead, truck.first_to_die = False, first_to_die
         # This truck is choosing a tree right now, so it has to do that in the copy too

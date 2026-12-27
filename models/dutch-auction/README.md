@@ -58,19 +58,19 @@ worker processes and checks that all 42,000 runs reproduce the stored
 [checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
-give the checks behind them. Mesa is pinned to [e7582b7](https://github.com/mesa/mesa/commit/e7582b7c58245d5e4b8d6db5e47d8569ab5a626b).
-One pickle test is an expected failure on that revision. Rewind uses in-memory copies.
+give the checks behind them. Mesa is pinned to [e1e67dd](https://github.com/mesa/mesa/commit/e1e67dd769b6d183c004629ecd8db0e5647741a8).
+Rewind uses in-memory copies.
 
 ## Check another version of Mesa
 
-Mesa is still deciding how a value that changes over time should work. The
+Mesa changed how a value that changes over time works. The
 [clock](clocks/) is written three times: for
-[Mesa main](clocks/main.py) and for the proposals
-[#5018](clocks/pr5018.py) and [#5045](clocks/pr5045.py). Everything else is the same
+[Mesa main](clocks/value.py), for [Mesa before #5045](clocks/state.py) and for the
+proposal [#5018](clocks/pr5018.py). Everything else is the same
 code, so the same tests run on each of them:
 
 ```bash
-python check_mesa.py main 5045 5018 ../mesa
+python check_mesa.py main 5045 ../mesa
 ```
 
 A number is a pull request to Mesa, and the last one is a folder. The tests compare the

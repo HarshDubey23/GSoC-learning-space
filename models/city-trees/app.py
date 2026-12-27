@@ -15,7 +15,7 @@ def agent_style(agent):
     if agent.status == "waiting":
         # Trees with little water are drawn smaller
         return AgentPortrayalStyle(
-            color="#7cc47f", marker="o", size=15 + 0.6 * agent.water
+            color="#7cc47f", marker="o", size=15 + 0.6 * agent.water.value
         )
     marker = "o" if agent.status == "saved" else "x"
     return AgentPortrayalStyle(color=COLORS[agent.status], marker=marker, size=40)

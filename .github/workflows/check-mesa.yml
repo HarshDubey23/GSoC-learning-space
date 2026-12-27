@@ -5,7 +5,7 @@ on:
     inputs:
       mesa:
         description: Pull request numbers, branches or commits of mesa/mesa
-        default: main 5045 5018
+        default: main
 
 permissions:
   contents: read

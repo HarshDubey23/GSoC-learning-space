@@ -53,8 +53,8 @@ Mesa 4, and a count of how often 492 public projects run into each change.
 ## What the auction exposed in Mesa
 
 - [Saving a running clock](https://github.com/mesa/mesa/pull/4907) exposed a
-  serialization failure with a callable rate. The [regression test](models/dutch-auction/tests/test_model.py)
-  records what happens on the pinned revision.
+  serialization failure with a callable rate. The `ContinuousValue` that replaced it can be saved,
+  and a [test](models/dutch-auction/tests/test_model.py) checks that the auction then ends the same way.
 - [Threshold initialization](https://github.com/mesa/mesa/issues/4336)
   matters when the next bid sets a moving limit. The [clock](models/dutch-auction/model.py)
   sets that limit before arming the price and handles bids at the opening price explicitly.

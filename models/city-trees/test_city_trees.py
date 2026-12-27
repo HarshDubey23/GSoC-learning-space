@@ -20,10 +20,10 @@ def test_a_tree_dies_when_its_water_is_gone():
     # The truck is too slow to matter
     city = City(CityScenario(trees=1, speed=0.001, rng=3))
     tree = city.trees[0]
-    dies_at = tree.water / tree.cell.heat
+    dies_at = tree.water.value / tree.cell.heat
     city.run_until(dies_at - 1e-6)
     assert tree.status == "waiting"
-    assert tree.water == pytest.approx(0, abs=1e-5)
+    assert tree.water.value == pytest.approx(0, abs=1e-5)
     city.run_until(dies_at + 1e-6)
     assert tree.status == "dead"
 
@@ -33,7 +33,7 @@ def test_one_tree_is_saved_if_the_truck_gets_there_in_time(seed):
     scenario = {"trees": 1, "trucks": 1, "speed": 0.5, "rng": seed}
     tree = City(CityScenario(**scenario)).trees[0]
     x, y = tree.cell.coordinate
-    in_time = (x + y) / 0.5 + 0.5 < tree.water / tree.cell.heat
+    in_time = (x + y) / 0.5 + 0.5 < tree.water.value / tree.cell.heat
     assert run(**scenario).saved == in_time
 
 
@@ -62,7 +62,7 @@ def test_the_truck_turns_around_when_its_tree_dies():
     first, second = sorted(city.trees, key=lambda tree: tree.time_left)
     city.run_until(1.5)
     assert truck.tree is first
-    first.water = 0.1
+    first.water.value = 0.1
     city.run_until(3.5)
     assert first.status == "dead"
     assert (truck.tree, truck.too_late) == (second, 1)
@@ -158,7 +158,7 @@ def test_no_rule_beats_the_best_route(seed):
 def test_a_truck_plans_with_what_it_thinks(guess, promise, promises):
     city = City(CityScenario(trees=1, trucks=1, skip_lost=True, look_ahead=True, rng=1))
     (tree,), (truck,) = city.trees, city.trucks
-    tree.water, tree.guess = 0.6, guess  # it dies before the truck can water it
+    tree.water.value, tree.guess = 0.6, guess  # it dies before the truck can water it
     city.run_until(0.1)
     assert promises == [promise, promise]
     city.run_until(5)
@@ -171,7 +171,7 @@ def test_all_rules_start_with_the_same_city():
         for f, s in ALL_RULES
         for d in (True, False)
     ]
-    starts = [[(t.cell.coordinate, t.water) for t in c.trees] for c in cities]
+    starts = [[(t.cell.coordinate, t.water.value) for t in c.trees] for c in cities]
     assert all(start == starts[0] for start in starts)
 
 

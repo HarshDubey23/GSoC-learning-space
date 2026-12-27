@@ -190,10 +190,10 @@ def test_a_deepcopy_taken_mid_lot_finishes_like_the_original():
 
 
 @pytest.mark.xfail(
-    clocks.API == "main",
+    clocks.API == "state",
     strict=True,
     raises=AttributeError,
-    reason="Mesa main cannot pickle a ContinuousState with a callable rate (mesa#4907)",
+    reason="Mesa before #5045 cannot pickle a ContinuousState with a callable rate (mesa#4907)",
 )
 def test_a_pickle_taken_mid_lot_finishes_like_the_original():
     whole = run(n_myopic=4, rng=21)

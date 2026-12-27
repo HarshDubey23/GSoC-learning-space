@@ -1,4 +1,4 @@
-"""The clock on Mesa main: one threshold, whose limit moves from bidder to bidder."""
+"""The clock before mesa#5045: one threshold, whose limit moves from bidder to bidder."""
 
 from __future__ import annotations
 

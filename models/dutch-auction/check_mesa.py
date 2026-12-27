@@ -1,6 +1,6 @@
 """Do the three models still give the same results on another version of Mesa?
 
-    python check_mesa.py main 5045 5018 ../mesa
+    python check_mesa.py main 5045 ../mesa
 
 A number is a pull request to mesa/mesa, a word is a branch or commit there, and
 anything with a slash or a dot is a folder with Mesa in it. Each one runs the tests of

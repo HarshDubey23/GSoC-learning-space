@@ -11,7 +11,7 @@ The first press stops the clock; that bidder pays what the clock shows and leave
 the next lot opens after a short gap. With no delays this is a sealed-bid auction; with
 delays the clock speed changes who wins and what they pay.
 
-The clock (``clocks``) uses a Mesa ``ContinuousState``. Decisions at opening run
+The clock (``clocks``) uses a Mesa ``ContinuousValue``. Decisions at opening run
 immediately. Later decisions use a ``Threshold`` crossing and each press is one scheduled
 event.
 """
