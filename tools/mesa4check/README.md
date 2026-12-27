@@ -1,20 +1,40 @@
 # What does my Mesa 3 model need for Mesa 4?
 
 `mesa4check.py` reads your model and lists the lines that need a change for
-Mesa 4.0, with a link to the right part of the migration guide. It is one file
-and only needs Python. It doesn't run or change your code.
+Mesa 4.0, what to write instead, and the part of the migration guide about it.
+It is one file and only needs Python. It doesn't run or change your code.
 
 ```
-python mesa4check.py my_model/
+python mesa4check.py my_model/ my_notebook.ipynb
 ```
 
+For [this small model](example.py) it prints, among other things:
+
 ```
-my_model/model.py:14: Model(seed=...): write rng=seed. https://mesa.readthedocs.io/latest/migration_guide.html#seed-parameter-removed
-my_model/model.py:52: model.running = False: call model.stop(). https://mesa.readthedocs.io/latest/migration_guide.html#model-running-and-model-run-model-replaced-by-stop
+These give no error, but the model does something else
+======================================================
+
+model.steps = ...: Mesa doesn't add 1 to it any more, so do that in step()
+  https://mesa.readthedocs.io/latest/migration_guide.html#model-steps-removed
+  example.py: 16
+
+These give an error
+===================
+
+move_agent(): use agent.cell = grid[pos]
+  https://mesa.readthedocs.io/latest/migration_guide.html#mesa-space-removed
+  example.py: 10
+
+model.running = False: call model.stop()
+  https://mesa.readthedocs.io/latest/migration_guide.html#model-running-and-model-run-model-replaced-by-stop
+  example.py: 23
 ```
 
-It can miss things. It recognizes a model by its class or by a name such as
-`model`, so a model with another name is easy to miss.
+The first group is the one to look at first. That model stops after 100 steps
+in Mesa 3. In Mesa 4 its counter would stay at 0.
+
+It can miss things. It knows a model by its class, or by a name such as `model`
+if it can't find the class, so give it all files of a project together.
 
 ## Which changes do people run into?
 
@@ -34,6 +54,20 @@ I read 492 public projects that use Mesa 3, on 27 December 2026. 451 of them
 | `ContinuousSpace` or `PropertyLayer` in `mesa.space` | 42 (9%) | none |
 
 Both pull requests are still open. Everything else is below 5%.
+
+The grids in `mesa.space` are the most work, because every call on them changes.
+These are the calls that most projects have to replace:
+
+| Old | Projects | New |
+|---|---|---|
+| `grid.place_agent(agent, pos)` | 180 (37%) | `agent.cell = grid[pos]` |
+| `agent.pos` | 103 (21%) | `agent.cell.coordinate` |
+| `grid.get_cell_list_contents([pos])` | 76 (15%) | `grid[pos].agents` |
+| `grid.move_agent(agent, pos)` | 58 (12%) | `agent.cell = grid[pos]` |
+| `grid.get_neighborhood(pos, ...)` | 52 (11%) | `grid[pos].get_neighborhood(radius)` |
+
+The agents have to inherit from `CellAgent` for this. With a plain `Agent`,
+`agent.cell = grid[pos]` gives no error, but the grid doesn't know the agent.
 
 How many of the 451 get a warning for everything they have to change?
 
@@ -57,8 +91,10 @@ for a search, so this is a sample. The files were only read, never run. Many of
 them are course projects, and private models can be different.
 
 Two readers that I wrote separately, the one in `study/` and `mesa4check.py`,
-find almost the same projects: 302 and 303 for `seed`, 194 and 194 for
-`running`, 186 and 185 for `step()` (in a larger set of 599 projects).
+find almost the same projects: 302 and 303 for `seed`, and 194 and 194 for
+`running` (in a larger set of 599 projects). For `step()` it is 186 and 198,
+because `mesa4check.py` also finds models with an unusual name. The first table
+uses the lower number.
 
 ## Does the check work?
 
@@ -71,9 +107,17 @@ for five steps on `main`.
 | Runs | 3 | 3 |
 
 The three models that run do need a change, but in a line that those five steps
-don't reach. In Mesa's own examples for 4.0 it lists nothing. An earlier test
-on newer versions of these examples did show two changes that it missed. It
-finds them now, but there will be more.
+don't reach. In Mesa's own examples for 4.0 it lists nothing.
+
+Then I changed only what it told me to in a copy of the 19 models, and ran them
+again for 25 steps. 18 of them run on `main` (e1e67dd7). The first time it was
+16. The advice didn't say that agents on a grid have to be a `CellAgent`, and a
+list that all agents share wasn't found. Both are fixed. The last model uses the
+old meta-agents. Its lines are listed, but it needs a rewrite. I only checked
+that the models run, not that they give the same results.
+
+I also ran most kinds of old code on 3.5.5 and on `main`, to see if they give an
+error or silently do something else.
 
 ```
 python -m pytest test_mesa4check.py

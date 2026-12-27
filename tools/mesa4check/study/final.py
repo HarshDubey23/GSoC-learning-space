@@ -33,7 +33,7 @@ def label(k):
 sets = {r: {label(k) for k in h} for r, h in v3.items()}
 for r in sets:  # a run_model() of its own keeps working, so take the tool's answer
     sets[r].discard("run_model()")
-    if any(w[1] == "run_model()" for f in tool.get(r, {}).values() for w in f):
+    if any(w[1] == "model.run_model()" for f in tool.get(r, {}).values() for w in f):
         sets[r].add("run_model()")
 GRIDS = {"SingleGrid", "MultiGrid", "HexSingleGrid", "HexMultiGrid", "NetworkGrid"}
 for (
