@@ -48,17 +48,27 @@ RANGES = {
     "error": (0, 1),
 }
 OTHER_SIZES = RANGES | {"trees": (20, 140), "size": (12, 32)}
-WHOLE = ["trees", "trucks", "radio", "size"]
+WHOLE = ["trees", "trucks", "radio", "size", "tank"]
+
+
+def visits_per_hour(design):
+    """Trees that reach their last hour, for each hour that a truck has."""
+    middle = (design.size - 1) / 2
+    away = abs(np.arange(design.size) - middle)
+    heat = 2 - np.maximum.outer(away, away).mean() / middle
+    return design.trees * heat / 100 / design.trucks
+
+
+def blocks_between_trees(design):
+    """The mean distance between two random corners."""
+    return 2 * (design.size**2 - 1) / (3 * design.size)
 
 
 def hours_of_work(design):
     """Hours of driving and of watering that come in for each hour that a truck has."""
-    middle = (design.size - 1) / 2
-    away = abs(np.arange(design.size) - middle)
-    heat = 2 - np.maximum.outer(away, away).mean() / middle
-    visits = design.trees * heat / 100 / design.trucks
-    blocks = 2 * (design.size**2 - 1) / (3 * design.size)  # between two random corners
-    return visits * blocks / design.speed, visits * design.watering_time
+    visits = visits_per_hour(design)
+    driving = blocks_between_trees(design) / design.speed
+    return visits * driving, visits * design.watering_time
 
 
 def pressure(design):

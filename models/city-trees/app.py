@@ -57,6 +57,12 @@ model_params = {
     "rng": {"type": "InputText", "value": 1, "label": "City (random seed)"},
     "trees": Slider("Trees", 60, 10, 200, 10),
     "trucks": Slider("Trucks", 1, 1, 5),
+    "tank": {
+        "type": "Select",
+        "value": None,
+        "values": [None, 1, 2, 5, 10, 20],
+        "label": "Trees per full tank (empty: no limit)",
+    },
     "first_to_die": {
         "type": "Select",
         "value": False,

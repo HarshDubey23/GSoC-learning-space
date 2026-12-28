@@ -18,6 +18,8 @@ class CityScenario(Scenario):
     trucks: int = 2
     speed: float = 20.0  # blocks per hour
     watering_time: float = 0.5
+    tank: int | None = None  # trees that a full truck can water, None is no limit
+    refill_time: float = 0.5
     first_to_die: bool = False  # otherwise the nearest tree
     skip_lost: bool = False  # skip trees that would be dead on arrival
     look_ahead: bool = False  # try both rules on a copy of the city before each choice
@@ -62,13 +64,14 @@ def blocks_between(a, b):
 class Drive(Action):
     """Drive one block, so the truck can change its mind at every corner."""
 
-    def __init__(self, truck):
+    def __init__(self, truck, goal):
         super().__init__(truck, duration=1 / truck.model.scenario.speed)
+        self.goal = goal
 
     def on_complete(self):
         truck = self.agent
         truck.cell = min(
-            truck.cell.neighborhood, key=lambda c: blocks_between(c, truck.tree.cell)
+            truck.cell.neighborhood, key=lambda c: blocks_between(c, self.goal)
         )
 
 
@@ -79,8 +82,21 @@ class Water(Action):
         super().__init__(truck, duration=truck.model.scenario.watering_time)
 
     def on_complete(self):
-        if self.agent.tree.status == "waiting":
-            self.agent.tree.get_water_bag()
+        truck = self.agent
+        if truck.tree.status == "waiting":
+            truck.tree.get_water_bag()
+            if truck.bags is not None:
+                truck.bags -= 1
+
+
+class Refill(Action):
+    """Fill the tank at the depot."""
+
+    def __init__(self, truck):
+        super().__init__(truck, duration=truck.model.scenario.refill_time)
+
+    def on_complete(self):
+        self.agent.bags = self.agent.model.scenario.tank
 
 
 class Truck(HasActions, CellAgent):
@@ -88,7 +104,8 @@ class Truck(HasActions, CellAgent):
 
     def __init__(self, model, cell):
         super().__init__(model)
-        self.cell = cell
+        self.cell = self.depot = cell
+        self.bags = model.scenario.tank  # how many trees it can still water
         self.first_to_die = model.scenario.first_to_die
         self.look_ahead = model.scenario.look_ahead
         self.tree = None
@@ -101,10 +118,14 @@ class Truck(HasActions, CellAgent):
     def on_idle(self, previous=None):
         if self.tree is None or self.tree.status != "waiting":
             self.too_late += self.tree is not None and self.tree.status == "dead"
-            self.tree = self.choose_tree()
-        if self.tree is not None:
-            there = self.cell is self.tree.cell
-            self.start_action(Water(self) if there else Drive(self))
+            self.tree = None if self.bags == 0 else self.choose_tree()
+        if self.bags == 0:
+            goal, work = self.depot, Refill
+        elif self.tree is not None:
+            goal, work = self.tree.cell, Water
+        else:
+            return
+        self.start_action(work(self) if self.cell is goal else Drive(self, goal))
 
     def choose_tree(self):
         if self.look_ahead:

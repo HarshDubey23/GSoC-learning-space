@@ -48,6 +48,20 @@ first, and with a radio for the whole city that rule saves 98%, against 83%.
 This also changes the answer from above. One truck with 200 trees should take the nearest one. But
 4 trucks with a good radio have enough time, and then the tree that dies first is better again.
 
+## What if the truck has to refill?
+
+At first my truck never ran out of water. Now it can have a tank. When that is empty, the truck
+drives back to the depot in the corner and fills it, which takes half an hour. In these runs both
+rules skip trees that would be dead on arrival.
+
+![Trees saved for tanks of 1 to 20 trees, with one and two trucks](tank.png)
+
+**The best rule stays the same.** With 40 trees it's the first to die, for every tank. With 120
+trees and one truck, the two rules stay within 2 percentage points of each other.
+
+**A second truck helps more than a bigger tank.** With 120 trees, two trucks that can only water
+2 trees before they have to go back save 71%. One truck that never has to go back saves 66%.
+
 ## One number that says which rule to use
 
 The best rule changes with the trees, the trucks, their speed and the radio. Can a city know it in
@@ -81,6 +95,11 @@ better rule for every pressure.
 
 I wrote down in [pressure.py](pressure.py) what I expected before I ran it. All five predictions
 were right, but none of them was about driving alone.
+
+**Counting the refills makes it worse.** I drew 512 more mixes, with tanks of 1 to 10 trees, and
+added the hours of refilling to `pressure`. With the same limit, it then loses 0.6% of the trees,
+and 0.3% if I leave the refills out. In [tank.py](tank.py) I had expected the opposite. I think
+it's for the same reason as above: going to the nearest tree doesn't save any refills.
 
 ## Does it help to look ahead?
 
@@ -126,6 +145,20 @@ All figures except the one about pressure show the mean of 30 cities, the first 
 for one truck. All rules are tried in the same cities. The standard error of each difference
 between two rules is at most 1.5 percentage points.
 
+## Where Mesa helped, and where it didn't
+
+- **A tree dies at the right moment by itself.** In the first version I needed a second attribute
+  next to the water, to stop it when a tree is saved. With `ContinuousValue` I set the rate to 0.
+- **A truck can change its mind.** Each block is an `Action`, and `on_idle` runs after every one of
+  them. The tank only needed one new `Action`, to refill it.
+- **The same time isn't always the same time.** After 20 blocks a truck is at
+  1.0000000000000002 hours, and after watering a tree and 10 blocks at 1.0000000000000004. In 4 of
+  240 cities, other trees were saved than when I counted in whole units of 3 minutes. I
+  [reported it](https://github.com/mesa/mesa/issues/4145#issuecomment-8012744010).
+- **Not every city can be copied.** Looking ahead needs `copy.deepcopy`. With a `SQLRecorder` that
+  stops with `cannot pickle 'sqlite3.Connection' object`. The city records in memory, and that
+  works.
+
 ## A mistake in the first version
 
 At first a whole visit was one `Action`. The truck then only noticed on arrival that a tree had
@@ -142,6 +175,8 @@ rules hardly changed.
 - Every tree ends up saved or dead, for all rules, and the last recorded row agrees with the trees.
 - A copy that goes on with the rule that the truck picked saves as many trees as the truck expected,
   at every choice. That only works if a copy goes on exactly like the city.
+- With a tank, five trees are saved at exactly the times that I get by hand, and a tank for all
+  trees gives the same city as no limit.
 - Four trucks without a radio are at the same corner as one truck would be, after every hour. With
   a radio for the whole city, two trucks never go to the same tree.
 
@@ -152,17 +187,19 @@ rules hardly changed.
 - `pressure` is only tested for trees that start with a random amount of water. After a wet or a
   dry spring all trees could have about the same.
 - Looking ahead only compares two rules. The best route could save more trees.
-- One bag of water saves a tree for good, and the truck never has to refill.
+- One bag of water saves a tree for good.
+- A truck only goes back when its tank is empty, also if it passes the depot with one bag left.
 - The map is drawn once per hour, so the truck still seems to jump.
 
 ## Run it
 
 ```
 pip install -r ../dutch-auction/requirements.txt
-solara run app.py     # watch one city
+solara run app.py     # watch one city, press Reset after you change a setting
 python -m pytest      # two minutes
 python study.py       # results.csv and rules.png, a minute
 python radio.py       # radio.csv and radio.png, five minutes
 python ahead.py       # ahead.csv and ahead.png, an hour
 python pressure.py    # pressure.csv and pressure.png, 20 minutes
+python tank.py        # tank.csv, tank_designs.csv and tank.png, 5 minutes
 ```

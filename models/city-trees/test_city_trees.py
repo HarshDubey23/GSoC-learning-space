@@ -117,6 +117,39 @@ def test_a_truck_only_hears_the_trucks_within_the_range():
         assert (asking.choose_tree() is not other.tree) == avoids
 
 
+@pytest.mark.parametrize("tank", [1, 2, 5])
+def test_an_empty_truck_first_goes_back_to_the_depot(tank):
+    city = City(CityScenario(trees=5, trucks=1, speed=10.0, tank=tank, rng=4))
+    for tree in city.trees:
+        tree.water.value = 10_000  # so that none of them dies
+
+    # The same trip by hand
+    waiting, times = list(city.trees), []
+    place, bags, clock = city.grid[0, 0], tank, 0
+    while waiting:
+        if bags == 0:
+            clock += blocks_between(place, city.grid[0, 0]) / 10 + 0.5
+            place, bags = city.grid[0, 0], tank
+        tree = min(waiting, key=lambda tree: blocks_between(place, tree.cell))
+        clock += blocks_between(place, tree.cell) / 10 + 0.5
+        place, bags = tree.cell, bags - 1
+        waiting.remove(tree)
+        times.append(clock)
+
+    for already_saved, time in enumerate(times):
+        city.run_until(time - 1e-6)
+        assert city.saved == already_saved
+        city.run_until(time + 1e-6)
+        assert city.saved == already_saved + 1
+
+
+@pytest.mark.parametrize("first_to_die", [False, True])
+def test_a_tank_for_all_trees_is_the_same_as_no_limit(first_to_die):
+    scenario = {"trees": 100, "first_to_die": first_to_die, "rng": 5}
+    a, b = run(**scenario, tank=100), run(**scenario)
+    assert [tree.status for tree in a.trees] == [tree.status for tree in b.trees]
+
+
 @pytest.fixture
 def promises(monkeypatch):
     """The number of trees that each copy saves, for both rules at each choice."""
@@ -131,10 +164,12 @@ def promises(monkeypatch):
 
 
 @pytest.mark.parametrize(
-    ("trees", "trucks", "seed"), [(30, 1, 1), (40, 1, 6), (40, 2, 3)]
+    ("trees", "trucks", "tank", "seed"),
+    [(30, 1, None, 1), (40, 1, None, 6), (40, 2, None, 3), (40, 2, 3, 3)],
 )
-def test_looking_ahead_keeps_its_promises(trees, trucks, seed, promises):
-    scenario = {"trees": trees, "trucks": trucks, "skip_lost": True, "rng": seed}
+def test_looking_ahead_keeps_its_promises(trees, trucks, tank, seed, promises):
+    scenario = {"trees": trees, "trucks": trucks, "tank": tank, "rng": seed}
+    scenario["skip_lost"] = True
     saved = run(**scenario, look_ahead=True).saved
     choices = list(zip(promises[::2], promises[1::2], strict=True))
 
