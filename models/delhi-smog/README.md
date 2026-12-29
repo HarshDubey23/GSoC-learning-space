@@ -1,74 +1,68 @@
-# Delhi has smog. When should building sites close?
+# Bad smog in Delhi: when should building work stop, and when can it go on?
 
-When the air in Delhi gets "Severe" (an AQI above 400), building work has to stop. In the winter
-of 2025-26 that happened three times, for 41 days together. Only 10 of those days were Severe.
+I live in Ghaziabad, next to Delhi. When the air gets "Severe" here (an AQI above 400 in Delhi),
+the dusty building work in the whole region has to stop: digging, bricklaying, plastering and so
+on. In the winter of 2025-26 there were three of these bans, together 41 days. On 10 of those days
+the AQI of Delhi was above 400.
 
-Closing the sites may help against the smog. But most building workers are paid by the day. In a
-survey of 3,196 of them, 66% said that their family can't live for more than a week without work.
+Many building workers are paid by the day. In a survey of 3,196 of them, 66% said that their
+family can't live for more than a week without work. So the dates of a ban matter to them.
 
-So on a bad evening the city has to choose: close now, or wait? And when to open again? This model
-goes to one real evening, 12 December 2025, when the AQI was 349 and rising. It stops there,
-makes copies of the city, and tries another rule in each copy.
+This model goes to one real evening, 12 December 2025. The first ban is over, the AQI is 349 and
+rising. There it makes copies of the city and tries another rule in each copy.
 
-![The AQI of last winter, and the workers in debt for four rules](paths.png)
+![The AQI and the bans of last winter, and the days with a ban for three rules](paths.png)
 
 ## What comes out
 
-Means of 100 futures, from 12 December to 20 February. A ban here takes away 10% of the smog if it
-lasts. Nobody knows that number well, see below.
+Means of 400 futures, from 12 December to 20 February. Nobody knows how much a ban helps, so each
+future has its own guess, between 0% and 20% less smog if the ban lasts.
 
-| Close when the AQI is | Open again at | Days closed | Severe days | Workers in debt at the end |
-| --- | --- | --- | --- | --- |
-| never | | 0 | 5.2 | 35% |
-| above 400 | 400 | 4.7 | 4.7 | 49% |
-| above 400 | 350 | 7.6 | 4.5 | 53% |
-| above 400 | 300 | 14.1 | 4.2 | 60% |
-| above 350 | 300 | 25.1 | 3.7 | 69% |
-| above 400, and all workers are paid | 300 | 14.1 | 4.2 | 26% |
+| Ban when the AQI is | Until it is | Days with a ban | Severe days | Less smog in total | Workers in debt at the end |
+| --- | --- | --- | --- | --- | --- |
+| never | | 0 | 5.6 | | 10% (0% to 43%) |
+| above 400 | 300 | 15.0 | 4.3 | 3.1% | 21% (0% to 60%) |
+| above 350 | 300 | 25.5 | 3.7 | 4.9% | 28% (0% to 65%) |
+| above 370 | 370 | 9.7 | 4.4 | 2.3% | 17% (0% to 55%) |
+| above 400, all workers are paid | 300 | 15.0 | 4.3 | 3.1% | 6% (0% to 37%) |
 
-- **Closing early helps a little and costs a lot.** It takes 16 closed days to avoid one Severe
-  day. If you only close after a Severe day, it takes 9.
-- **A ban is slow.** Two thirds of today's smog is still there tomorrow, so on its first day a ban
-  only does a third of what it can do. But in the last five winters, 15 of the 32 Severe spells
-  were over after one day.
-- **The second ban hurts more than the first.** On 12 December more than half of the workers in
-  the model are in debt already, because of the 15 days in November.
-- **Who gets paid matters more than the dates.** The city paid 10,000 rupees, but only to
-  registered workers, and that is about one in five. The rule is the same in the last row, only
-  everybody is registered.
+**Start a bit earlier and stop sooner.** With 370 for both, there are a third fewer days with a
+ban than with 400 and 300, and nearly the same number of Severe days. I found this rule by trying
+a few, so I tested it again on other futures: four different winters, three evenings to split, and
+four guesses for the ban. It always needed 20% to 38% fewer days. It isn't better at everything,
+because the smog of the whole winter goes down less.
+
+**The debts are mostly a guess.** More days with a ban always means more debt, that is built in.
+How much depends on what a family has left on a normal day, and on how much work goes on during a
+ban. I don't have good numbers for these two. The savings matter much less.
 
 ## Why copy the city while it's running?
 
-The question is about this city on this evening: its smog, and workers who already lost 15 days.
-From there on nobody knows the weather, so each rule needs many futures.
+The question is about this evening: the smog of that day, and workers who already had 15 days of a
+ban. From there on nobody knows the weather, so each rule needs many futures.
 
-It matters which random numbers the copies get. I compared closing early with never closing:
+Every rule gets the same 400 futures. Otherwise you compare the luck and not the rules. This is
+known as [common random numbers](https://arxiv.org/abs/2409.02086). Here the same seed is enough,
+because each worker draws one random number per day, whatever the rule is. In most models that is
+not the case.
 
-- One copy for each rule, each with its own weather: in 36% of the pairs, closing early seems to
-  give more Severe days. That is only luck.
-- Both rules get the same weather: that never happens.
-
-So copies for different rules should share their random numbers, and copies for the same rule
-should not. In the code this is `go_on` in [study.py](study.py).
+You don't need the copies for this. Running the model again from the start with the same seed
+gives exactly the same, and in a small model like this one it's also fast. Copying is simpler.
 
 ## Can you trust it?
 
-**The smog, partly.** The smog of a day follows from the day before and the weather, with a formula
-fitted on four winters. With only the weather of the fifth winter, 2025-26, it gives an AQI that is
-38 points off on average (correlation 0.81). If you always guess the usual AQI, you are 68 off. It
-gives too many days above 300, and 17 Severe days on average for that winter instead of 10.
-
-**The effect of a ban is a guess.** I tried 0%, 5%, 10% and 20%. The order of the rules stays the
-same, but with 0% a ban avoids nothing, of course. The bans of the past are also in the data that
-the formula is fitted on.
-
-**The workers are simple.** The survey was done during the lockdown of 2020, when many had already
-lost work. In the model nobody has a loan at the start, finds other work, or leaves the city. I
-also tried three times the savings, higher wages, and half of the work going on during a ban. The
-numbers change a lot, the order of the rules doesn't.
-
-**This doesn't say that bans are bad.** Smog makes people ill, also the workers, and the model
-doesn't count that. A ban also stops older cars, and that is only in the 10%.
+- **The smog: partly.** It follows from the day before and the weather, with a formula fitted on
+  four winters. With only the weather of the fifth one, 2025-26, the AQI is 38 points off on
+  average (correlation 0.81). Always guessing the usual AQI is 68 points off. But it makes too many
+  Severe days for that winter, 17 on average and not 10.
+- **The effect of a ban: I don't know it.** On the days with a ban in 2025-26 there was even a bit
+  more smog than the weather explains. That doesn't show much, because bans start on bad days.
+  Dust from building is also mostly coarser than the PM2.5 that counts on Severe days.
+- **The workers: not yet.** The survey was done in the lockdown of 2020. In the model nobody has a
+  loan at the start or goes back to their village.
+- **It says nothing about health.** Smog makes people ill, also the workers. So this doesn't show
+  that a ban is wrong. It also stops older cars, and that is only in the guess of 0% to 20%.
+- **The real decision also uses a forecast.** My rules only look at the AQI of today.
 
 ## Where the numbers come from
 
@@ -79,9 +73,10 @@ doesn't count that. A ban also stops older cars, and that is only in the 10%.
 | Days with a ban | 11 to 26 Nov, 13 Dec to 2 Jan, 16 to 22 Jan | Government releases of [26 November](https://pib.gov.in/PressReleasePage.aspx?PRID=2195000), [2 January](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210942) and [22 January](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2217354) |
 | Savings | 66% a week or less, 22% a month | [Jan Sahas, 2020](https://respect.international/wp-content/uploads/2020/07/voices-of-the-invisable-citizen-.pdf), page 14 |
 | Registered workers | 2.6 of 13 lakh | [The Tribune](https://www.tribuneindia.com/news/delhi/dead-helpline-defunct-portal-how-construction-workers-locked-out-of-welfare-plans/) |
-| Pay during a ban | 10,000 rupees for 16 days | [Business Standard](https://www.business-standard.com/india-news/delhi-govt-10-000-workers-hit-grap-curbs-kapil-mishra-125121700504_1.html) |
+| Pay during a ban | 10,000 rupees for 16 days, 88% of the minimum wage | [Business Standard](https://www.business-standard.com/india-news/delhi-govt-10-000-workers-hit-grap-curbs-kapil-mishra-125121700504_1.html) |
 | Interest | 5% a month | what one mason pays, in a [news report](https://khanlist.com/story/delhi-construction-workers-stage-protest-demand-e571fbec) |
-| Wage, work on 26 of 30 days, 10% of the work goes on | | my assumptions |
+| What stops during a ban | Stage III | [official schedule](https://caqm.nic.in/FileUploadDomain/WebsiteDocument/GRAP/GRAP%20Schedule/01fcdebf-83e1-4cfe-bc0c-d0b1470a4d4e.pdf) of September 2026 |
+| Wage, work on 26 of 30 days, work during a ban | see `guess` in `study.py` | my guesses |
 
 ## Run it
 

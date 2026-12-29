@@ -1,16 +1,14 @@
 import copy
 import random
-from math import exp, log
 
 import numpy as np
 import pytest
 
 from model import (
-    AQI,
     DAYS,
     END,
+    MEMORY,
     NOISE,
-    PM25,
     START,
     WEATHER,
     Delhi,
@@ -19,6 +17,8 @@ from model import (
     weather_of,
 )
 from study import SPLIT, go_on, until_split
+
+FOUR = [("never", 5), ("never", 5), ("never", 6), ("above 350, until 300", 5)]
 
 
 def state(city):
@@ -41,27 +41,28 @@ def test_savings_are_those_of_the_survey():
     assert np.mean(days <= 30) == pytest.approx(0.66 + 0.22, abs=0.01)
 
 
+def pm25_after(days, ban, **settings):
+    """PM2.5 after some days of the same weather."""
+    city = Delhi(SmogScenario(workers=1, rng=1, **settings))
+    city.follow_until = START
+    city.future = dict.fromkeys(weather_of(2024), 1.6)
+    city.start_above, city.stop_at = (0, 0) if ban else (999, 999)
+    city.run_for(days)
+    return city.pm25
+
+
+@pytest.mark.parametrize("delay", [0, MEMORY])
 @pytest.mark.parametrize("effect", [0.0, 0.1, 0.2])
-def test_a_ban_that_stays_takes_away_its_share_of_the_smog(effect):
-    smog = []
-    for start_above in (0, 999):
-        city = Delhi(SmogScenario(workers=1, effect=effect, rng=1))
-        city.follow_until = START
-        city.future = dict.fromkeys(weather_of(2024), 1.6)
-        city.start_above, city.stop_at = start_above, 0
-        city.run_for(60)
-        smog.append(np.interp(city.aqi, AQI, PM25))
-    assert smog[0] / smog[1] == pytest.approx(1 - effect, rel=1e-6)
+def test_a_ban_that_stays_takes_away_its_share_of_the_smog(effect, delay):
+    settings = {"effect": effect, "delay": delay}
+    share = pm25_after(60, True, **settings) / pm25_after(60, False, **settings)
+    assert share == pytest.approx(1 - effect, rel=1e-6)
 
 
-def test_on_the_first_day_a_ban_does_a_third_of_that():
-    aqi = {}
-    for ban in (True, False):
-        city = Delhi(SmogScenario(workers=1, rng=1))
-        city.today, city.aqi, city.ban = SPLIT, 380, ban
-        city.future = {SPLIT: 1.6}
-        aqi[ban] = log(np.interp(city.next_aqi(), AQI, PM25))
-    assert exp(aqi[True] - aqi[False]) == pytest.approx(0.9**0.325)
+@pytest.mark.parametrize(("delay", "first_day"), [(0, 0.9), (MEMORY, 0.9**0.325)])
+def test_the_delay_says_how_much_a_ban_does_on_its_first_day(delay, first_day):
+    share = pm25_after(1, True, delay=delay) / pm25_after(1, False, delay=delay)
+    assert share == pytest.approx(first_day)
 
 
 def test_the_noise_is_added_to_the_weather():
@@ -82,14 +83,24 @@ def test_debts_grow_by_five_percent_in_a_month():
 def test_the_same_number_gives_every_rule_the_same_future():
     city = until_split(1)
     before = state(city)
-    first, _ = go_on(city, "no ban", 5)
-    again, _ = go_on(city, "no ban", 5)
-    other, _ = go_on(city, "no ban", 6)
-    ban, _ = go_on(city, "above 350, until 300", 5)
-    assert state(first) == state(again) != state(other)
-    assert ban.future == first.future != other.future
-    assert ban.severe_days <= first.severe_days
+    runs = [go_on(city, rule, number) for rule, number in FOUR]
+    for run in runs:
+        run.run_for(60)
+    never, again, other, early = runs
+    assert state(never) == state(again) != state(other)
+    assert early.future == never.future != other.future
+    assert early.severe_days <= never.severe_days
+    assert early.ban_days > never.ban_days == 15
     assert state(city) == before
+
+
+def test_running_again_from_the_start_gives_the_same_as_a_copy():
+    first = until_split(1)
+    go_on(first, "never", 3).run_for(60)
+    ends = [go_on(city, "never", 5) for city in (first, until_split(1))]
+    for city in ends:
+        city.run_for(60)
+    assert state(ends[0]) == state(ends[1])
 
 
 def test_a_plain_copy_goes_on_like_the_original():
@@ -105,6 +116,6 @@ def test_a_plain_copy_goes_on_like_the_original():
 def test_paying_everybody_changes_nobody_in_the_original():
     city = until_split(1)
     registered = [worker.registered for worker in city.agents]
-    paid, _ = go_on(city, "above 400, until 300, all paid", 5)
+    paid = go_on(city, "above 400, until 300, all paid", 5)
     assert all(worker.registered for worker in paid.agents)
     assert [worker.registered for worker in city.agents] == registered

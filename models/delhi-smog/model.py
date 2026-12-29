@@ -1,4 +1,4 @@
-"""When the smog in Delhi gets bad, building sites have to close. When should that start and stop?"""
+"""In bad smog, most building work in Delhi has to stop. When should such a ban start and end?"""
 
 import csv
 from datetime import date, timedelta
@@ -27,7 +27,7 @@ REAL_BANS = [
 
 START, END = date(2025, 10, 15), date(2026, 2, 20)
 
-MEMORY = 0.675  # how much of today's smog is still there tomorrow
+MEMORY = 0.675  # how much the smog of today counts for tomorrow
 NOISE = 0.221  # what the weather doesn't explain
 
 # The official table between PM2.5 (24 hours, in ug/m3) and the AQI
@@ -35,18 +35,23 @@ PM25 = [0, 30, 60, 90, 120, 250, 380]
 AQI = [0, 50, 100, 200, 300, 400, 500]
 
 
+def log_pm25(aqi):
+    return log(np.interp(aqi, AQI, PM25))
+
+
 class SmogScenario(Scenario):
     """One winter. Money is counted in days of what a worker's family spends."""
 
-    workers: int = 300
-    effect: float = 0.1  # share of the smog that a ban takes away, if it lasts
-    savings: float = 1.0  # times what the survey says, see `savings_from_survey`
-    wage: float = 1.25  # for one day of work
-    work: float = 0.87  # chance of finding work on a normal day, 26 of 30 days
-    open_sites: float = 0.1  # chance of finding work during a ban
+    workers: int = 100
+    effect: float = 0.1  # share of the smog that a ban takes away in the end
+    delay: float = MEMORY  # share of that still missing after a day, 0 is no delay
+    savings: float = 3.0  # times what the survey says, see `savings_from_survey`
+    wage: float = 1.35  # for one day of work
+    work: float = 0.87  # chance of work on a normal day, 26 of 30 days
+    work_in_ban: float = 0.35  # chance of work during a ban
     interest: float = 0.05  # on debts, per month
     registered: float = 0.2  # share of the workers that the city pays during a ban
-    pay: float = 1.1  # for one day of a ban
+    pay: float = 0.88  # what they get for each day, as a share of the wage
 
 
 def weather_of(winter, noise=None, shift=0):
@@ -85,7 +90,7 @@ class Worker(Agent):
         if self.random.random() < chance_of_work:
             self.money += self.model.scenario.wage
         if self.model.ban and self.registered:
-            self.money += self.model.scenario.pay
+            self.money += self.model.scenario.pay * self.model.scenario.wage
 
 
 class Delhi(Model):
@@ -101,10 +106,12 @@ class Delhi(Model):
         self.follow_until = END
         self.real_bans = REAL_BANS
         self.start_above = 400
-        self.stop_at = 350
+        self.stop_at = 300
         self.future = {}  # the weather of the days after `follow_until`
         self.aqi = DAYS[self.today]
+        self.smog = log_pm25(self.aqi)  # without what a ban takes away
         self.ban = False
+        self.ban_works = 0.0  # share of its effect that a ban has by now
         self.ban_days = 0
         self.severe_days = 0
         for _ in range(self.scenario.workers):
@@ -118,21 +125,23 @@ class Delhi(Model):
         self.today += timedelta(days=1)
         if self.today <= self.follow_until:
             self.aqi = DAYS[self.today]
+            self.smog = log_pm25(self.aqi)
             self.ban = any(first <= self.today < last for first, last in self.real_bans)
         else:
             # The city decides in the evening, with the AQI of that day
             self.ban = self.aqi > (self.stop_at if self.ban else self.start_above)
-            self.aqi = self.next_aqi()
+            self.next_smog()
         self.ban_days += self.ban
         self.severe_days += self.aqi > 400
         scenario = self.scenario
-        self.agents.do("live_a_day", scenario.open_sites if self.ban else scenario.work)
+        self.agents.do("live_a_day", scenario.work_in_ban if self.ban else scenario.work)
 
-    def next_aqi(self):
-        smog = MEMORY * log(np.interp(self.aqi, AQI, PM25)) + self.future[self.today]
-        if self.ban:
-            smog += (1 - MEMORY) * log(1 - self.scenario.effect)
-        return float(np.interp(exp(smog), PM25, AQI))
+    def next_smog(self):
+        scenario = self.scenario
+        self.smog = MEMORY * self.smog + self.future[self.today]
+        self.ban_works = scenario.delay * self.ban_works + (1 - scenario.delay) * self.ban
+        self.pm25 = exp(self.smog + self.ban_works * log(1 - scenario.effect))
+        self.aqi = float(np.interp(self.pm25, PM25, AQI))
 
     @property
     def in_debt(self):

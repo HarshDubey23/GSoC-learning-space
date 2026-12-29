@@ -13,7 +13,7 @@ from urllib.request import urlopen
 
 import numpy as np
 
-from model import AQI, DAYS, PM25
+from model import AQI, DAYS, PM25, REAL_BANS, log_pm25
 
 URL = (
     "https://archive-api.open-meteo.com/v1/archive?latitude=28.65&longitude=77.2"
@@ -54,7 +54,7 @@ def weather_terms(winter):
 
 
 def smog(day):
-    return np.log(np.interp(DAYS[day], AQI, PM25))
+    return log_pm25(DAYS[day])
 
 
 def main():
@@ -80,6 +80,15 @@ def main():
     print(f"2025-26 from the weather alone: correlation {np.corrcoef(path, real)[0, 1]:.2f},")
     print(f"mean error {np.mean(np.abs(np.subtract(path, real))):.0f} AQI points, and")
     print(f"{np.mean(np.abs(usual - np.array(real))):.0f} if you always guess the usual AQI")
+
+    # Is there less smog on days with a ban than the weather explains?
+    errors = {True: [], False: []}
+    for day in test:
+        expected = fitted[0] * smog(day - timedelta(days=1)) + weather[day]
+        ban = any(first <= day < last for first, last in REAL_BANS)
+        errors[ban].append(smog(day) - expected)
+    for ban, part in errors.items():
+        print(f"ban {ban}: {np.exp(np.mean(part)) - 1:+.1%} PM2.5 against the weather")
 
     with open(Path(__file__).parent / "days.csv", "w", encoding="utf8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
