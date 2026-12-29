@@ -107,6 +107,7 @@ def study(seeds: range, executor) -> tuple[dict, np.ndarray]:
     result = sobol_indices(
         func=func, n=POINTS, dists=list(INPUTS.values()), rng=np.random.default_rng(1)
     )
+    np.random.seed(1)  # bootstrap() takes no rng, it uses NumPy's global one
     spread = result.bootstrap(confidence_level=0.95, n_resamples=999)
     first, total = spread.first_order, spread.total_order
     table = {

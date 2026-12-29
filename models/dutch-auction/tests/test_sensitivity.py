@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 from mesa.experimental.scenarios.scenario import Scenario
 
+import study_sensitivity
 import theory
 from model import SequentialDutchAuction
 from study_sensitivity import LOTS, OUTPUTS, SHAPES, MarketRun, evaluate
@@ -61,3 +62,10 @@ def test_a_design_point_is_the_mean_of_its_markets():
             for seed in range(5, 8)
         ]
         assert column == pytest.approx(np.mean(rows, axis=0))
+
+
+def test_the_study_gives_the_same_intervals_again(monkeypatch):
+    """The points have a seed, and SciPy's bootstrap needs one too."""
+    monkeypatch.setattr(study_sensitivity, "POINTS", 16)
+    first, again = (study_sensitivity.study(range(1), None)[0] for _ in range(2))
+    np.testing.assert_equal(first, again)
