@@ -54,7 +54,7 @@ python sweep.py 6
 
 The studies regenerate their [result tables](results/) independently.
 [`sweep.py`](sweep.py) runs the main experiment through Mesa's `run_scenarios` in
-worker processes and checks that all 42,000 runs reproduce the stored
+worker processes and checks that all 36,000 runs reproduce the stored
 [checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
