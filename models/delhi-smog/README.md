@@ -2,8 +2,8 @@
 
 I live in Ghaziabad, next to Delhi. When the air gets "Severe" here (an AQI above 400 in Delhi),
 the dusty building work in the whole region has to stop: digging, bricklaying, plastering and so
-on. In the winter of 2025-26 there were three of these bans, together 41 days. On 10 of those days
-the AQI of Delhi was above 400.
+on. In the winter of 2025-26 there were three of these bans, together 41 days. The AQI of Delhi was
+above 400 on 10 days, all of them during a ban or on the day one started.
 
 Many building workers are paid by the day. In a survey of 3,196 of them, 66% said that their
 family can't live for more than a week without work. So the dates of a ban matter to them.
@@ -23,7 +23,7 @@ future has its own guess, between 0% and 20% less smog if the ban lasts.
 | never | | 0 | 5.6 | | 10% (0% to 43%) |
 | above 400 | 300 | 15.0 | 4.3 | 3.1% | 21% (0% to 60%) |
 | above 350 | 300 | 25.5 | 3.7 | 4.9% | 28% (0% to 65%) |
-| above 370 | 370 | 9.7 | 4.4 | 2.3% | 17% (0% to 55%) |
+| above 370 | 370 | 9.7 | 4.4 | 2.3% | 17% (0% to 56%) |
 | above 400, all workers are paid | 300 | 15.0 | 4.3 | 3.1% | 6% (0% to 37%) |
 
 **Start a bit earlier and stop sooner.** With 370 for both, there are a third fewer days with a
@@ -55,9 +55,9 @@ gives exactly the same, and in a small model like this one it's also fast. Copyi
   four winters. With only the weather of the fifth one, 2025-26, the AQI is 38 points off on
   average (correlation 0.81). Always guessing the usual AQI is 68 points off. But it makes too many
   Severe days for that winter, 17 on average and not 10.
-- **The effect of a ban: I don't know it.** On the days with a ban in 2025-26 there was even a bit
-  more smog than the weather explains. That doesn't show much, because bans start on bad days.
-  Dust from building is also mostly coarser than the PM2.5 that counts on Severe days.
+- **The effect of a ban: I don't know it.** In 2025-26 the days with a ban had about as much smog as
+  the weather explains, just like the other days. That doesn't show much, because bans start on bad
+  days. Dust from building is also mostly coarser than the PM2.5 that counts on Severe days.
 - **The workers: not yet.** The survey was done in the lockdown of 2020. In the model nobody has a
   loan at the start or goes back to their village.
 - **It says nothing about health.** Smog makes people ill, also the workers. So this doesn't show

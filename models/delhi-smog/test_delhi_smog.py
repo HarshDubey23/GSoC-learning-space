@@ -1,5 +1,6 @@
 import copy
 import random
+from datetime import date, timedelta
 
 import numpy as np
 import pytest
@@ -32,6 +33,17 @@ def test_last_winter_is_the_real_one():
     assert city.aqi == DAYS[END]
     assert city.ban_days == 15 + 20 + 6
     assert city.severe_days == 10
+
+
+def test_a_ban_counts_until_the_evening_it_is_lifted():
+    city = Delhi(SmogScenario(workers=1, rng=1))
+    bans = {}
+    while city.today < END:
+        city.run_for(1)
+        bans[city.today] = city.ban
+    start, lifted = date(2025, 11, 11), date(2025, 11, 26)
+    assert not bans[start] and bans[start + timedelta(days=1)]
+    assert bans[lifted] and not bans[lifted + timedelta(days=1)]
 
 
 def test_savings_are_those_of_the_survey():

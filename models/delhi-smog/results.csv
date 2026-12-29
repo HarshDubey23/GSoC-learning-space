@@ -4,25 +4,25 @@ future,rule,days closed,severe days,smog,in debt
 0,"above 350, until 300",30,8,10449,0.01
 0,"above 370, until 370",17,8,10865,0.0
 0,"above 400, until 300, all paid",27,8,10544,0.0
-1,never,0,1,7456,0.01
+1,never,0,1,7456,0.0
 1,"above 400, until 300",2,1,7447,0.01
 1,"above 350, until 300",9,1,7420,0.07
 1,"above 370, until 370",3,1,7442,0.02
-1,"above 400, until 300, all paid",2,1,7447,0.01
-2,never,0,13,11058,0.17
-2,"above 400, until 300",17,6,10235,0.55
+1,"above 400, until 300, all paid",2,1,7447,0.0
+2,never,0,13,11058,0.19
+2,"above 400, until 300",17,6,10235,0.57
 2,"above 350, until 300",21,4,10019,0.58
-2,"above 370, until 370",16,5,10202,0.55
-2,"above 400, until 300, all paid",17,6,10235,0.1
+2,"above 370, until 370",16,5,10202,0.56
+2,"above 400, until 300, all paid",17,6,10235,0.09
 3,never,0,7,9674,0.0
 3,"above 400, until 300",15,4,9538,0.01
-3,"above 350, until 300",26,1,9429,0.08
+3,"above 350, until 300",26,1,9429,0.07
 3,"above 370, until 370",12,4,9557,0.01
 3,"above 400, until 300, all paid",15,4,9538,0.0
 4,never,0,4,10123,0.03
-4,"above 400, until 300",12,4,10008,0.25
-4,"above 350, until 300",27,4,9879,0.46
-4,"above 370, until 370",8,4,10036,0.17
+4,"above 400, until 300",12,4,10008,0.24
+4,"above 350, until 300",27,4,9879,0.45
+4,"above 370, until 370",8,4,10036,0.16
 4,"above 400, until 300, all paid",12,4,10008,0.0
 5,never,0,11,12580,0.0
 5,"above 400, until 300",36,8,11660,0.0
@@ -36,20 +36,20 @@ future,rule,days closed,severe days,smog,in debt
 6,"above 400, until 300, all paid",0,0,8295,0.34
 7,never,0,3,9424,0.31
 7,"above 400, until 300",7,3,9327,0.36
-7,"above 350, until 300",20,3,9179,0.43
-7,"above 370, until 370",6,3,9335,0.35
+7,"above 350, until 300",20,3,9179,0.44
+7,"above 370, until 370",6,3,9335,0.36
 7,"above 400, until 300, all paid",7,3,9327,0.22
 8,never,0,5,9844,0.0
-8,"above 400, until 300",15,4,9726,0.19
+8,"above 400, until 300",15,4,9726,0.21
 8,"above 350, until 300",20,4,9685,0.44
 8,"above 370, until 370",9,4,9759,0.04
 8,"above 400, until 300, all paid",15,4,9726,0.0
 9,never,0,6,11009,0.19
-9,"above 400, until 300",15,6,10692,0.4
+9,"above 400, until 300",15,6,10692,0.38
 9,"above 350, until 300",25,6,10531,0.48
-9,"above 370, until 370",11,6,10777,0.34
+9,"above 370, until 370",11,6,10777,0.35
 9,"above 400, until 300, all paid",15,6,10692,0.06
-10,never,0,4,11141,0.43
+10,never,0,4,11141,0.42
 10,"above 400, until 300",17,4,10795,0.47
 10,"above 350, until 300",33,3,10441,0.6
 10,"above 370, until 370",11,3,10877,0.47
@@ -60,7 +60,7 @@ future,rule,days closed,severe days,smog,in debt
 11,"above 370, until 370",7,4,9831,0.0
 11,"above 400, until 300, all paid",20,3,9632,0.0
 12,never,0,2,9588,0.59
-12,"above 400, until 300",6,2,9486,0.63
+12,"above 400, until 300",6,2,9486,0.64
 12,"above 350, until 300",21,2,9222,0.63
 12,"above 370, until 370",7,2,9459,0.62
 12,"above 400, until 300, all paid",6,2,9486,0.55
@@ -70,10 +70,10 @@ future,rule,days closed,severe days,smog,in debt
 13,"above 370, until 370",6,1,8676,0.0
 13,"above 400, until 300, all paid",11,2,8637,0.0
 14,never,0,6,9011,0.09
-14,"above 400, until 300",8,5,8967,0.18
-14,"above 350, until 300",22,5,8917,0.31
+14,"above 400, until 300",8,5,8967,0.17
+14,"above 350, until 300",22,5,8917,0.32
 14,"above 370, until 370",6,5,8973,0.16
-14,"above 400, until 300, all paid",8,5,8967,0.05
+14,"above 400, until 300, all paid",8,5,8967,0.04
 15,never,0,4,10335,0.29
 15,"above 400, until 300",10,3,9939,0.33
 15,"above 350, until 300",22,1,9516,0.37
@@ -85,29 +85,29 @@ future,rule,days closed,severe days,smog,in debt
 16,"above 370, until 370",12,4,10344,0.52
 16,"above 400, until 300, all paid",14,2,10306,0.41
 17,never,0,7,12457,0.03
-17,"above 400, until 300",30,6,11822,0.26
-17,"above 350, until 300",35,4,11710,0.3
-17,"above 370, until 370",15,4,12100,0.15
+17,"above 400, until 300",30,6,11822,0.24
+17,"above 350, until 300",35,4,11710,0.28
+17,"above 370, until 370",15,4,12100,0.14
 17,"above 400, until 300, all paid",30,6,11822,0.0
-18,never,0,4,9300,0.23
+18,never,0,4,9300,0.24
 18,"above 400, until 300",14,3,9212,0.47
 18,"above 350, until 300",28,3,9133,0.57
 18,"above 370, until 370",8,4,9250,0.37
-18,"above 400, until 300, all paid",14,3,9212,0.07
+18,"above 400, until 300, all paid",14,3,9212,0.06
 19,never,0,11,12490,0.0
 19,"above 400, until 300",26,5,11680,0.02
-19,"above 350, until 300",45,5,11215,0.09
-19,"above 370, until 370",16,5,11932,0.01
+19,"above 350, until 300",45,5,11215,0.1
+19,"above 370, until 370",16,5,11932,0.0
 19,"above 400, until 300, all paid",26,5,11680,0.0
 20,never,0,11,13413,0.0
 20,"above 400, until 300",30,6,12233,0.0
 20,"above 350, until 300",48,3,11562,0.03
 20,"above 370, until 370",19,7,12599,0.0
 20,"above 400, until 300, all paid",30,6,12233,0.0
-21,never,0,5,9263,0.03
-21,"above 400, until 300",15,5,9184,0.33
-21,"above 350, until 300",24,5,9141,0.44
-21,"above 370, until 370",8,5,9212,0.17
+21,never,0,5,9263,0.04
+21,"above 400, until 300",15,5,9184,0.32
+21,"above 350, until 300",24,5,9141,0.43
+21,"above 370, until 370",8,5,9212,0.18
 21,"above 400, until 300, all paid",15,5,9184,0.01
 22,never,0,1,9121,0.0
 22,"above 400, until 300",6,1,8901,0.0
@@ -116,14 +116,14 @@ future,rule,days closed,severe days,smog,in debt
 22,"above 400, until 300, all paid",6,1,8901,0.0
 23,never,0,3,9337,0.37
 23,"above 400, until 300",5,2,9161,0.41
-23,"above 350, until 300",16,2,8829,0.46
+23,"above 350, until 300",16,2,8829,0.45
 23,"above 370, until 370",4,2,9173,0.42
 23,"above 400, until 300, all paid",5,2,9161,0.29
 24,never,0,8,11809,0.47
 24,"above 400, until 300",19,6,11237,0.58
 24,"above 350, until 300",27,3,11004,0.59
 24,"above 370, until 370",11,8,11440,0.52
-24,"above 400, until 300, all paid",19,6,11237,0.33
+24,"above 400, until 300, all paid",19,6,11237,0.34
 25,never,0,1,9044,0.0
 25,"above 400, until 300",4,1,8993,0.0
 25,"above 350, until 300",13,1,8885,0.0
@@ -133,19 +133,19 @@ future,rule,days closed,severe days,smog,in debt
 26,"above 400, until 300",2,1,10562,0.03
 26,"above 350, until 300",30,0,9828,0.33
 26,"above 370, until 370",6,0,10427,0.04
-26,"above 400, until 300, all paid",2,1,10562,0.02
+26,"above 400, until 300, all paid",2,1,10562,0.01
 27,never,0,8,12036,0.32
 27,"above 400, until 300",19,7,11559,0.5
 27,"above 350, until 300",34,6,11223,0.57
 27,"above 370, until 370",15,7,11647,0.46
-27,"above 400, until 300, all paid",19,7,11559,0.28
+27,"above 400, until 300, all paid",19,7,11559,0.27
 28,never,0,4,8522,0.0
-28,"above 400, until 300",16,3,8458,0.11
+28,"above 400, until 300",16,3,8458,0.12
 28,"above 350, until 300",19,3,8444,0.17
 28,"above 370, until 370",6,3,8493,0.0
 28,"above 400, until 300, all paid",16,3,8458,0.0
 29,never,0,10,12730,0.01
-29,"above 400, until 300",29,6,12034,0.45
+29,"above 400, until 300",29,6,12034,0.46
 29,"above 350, until 300",38,6,11840,0.52
 29,"above 370, until 370",17,9,12328,0.35
 29,"above 400, until 300, all paid",29,6,12034,0.0
@@ -154,20 +154,20 @@ future,rule,days closed,severe days,smog,in debt
 30,"above 350, until 300",20,0,9325,0.0
 30,"above 370, until 370",5,0,9582,0.0
 30,"above 400, until 300, all paid",0,0,9663,0.0
-31,never,0,2,8669,0.33
-31,"above 400, until 300",6,2,8667,0.42
+31,never,0,2,8669,0.35
+31,"above 400, until 300",6,2,8667,0.43
 31,"above 350, until 300",18,2,8661,0.52
 31,"above 370, until 370",6,2,8666,0.42
 31,"above 400, until 300, all paid",6,2,8667,0.34
 32,never,0,7,9781,0.0
-32,"above 400, until 300",21,7,9719,0.22
-32,"above 350, until 300",24,7,9707,0.31
+32,"above 400, until 300",21,7,9719,0.23
+32,"above 350, until 300",24,7,9707,0.33
 32,"above 370, until 370",12,7,9736,0.03
 32,"above 400, until 300, all paid",21,7,9719,0.0
-33,never,0,14,12960,0.07
+33,never,0,14,12960,0.08
 33,"above 400, until 300",23,10,12247,0.36
-33,"above 350, until 300",33,9,12043,0.45
-33,"above 370, until 370",19,10,12335,0.31
+33,"above 350, until 300",33,9,12043,0.42
+33,"above 370, until 370",19,10,12335,0.29
 33,"above 400, until 300, all paid",23,10,12247,0.0
 34,never,0,12,11876,0.0
 34,"above 400, until 300",23,10,11301,0.0
@@ -176,7 +176,7 @@ future,rule,days closed,severe days,smog,in debt
 34,"above 400, until 300, all paid",23,10,11301,0.0
 35,never,0,16,13752,0.0
 35,"above 400, until 300",36,15,12790,0.31
-35,"above 350, until 300",44,13,12591,0.43
+35,"above 350, until 300",44,13,12591,0.45
 35,"above 370, until 370",22,15,13051,0.05
 35,"above 400, until 300, all paid",36,15,12790,0.0
 36,never,0,5,10356,0.0
@@ -193,15 +193,15 @@ future,rule,days closed,severe days,smog,in debt
 38,"above 400, until 300",19,4,10329,0.47
 38,"above 350, until 300",22,3,10260,0.48
 38,"above 370, until 370",8,4,10571,0.4
-38,"above 400, until 300, all paid",19,4,10329,0.21
-39,never,0,4,9401,0.17
-39,"above 400, until 300",15,4,9290,0.45
-39,"above 350, until 300",24,4,9237,0.57
-39,"above 370, until 370",5,4,9356,0.28
+38,"above 400, until 300, all paid",19,4,10329,0.23
+39,never,0,4,9401,0.18
+39,"above 400, until 300",15,4,9290,0.46
+39,"above 350, until 300",24,4,9237,0.56
+39,"above 370, until 370",5,4,9356,0.29
 39,"above 400, until 300, all paid",15,4,9290,0.0
 40,never,0,3,10501,0.0
 40,"above 400, until 300",9,2,10341,0.0
-40,"above 350, until 300",30,2,9975,0.12
+40,"above 350, until 300",30,2,9975,0.11
 40,"above 370, until 370",9,2,10317,0.0
 40,"above 400, until 300, all paid",9,2,10341,0.0
 41,never,0,0,8886,0.0
@@ -216,7 +216,7 @@ future,rule,days closed,severe days,smog,in debt
 42,"above 400, until 300, all paid",23,10,12189,0.16
 43,never,0,8,10284,0.01
 43,"above 400, until 300",20,8,10251,0.18
-43,"above 350, until 300",26,8,10243,0.21
+43,"above 350, until 300",26,8,10243,0.2
 43,"above 370, until 370",13,8,10260,0.08
 43,"above 400, until 300, all paid",20,8,10251,0.0
 44,never,0,3,9806,0.47
@@ -224,30 +224,30 @@ future,rule,days closed,severe days,smog,in debt
 44,"above 350, until 300",21,2,9467,0.63
 44,"above 370, until 370",11,2,9607,0.59
 44,"above 400, until 300, all paid",9,3,9645,0.46
-45,never,0,0,8672,0.23
-45,"above 400, until 300",0,0,8672,0.23
+45,never,0,0,8672,0.21
+45,"above 400, until 300",0,0,8672,0.21
 45,"above 350, until 300",11,0,8588,0.4
 45,"above 370, until 370",4,0,8634,0.32
-45,"above 400, until 300, all paid",0,0,8672,0.23
+45,"above 400, until 300, all paid",0,0,8672,0.21
 46,never,0,0,7496,0.0
 46,"above 400, until 300",0,0,7496,0.0
 46,"above 350, until 300",7,0,7309,0.0
 46,"above 370, until 370",1,0,7466,0.0
 46,"above 400, until 300, all paid",0,0,7496,0.0
 47,never,0,3,10527,0.0
-47,"above 400, until 300",22,3,10250,0.29
+47,"above 400, until 300",22,3,10250,0.3
 47,"above 350, until 300",28,3,10192,0.37
 47,"above 370, until 370",11,3,10390,0.05
 47,"above 400, until 300, all paid",22,3,10250,0.0
 48,never,0,10,12130,0.0
 48,"above 400, until 300",34,6,11368,0.09
-48,"above 350, until 300",40,5,11206,0.13
-48,"above 370, until 370",17,6,11678,0.01
+48,"above 350, until 300",40,5,11206,0.14
+48,"above 370, until 370",17,6,11678,0.02
 48,"above 400, until 300, all paid",34,6,11368,0.0
-49,never,0,4,8939,0.04
+49,never,0,4,8939,0.03
 49,"above 400, until 300",8,4,8924,0.16
-49,"above 350, until 300",14,4,8911,0.21
-49,"above 370, until 370",6,4,8927,0.1
+49,"above 350, until 300",14,4,8911,0.22
+49,"above 370, until 370",6,4,8927,0.13
 49,"above 400, until 300, all paid",8,4,8924,0.0
 50,never,0,2,8886,0.0
 50,"above 400, until 300",11,2,8705,0.0
@@ -269,9 +269,9 @@ future,rule,days closed,severe days,smog,in debt
 53,"above 350, until 300",33,3,10426,0.0
 53,"above 370, until 370",14,5,10875,0.0
 53,"above 400, until 300, all paid",21,5,10750,0.0
-54,never,0,5,9657,0.04
+54,never,0,5,9657,0.05
 54,"above 400, until 300",7,4,9353,0.07
-54,"above 350, until 300",15,3,9090,0.1
+54,"above 350, until 300",15,3,9090,0.11
 54,"above 370, until 370",5,4,9403,0.07
 54,"above 400, until 300, all paid",7,4,9353,0.0
 55,never,0,3,9287,0.0
@@ -280,14 +280,14 @@ future,rule,days closed,severe days,smog,in debt
 55,"above 370, until 370",6,3,9265,0.0
 55,"above 400, until 300, all paid",9,3,9257,0.0
 56,never,0,16,13453,0.0
-56,"above 400, until 300",33,8,12010,0.08
-56,"above 350, until 300",38,4,11733,0.17
+56,"above 400, until 300",33,8,12010,0.07
+56,"above 350, until 300",38,4,11733,0.15
 56,"above 370, until 370",22,7,12302,0.02
 56,"above 400, until 300, all paid",33,8,12010,0.0
-57,never,0,1,9460,0.05
+57,never,0,1,9460,0.03
 57,"above 400, until 300",12,1,9443,0.31
-57,"above 350, until 300",37,1,9408,0.52
-57,"above 370, until 370",5,1,9451,0.17
+57,"above 350, until 300",37,1,9408,0.51
+57,"above 370, until 370",5,1,9451,0.16
 57,"above 400, until 300, all paid",12,1,9443,0.0
 58,never,0,5,12218,0.0
 58,"above 400, until 300",15,4,11865,0.01
@@ -305,73 +305,73 @@ future,rule,days closed,severe days,smog,in debt
 60,"above 370, until 370",6,4,9448,0.0
 60,"above 400, until 300, all paid",12,4,9385,0.0
 61,never,0,15,11575,0.12
-61,"above 400, until 300",24,10,11011,0.47
-61,"above 350, until 300",30,9,10879,0.53
-61,"above 370, until 370",19,9,11049,0.43
-61,"above 400, until 300, all paid",24,10,11011,0.04
+61,"above 400, until 300",24,10,11011,0.48
+61,"above 350, until 300",30,9,10879,0.54
+61,"above 370, until 370",19,9,11049,0.42
+61,"above 400, until 300, all paid",24,10,11011,0.03
 62,never,0,11,11452,0.0
-62,"above 400, until 300",27,7,10460,0.01
+62,"above 400, until 300",27,7,10460,0.0
 62,"above 350, until 300",35,4,10152,0.02
 62,"above 370, until 370",13,7,10924,0.0
 62,"above 400, until 300, all paid",27,7,10460,0.0
-63,never,0,1,10187,0.07
-63,"above 400, until 300",4,1,10136,0.12
-63,"above 350, until 300",25,0,9795,0.31
-63,"above 370, until 370",6,1,10084,0.12
+63,never,0,1,10187,0.05
+63,"above 400, until 300",4,1,10136,0.11
+63,"above 350, until 300",25,0,9795,0.3
+63,"above 370, until 370",6,1,10084,0.13
 63,"above 400, until 300, all paid",4,1,10136,0.05
 64,never,0,1,9190,0.0
 64,"above 400, until 300",4,1,9139,0.0
-64,"above 350, until 300",15,0,8959,0.15
+64,"above 350, until 300",15,0,8959,0.11
 64,"above 370, until 370",1,1,9175,0.0
 64,"above 400, until 300, all paid",4,1,9139,0.0
-65,never,0,0,9913,0.19
-65,"above 400, until 300",0,0,9913,0.19
+65,never,0,0,9913,0.17
+65,"above 400, until 300",0,0,9913,0.17
 65,"above 350, until 300",22,0,9634,0.47
-65,"above 370, until 370",8,0,9793,0.35
-65,"above 400, until 300, all paid",0,0,9913,0.19
+65,"above 370, until 370",8,0,9793,0.37
+65,"above 400, until 300, all paid",0,0,9913,0.17
 66,never,0,3,10497,0.0
 66,"above 400, until 300",8,2,10480,0.0
-66,"above 350, until 300",35,2,10416,0.27
+66,"above 350, until 300",35,2,10416,0.28
 66,"above 370, until 370",9,2,10475,0.0
 66,"above 400, until 300, all paid",8,2,10480,0.0
 67,never,0,2,8928,0.0
-67,"above 400, until 300",10,2,8903,0.0
+67,"above 400, until 300",10,2,8903,0.01
 67,"above 350, until 300",26,2,8869,0.02
 67,"above 370, until 370",10,2,8904,0.0
 67,"above 400, until 300, all paid",10,2,8903,0.0
-68,never,0,2,11512,0.14
+68,never,0,2,11512,0.15
 68,"above 400, until 300",8,2,11246,0.26
-68,"above 350, until 300",31,2,10601,0.47
+68,"above 350, until 300",31,2,10601,0.46
 68,"above 370, until 370",7,2,11264,0.24
-68,"above 400, until 300, all paid",8,2,11246,0.1
-69,never,0,11,12567,0.36
-69,"above 400, until 300",24,6,11832,0.44
+68,"above 400, until 300, all paid",8,2,11246,0.09
+69,never,0,11,12567,0.35
+69,"above 400, until 300",24,6,11832,0.43
 69,"above 350, until 300",40,5,11480,0.51
 69,"above 370, until 370",16,8,12054,0.41
-69,"above 400, until 300, all paid",24,6,11832,0.22
-70,never,0,7,9701,0.01
-70,"above 400, until 300",17,3,9071,0.29
+69,"above 400, until 300, all paid",24,6,11832,0.23
+70,never,0,7,9701,0.02
+70,"above 400, until 300",17,3,9071,0.28
 70,"above 350, until 300",18,3,9049,0.31
-70,"above 370, until 370",8,4,9369,0.08
+70,"above 370, until 370",8,4,9369,0.07
 70,"above 400, until 300, all paid",17,3,9071,0.0
-71,never,0,3,8839,0.15
-71,"above 400, until 300",9,2,8731,0.29
-71,"above 350, until 300",16,2,8656,0.34
+71,never,0,3,8839,0.13
+71,"above 400, until 300",9,2,8731,0.27
+71,"above 350, until 300",16,2,8656,0.35
 71,"above 370, until 370",5,2,8766,0.2
 71,"above 400, until 300, all paid",9,2,8731,0.04
-72,never,0,6,8464,0.0
+72,never,0,6,8464,0.01
 72,"above 400, until 300",11,6,8426,0.09
-72,"above 350, until 300",14,6,8417,0.15
+72,"above 350, until 300",14,6,8417,0.17
 72,"above 370, until 370",9,6,8426,0.07
 72,"above 400, until 300, all paid",11,6,8426,0.0
 73,never,0,8,10304,0.0
-73,"above 400, until 300",10,7,10166,0.02
+73,"above 400, until 300",10,7,10166,0.01
 73,"above 350, until 300",21,7,10067,0.1
 73,"above 370, until 370",11,7,10153,0.03
 73,"above 400, until 300, all paid",10,7,10166,0.0
 74,never,0,9,12100,0.0
 74,"above 400, until 300",34,6,10885,0.44
-74,"above 350, until 300",40,5,10691,0.48
+74,"above 350, until 300",40,5,10691,0.49
 74,"above 370, until 370",13,7,11563,0.02
 74,"above 400, until 300, all paid",34,6,10885,0.0
 75,never,0,0,8868,0.0
@@ -379,34 +379,34 @@ future,rule,days closed,severe days,smog,in debt
 75,"above 350, until 300",15,0,8658,0.01
 75,"above 370, until 370",5,0,8787,0.0
 75,"above 400, until 300, all paid",0,0,8868,0.0
-76,never,0,6,10043,0.13
+76,never,0,6,10043,0.14
 76,"above 400, until 300",23,4,9694,0.51
 76,"above 350, until 300",26,4,9637,0.52
 76,"above 370, until 370",12,5,9851,0.4
-76,"above 400, until 300, all paid",23,4,9694,0.0
-77,never,0,1,8533,0.03
+76,"above 400, until 300, all paid",23,4,9694,0.01
+77,never,0,1,8533,0.02
 77,"above 400, until 300",9,1,8297,0.14
 77,"above 350, until 300",16,1,8114,0.19
 77,"above 370, until 370",4,1,8411,0.06
 77,"above 400, until 300, all paid",9,1,8297,0.0
 78,never,0,7,10583,0.0
 78,"above 400, until 300",15,3,10022,0.0
-78,"above 350, until 300",29,2,9566,0.02
+78,"above 350, until 300",29,2,9566,0.03
 78,"above 370, until 370",9,4,10209,0.0
 78,"above 400, until 300, all paid",15,3,10022,0.0
-79,never,0,0,8415,0.04
-79,"above 400, until 300",0,0,8415,0.04
-79,"above 350, until 300",21,0,8333,0.29
-79,"above 370, until 370",1,0,8412,0.05
-79,"above 400, until 300, all paid",0,0,8415,0.04
+79,never,0,0,8415,0.06
+79,"above 400, until 300",0,0,8415,0.06
+79,"above 350, until 300",21,0,8333,0.27
+79,"above 370, until 370",1,0,8412,0.06
+79,"above 400, until 300, all paid",0,0,8415,0.06
 80,never,0,7,10153,0.0
-80,"above 400, until 300",15,7,10012,0.23
+80,"above 400, until 300",15,7,10012,0.24
 80,"above 350, until 300",19,5,9963,0.33
-80,"above 370, until 370",13,6,10021,0.15
+80,"above 370, until 370",13,6,10021,0.16
 80,"above 400, until 300, all paid",15,7,10012,0.0
 81,never,0,9,11450,0.0
-81,"above 400, until 300",19,8,11106,0.16
-81,"above 350, until 300",33,8,10828,0.47
+81,"above 400, until 300",19,8,11106,0.15
+81,"above 350, until 300",33,8,10828,0.46
 81,"above 370, until 370",13,9,11180,0.05
 81,"above 400, until 300, all paid",19,8,11106,0.0
 82,never,0,0,8642,0.01
@@ -415,18 +415,18 @@ future,rule,days closed,severe days,smog,in debt
 82,"above 370, until 370",0,0,8642,0.01
 82,"above 400, until 300, all paid",0,0,8642,0.01
 83,never,0,1,8783,0.19
-83,"above 400, until 300",7,1,8672,0.43
+83,"above 400, until 300",7,1,8672,0.44
 83,"above 350, until 300",9,1,8648,0.48
-83,"above 370, until 370",3,1,8733,0.31
+83,"above 370, until 370",3,1,8733,0.29
 83,"above 400, until 300, all paid",7,1,8672,0.18
 84,never,0,4,12147,0.01
 84,"above 400, until 300",14,2,11730,0.05
-84,"above 350, until 300",42,1,10959,0.4
-84,"above 370, until 370",12,3,11777,0.04
+84,"above 350, until 300",42,1,10959,0.38
+84,"above 370, until 370",12,3,11777,0.05
 84,"above 400, until 300, all paid",14,2,11730,0.0
 85,never,0,3,9143,0.0
 85,"above 400, until 300",7,2,9081,0.0
-85,"above 350, until 300",21,2,8979,0.08
+85,"above 350, until 300",21,2,8979,0.05
 85,"above 370, until 370",9,2,9054,0.0
 85,"above 400, until 300, all paid",7,2,9081,0.0
 86,never,0,7,9510,0.0
@@ -435,28 +435,28 @@ future,rule,days closed,severe days,smog,in debt
 86,"above 370, until 370",9,4,9182,0.0
 86,"above 400, until 300, all paid",11,4,9138,0.0
 87,never,0,5,9785,0.0
-87,"above 400, until 300",15,4,9690,0.05
+87,"above 400, until 300",15,4,9690,0.06
 87,"above 350, until 300",21,4,9658,0.19
 87,"above 370, until 370",7,5,9721,0.0
 87,"above 400, until 300, all paid",15,4,9690,0.0
 88,never,0,3,9485,0.37
 88,"above 400, until 300",13,3,9290,0.53
 88,"above 350, until 300",28,2,9060,0.56
-88,"above 370, until 370",6,3,9389,0.48
+88,"above 370, until 370",6,3,9389,0.47
 88,"above 400, until 300, all paid",13,3,9290,0.37
 89,never,0,6,9322,0.0
-89,"above 400, until 300",19,5,9273,0.15
+89,"above 400, until 300",19,5,9273,0.14
 89,"above 350, until 300",23,5,9259,0.34
 89,"above 370, until 370",10,5,9292,0.0
 89,"above 400, until 300, all paid",19,5,9273,0.0
 90,never,0,2,8934,0.0
 90,"above 400, until 300",11,1,8851,0.04
-90,"above 350, until 300",16,1,8801,0.15
-90,"above 370, until 370",5,2,8892,0.02
+90,"above 350, until 300",16,1,8801,0.11
+90,"above 370, until 370",5,2,8892,0.01
 90,"above 400, until 300, all paid",11,1,8851,0.0
 91,never,0,1,8931,0.0
 91,"above 400, until 300",13,1,8889,0.0
-91,"above 350, until 300",20,1,8871,0.03
+91,"above 350, until 300",20,1,8871,0.04
 91,"above 370, until 370",10,1,8900,0.0
 91,"above 400, until 300, all paid",13,1,8889,0.0
 92,never,0,6,9338,0.0
@@ -471,43 +471,43 @@ future,rule,days closed,severe days,smog,in debt
 93,"above 400, until 300, all paid",6,2,8961,0.0
 94,never,0,14,13252,0.03
 94,"above 400, until 300",27,12,12520,0.21
-94,"above 350, until 300",41,11,12206,0.3
-94,"above 370, until 370",18,13,12699,0.12
+94,"above 350, until 300",41,11,12206,0.29
+94,"above 370, until 370",18,13,12699,0.11
 94,"above 400, until 300, all paid",27,12,12520,0.0
 95,never,0,13,12925,0.22
 95,"above 400, until 300",22,10,12102,0.34
-95,"above 350, until 300",43,8,11486,0.37
+95,"above 350, until 300",43,8,11486,0.38
 95,"above 370, until 370",17,9,12198,0.33
 95,"above 400, until 300, all paid",22,10,12102,0.02
 96,never,0,6,10642,0.36
-96,"above 400, until 300",16,6,10432,0.46
+96,"above 400, until 300",16,6,10432,0.47
 96,"above 350, until 300",33,4,10170,0.54
 96,"above 370, until 370",12,6,10463,0.44
 96,"above 400, until 300, all paid",16,6,10432,0.23
 97,never,0,1,9100,0.0
 97,"above 400, until 300",7,1,9054,0.0
-97,"above 350, until 300",24,1,8956,0.26
+97,"above 350, until 300",24,1,8956,0.28
 97,"above 370, until 370",6,1,9056,0.0
 97,"above 400, until 300, all paid",7,1,9054,0.0
-98,never,0,0,8917,0.38
-98,"above 400, until 300",0,0,8917,0.38
+98,never,0,0,8917,0.4
+98,"above 400, until 300",0,0,8917,0.4
 98,"above 350, until 300",13,0,8785,0.53
-98,"above 370, until 370",0,0,8917,0.38
-98,"above 400, until 300, all paid",0,0,8917,0.38
+98,"above 370, until 370",0,0,8917,0.4
+98,"above 400, until 300, all paid",0,0,8917,0.4
 99,never,0,0,9779,0.27
 99,"above 400, until 300",0,0,9779,0.27
 99,"above 350, until 300",28,0,9393,0.61
 99,"above 370, until 370",4,0,9717,0.34
 99,"above 400, until 300, all paid",0,0,9779,0.27
-100,never,0,3,9489,0.26
+100,never,0,3,9489,0.25
 100,"above 400, until 300",6,3,9462,0.34
-100,"above 350, until 300",19,3,9404,0.46
-100,"above 370, until 370",7,3,9456,0.35
-100,"above 400, until 300, all paid",6,3,9462,0.18
+100,"above 350, until 300",19,3,9404,0.47
+100,"above 370, until 370",7,3,9456,0.34
+100,"above 400, until 300, all paid",6,3,9462,0.2
 101,never,0,11,11277,0.0
-101,"above 400, until 300",17,9,10798,0.12
+101,"above 400, until 300",17,9,10798,0.13
 101,"above 350, until 300",32,8,10450,0.36
-101,"above 370, until 370",16,9,10824,0.09
+101,"above 370, until 370",16,9,10824,0.08
 101,"above 400, until 300, all paid",17,9,10798,0.0
 102,never,0,1,8635,0.0
 102,"above 400, until 300",5,1,8612,0.02
@@ -519,40 +519,40 @@ future,rule,days closed,severe days,smog,in debt
 103,"above 350, until 300",26,0,9372,0.0
 103,"above 370, until 370",10,2,9980,0.0
 103,"above 400, until 300, all paid",18,1,9705,0.0
-104,never,0,5,8964,0.18
-104,"above 400, until 300",6,4,8624,0.31
-104,"above 350, until 300",15,3,8320,0.41
-104,"above 370, until 370",7,4,8600,0.34
-104,"above 400, until 300, all paid",6,4,8624,0.13
-105,never,0,7,12461,0.47
+104,never,0,5,8964,0.19
+104,"above 400, until 300",6,4,8624,0.32
+104,"above 350, until 300",15,3,8320,0.4
+104,"above 370, until 370",7,4,8600,0.33
+104,"above 400, until 300, all paid",6,4,8624,0.12
+105,never,0,7,12461,0.48
 105,"above 400, until 300",11,6,12045,0.57
-105,"above 350, until 300",27,5,11516,0.63
+105,"above 350, until 300",27,5,11516,0.64
 105,"above 370, until 370",13,5,11914,0.58
-105,"above 400, until 300, all paid",11,6,12045,0.46
+105,"above 400, until 300, all paid",11,6,12045,0.47
 106,never,0,5,10633,0.0
 106,"above 400, until 300",19,4,10182,0.0
 106,"above 350, until 300",27,2,9948,0.0
 106,"above 370, until 370",11,3,10319,0.0
 106,"above 400, until 300, all paid",19,4,10182,0.0
-107,never,0,3,9154,0.23
+107,never,0,3,9154,0.22
 107,"above 400, until 300",11,2,9065,0.47
 107,"above 350, until 300",22,2,8978,0.54
-107,"above 370, until 370",12,2,9054,0.49
-107,"above 400, until 300, all paid",11,2,9065,0.19
-108,never,0,1,8682,0.05
-108,"above 400, until 300",7,1,8651,0.19
-108,"above 350, until 300",21,1,8590,0.4
-108,"above 370, until 370",5,1,8654,0.16
-108,"above 400, until 300, all paid",7,1,8651,0.04
-109,never,0,2,9676,0.47
+107,"above 370, until 370",12,2,9054,0.48
+107,"above 400, until 300, all paid",11,2,9065,0.2
+108,never,0,1,8682,0.06
+108,"above 400, until 300",7,1,8651,0.18
+108,"above 350, until 300",21,1,8590,0.38
+108,"above 370, until 370",5,1,8654,0.14
+108,"above 400, until 300, all paid",7,1,8651,0.03
+109,never,0,2,9676,0.45
 109,"above 400, until 300",15,2,9538,0.55
 109,"above 350, until 300",21,2,9482,0.55
 109,"above 370, until 370",8,2,9600,0.51
 109,"above 400, until 300, all paid",15,2,9538,0.4
 110,never,0,8,10472,0.0
 110,"above 400, until 300",13,8,9969,0.04
-110,"above 350, until 300",25,6,9586,0.19
-110,"above 370, until 370",11,6,9993,0.03
+110,"above 350, until 300",25,6,9586,0.17
+110,"above 370, until 370",11,6,9993,0.01
 110,"above 400, until 300, all paid",13,8,9969,0.0
 111,never,0,3,8759,0.11
 111,"above 400, until 300",4,3,8600,0.16
@@ -565,8 +565,8 @@ future,rule,days closed,severe days,smog,in debt
 112,"above 370, until 370",3,0,8450,0.0
 112,"above 400, until 300, all paid",0,0,8491,0.0
 113,never,0,1,7648,0.0
-113,"above 400, until 300",11,1,7638,0.27
-113,"above 350, until 300",16,1,7635,0.42
+113,"above 400, until 300",11,1,7638,0.26
+113,"above 350, until 300",16,1,7635,0.41
 113,"above 370, until 370",3,1,7646,0.02
 113,"above 400, until 300, all paid",11,1,7638,0.0
 114,never,0,1,8727,0.0
@@ -576,12 +576,12 @@ future,rule,days closed,severe days,smog,in debt
 114,"above 400, until 300, all paid",6,1,8681,0.0
 115,never,0,6,11187,0.0
 115,"above 400, until 300",11,5,10687,0.06
-115,"above 350, until 300",28,4,10114,0.38
-115,"above 370, until 370",7,5,10798,0.01
+115,"above 350, until 300",28,4,10114,0.36
+115,"above 370, until 370",7,5,10798,0.02
 115,"above 400, until 300, all paid",11,5,10687,0.0
 116,never,0,7,11884,0.0
-116,"above 400, until 300",30,6,10878,0.07
-116,"above 350, until 300",36,5,10741,0.1
+116,"above 400, until 300",30,6,10878,0.08
+116,"above 350, until 300",36,5,10741,0.11
 116,"above 370, until 370",12,7,11423,0.0
 116,"above 400, until 300, all paid",30,6,10878,0.0
 117,never,0,2,8312,0.0
@@ -607,17 +607,17 @@ future,rule,days closed,severe days,smog,in debt
 121,never,0,5,9361,0.08
 121,"above 400, until 300",12,5,9331,0.16
 121,"above 350, until 300",23,4,9295,0.24
-121,"above 370, until 370",7,5,9339,0.11
+121,"above 370, until 370",7,5,9339,0.13
 121,"above 400, until 300, all paid",12,5,9331,0.02
-122,never,0,11,11834,0.31
+122,never,0,11,11834,0.32
 122,"above 400, until 300",21,9,11366,0.4
-122,"above 350, until 300",31,9,11186,0.41
-122,"above 370, until 370",19,10,11389,0.39
-122,"above 400, until 300, all paid",21,9,11366,0.16
-123,never,0,7,10143,0.06
-123,"above 400, until 300",18,7,10099,0.15
-123,"above 350, until 300",23,7,10087,0.18
-123,"above 370, until 370",14,7,10103,0.12
+122,"above 350, until 300",31,9,11186,0.42
+122,"above 370, until 370",19,10,11389,0.4
+122,"above 400, until 300, all paid",21,9,11366,0.15
+123,never,0,7,10143,0.05
+123,"above 400, until 300",18,7,10099,0.14
+123,"above 350, until 300",23,7,10087,0.17
+123,"above 370, until 370",14,7,10103,0.14
 123,"above 400, until 300, all paid",18,7,10099,0.0
 124,never,0,2,8699,0.0
 124,"above 400, until 300",4,2,8571,0.0
@@ -629,20 +629,20 @@ future,rule,days closed,severe days,smog,in debt
 125,"above 350, until 300",19,1,8753,0.02
 125,"above 370, until 370",3,1,9238,0.0
 125,"above 400, until 300, all paid",1,1,9308,0.0
-126,never,0,4,11206,0.17
+126,never,0,4,11206,0.16
 126,"above 400, until 300",15,2,10849,0.32
 126,"above 350, until 300",32,0,10539,0.44
-126,"above 370, until 370",11,3,10942,0.26
+126,"above 370, until 370",11,3,10942,0.27
 126,"above 400, until 300, all paid",15,2,10849,0.0
-127,never,0,3,9083,0.4
+127,never,0,3,9083,0.38
 127,"above 400, until 300",6,3,9072,0.52
 127,"above 350, until 300",20,3,9050,0.62
 127,"above 370, until 370",5,3,9072,0.5
-127,"above 400, until 300, all paid",6,3,9072,0.34
-128,never,0,2,8830,0.06
+127,"above 400, until 300, all paid",6,3,9072,0.33
+128,never,0,2,8830,0.05
 128,"above 400, until 300",12,2,8402,0.26
-128,"above 350, until 300",16,2,8234,0.38
-128,"above 370, until 370",4,2,8671,0.11
+128,"above 350, until 300",16,2,8234,0.39
+128,"above 370, until 370",4,2,8671,0.09
 128,"above 400, until 300, all paid",12,2,8402,0.01
 129,never,0,8,10458,0.0
 129,"above 400, until 300",15,6,10121,0.0
@@ -650,16 +650,16 @@ future,rule,days closed,severe days,smog,in debt
 129,"above 370, until 370",13,6,10128,0.0
 129,"above 400, until 300, all paid",15,6,10121,0.0
 130,never,0,14,13425,0.0
-130,"above 400, until 300",35,7,12615,0.25
-130,"above 350, until 300",55,7,12246,0.42
+130,"above 400, until 300",35,7,12615,0.27
+130,"above 350, until 300",55,7,12246,0.41
 130,"above 370, until 370",21,9,12907,0.09
 130,"above 400, until 300, all paid",35,7,12615,0.0
-131,never,0,10,11257,0.43
-131,"above 400, until 300",30,6,10830,0.56
-131,"above 350, until 300",32,6,10802,0.56
+131,never,0,10,11257,0.44
+131,"above 400, until 300",30,6,10830,0.57
+131,"above 350, until 300",32,6,10802,0.57
 131,"above 370, until 370",18,9,10961,0.52
 131,"above 400, until 300, all paid",30,6,10830,0.0
-132,never,0,3,8632,0.58
+132,never,0,3,8632,0.57
 132,"above 400, until 300",8,3,8545,0.63
 132,"above 350, until 300",10,3,8522,0.65
 132,"above 370, until 370",5,3,8569,0.61
@@ -676,7 +676,7 @@ future,rule,days closed,severe days,smog,in debt
 134,"above 400, until 300, all paid",12,7,9635,0.0
 135,never,0,8,11728,0.0
 135,"above 400, until 300",27,7,11069,0.34
-135,"above 350, until 300",38,6,10755,0.46
+135,"above 350, until 300",38,6,10755,0.45
 135,"above 370, until 370",14,7,11331,0.02
 135,"above 400, until 300, all paid",27,7,11069,0.0
 136,never,0,5,10972,0.0
@@ -684,63 +684,63 @@ future,rule,days closed,severe days,smog,in debt
 136,"above 350, until 300",38,1,10143,0.18
 136,"above 370, until 370",12,4,10660,0.0
 136,"above 400, until 300, all paid",18,2,10579,0.0
-137,never,0,9,10682,0.21
-137,"above 400, until 300",22,9,10626,0.49
+137,never,0,9,10682,0.23
+137,"above 400, until 300",22,9,10626,0.5
 137,"above 350, until 300",31,9,10600,0.54
-137,"above 370, until 370",12,9,10647,0.39
+137,"above 370, until 370",12,9,10647,0.4
 137,"above 400, until 300, all paid",22,9,10626,0.0
 138,never,0,0,8182,0.04
 138,"above 400, until 300",0,0,8182,0.04
 138,"above 350, until 300",18,0,8083,0.29
-138,"above 370, until 370",3,0,8164,0.04
+138,"above 370, until 370",3,0,8164,0.06
 138,"above 400, until 300, all paid",0,0,8182,0.04
 139,never,0,6,10219,0.0
-139,"above 400, until 300",22,6,10218,0.09
-139,"above 350, until 300",27,6,10217,0.14
+139,"above 400, until 300",22,6,10218,0.08
+139,"above 350, until 300",27,6,10217,0.12
 139,"above 370, until 370",14,6,10218,0.03
 139,"above 400, until 300, all paid",22,6,10218,0.0
 140,never,0,7,10714,0.58
-140,"above 400, until 300",11,6,10276,0.65
-140,"above 350, until 300",28,4,9792,0.7
+140,"above 400, until 300",11,6,10276,0.67
+140,"above 350, until 300",28,4,9792,0.69
 140,"above 370, until 370",10,6,10288,0.64
-140,"above 400, until 300, all paid",11,6,10276,0.38
+140,"above 400, until 300, all paid",11,6,10276,0.37
 141,never,0,17,13463,0.0
-141,"above 400, until 300",32,14,12673,0.31
-141,"above 350, until 300",40,12,12492,0.37
-141,"above 370, until 370",22,13,12849,0.2
+141,"above 400, until 300",32,14,12673,0.28
+141,"above 350, until 300",40,12,12492,0.36
+141,"above 370, until 370",22,13,12849,0.21
 141,"above 400, until 300, all paid",32,14,12673,0.0
 142,never,0,13,13163,0.24
-142,"above 400, until 300",34,13,12291,0.62
+142,"above 400, until 300",34,13,12291,0.61
 142,"above 350, until 300",36,12,12222,0.61
 142,"above 370, until 370",22,13,12534,0.58
 142,"above 400, until 300, all paid",34,13,12291,0.01
 143,never,0,5,8819,0.57
-143,"above 400, until 300",10,3,8386,0.64
-143,"above 350, until 300",17,2,8151,0.68
+143,"above 400, until 300",10,3,8386,0.62
+143,"above 350, until 300",17,2,8151,0.67
 143,"above 370, until 370",7,2,8510,0.61
-143,"above 400, until 300, all paid",10,3,8386,0.55
+143,"above 400, until 300, all paid",10,3,8386,0.54
 144,never,0,3,10252,0.0
-144,"above 400, until 300",12,3,10032,0.0
+144,"above 400, until 300",12,3,10032,0.01
 144,"above 350, until 300",30,1,9747,0.51
 144,"above 370, until 370",10,3,10064,0.0
 144,"above 400, until 300, all paid",12,3,10032,0.0
 145,never,0,6,9716,0.49
 145,"above 400, until 300",23,3,8944,0.57
-145,"above 350, until 300",24,2,8896,0.58
+145,"above 350, until 300",24,2,8896,0.57
 145,"above 370, until 370",9,3,9346,0.53
 145,"above 400, until 300, all paid",23,3,8944,0.48
 146,never,0,2,9143,0.32
 146,"above 400, until 300",15,2,9084,0.4
 146,"above 350, until 300",24,2,9046,0.43
-146,"above 370, until 370",5,2,9123,0.35
-146,"above 400, until 300, all paid",15,2,9084,0.19
+146,"above 370, until 370",5,2,9123,0.36
+146,"above 400, until 300, all paid",15,2,9084,0.2
 147,never,0,11,11787,0.02
 147,"above 400, until 300",22,8,11182,0.24
-147,"above 350, until 300",30,7,11005,0.35
-147,"above 370, until 370",18,9,11262,0.2
+147,"above 350, until 300",30,7,11005,0.34
+147,"above 370, until 370",18,9,11262,0.19
 147,"above 400, until 300, all paid",22,8,11182,0.0
 148,never,0,3,9204,0.04
-148,"above 400, until 300",10,3,9072,0.14
+148,"above 400, until 300",10,3,9072,0.15
 148,"above 350, until 300",20,2,8924,0.3
 148,"above 370, until 370",5,3,9130,0.09
 148,"above 400, until 300, all paid",10,3,9072,0.01
@@ -749,30 +749,30 @@ future,rule,days closed,severe days,smog,in debt
 149,"above 350, until 300",35,6,10206,0.66
 149,"above 370, until 370",15,7,10256,0.6
 149,"above 400, until 300, all paid",13,7,10258,0.42
-150,never,0,4,9719,0.11
-150,"above 400, until 300",7,4,9480,0.25
+150,never,0,4,9719,0.1
+150,"above 400, until 300",7,4,9480,0.26
 150,"above 350, until 300",20,3,9096,0.5
-150,"above 370, until 370",8,4,9444,0.28
-150,"above 400, until 300, all paid",7,4,9480,0.05
-151,never,0,8,12533,0.18
-151,"above 400, until 300",27,6,11738,0.56
+150,"above 370, until 370",8,4,9444,0.31
+150,"above 400, until 300, all paid",7,4,9480,0.06
+151,never,0,8,12533,0.19
+151,"above 400, until 300",27,6,11738,0.58
 151,"above 350, until 300",46,4,11212,0.61
 151,"above 370, until 370",16,8,12039,0.49
 151,"above 400, until 300, all paid",27,6,11738,0.01
-152,never,0,2,9284,0.05
-152,"above 400, until 300",5,2,9122,0.15
-152,"above 350, until 300",25,2,8438,0.5
-152,"above 370, until 370",5,2,9066,0.14
-152,"above 400, until 300, all paid",5,2,9122,0.04
+152,never,0,2,9284,0.06
+152,"above 400, until 300",5,2,9122,0.17
+152,"above 350, until 300",25,2,8438,0.51
+152,"above 370, until 370",5,2,9066,0.15
+152,"above 400, until 300, all paid",5,2,9122,0.06
 153,never,0,0,9875,0.0
 153,"above 400, until 300",0,0,9875,0.0
 153,"above 350, until 300",14,0,9399,0.01
 153,"above 370, until 370",4,0,9728,0.0
 153,"above 400, until 300, all paid",0,0,9875,0.0
 154,never,0,8,10323,0.22
-154,"above 400, until 300",18,8,10172,0.44
-154,"above 350, until 300",23,8,10132,0.5
-154,"above 370, until 370",13,8,10192,0.4
+154,"above 400, until 300",18,8,10172,0.43
+154,"above 350, until 300",23,8,10132,0.51
+154,"above 370, until 370",13,8,10192,0.39
 154,"above 400, until 300, all paid",18,8,10172,0.0
 155,never,0,10,11303,0.0
 155,"above 400, until 300",20,6,10847,0.0
@@ -780,20 +780,20 @@ future,rule,days closed,severe days,smog,in debt
 155,"above 370, until 370",15,6,10908,0.0
 155,"above 400, until 300, all paid",20,6,10847,0.0
 156,never,0,4,9969,0.07
-156,"above 400, until 300",20,4,9580,0.19
+156,"above 400, until 300",20,4,9580,0.18
 156,"above 350, until 300",24,3,9508,0.22
 156,"above 370, until 370",9,4,9786,0.15
 156,"above 400, until 300, all paid",20,4,9580,0.0
-157,never,0,8,12199,0.51
+157,never,0,8,12199,0.52
 157,"above 400, until 300",28,6,11462,0.67
 157,"above 350, until 300",36,5,11236,0.68
-157,"above 370, until 370",16,6,11729,0.64
-157,"above 400, until 300, all paid",28,6,11462,0.37
+157,"above 370, until 370",16,6,11729,0.63
+157,"above 400, until 300, all paid",28,6,11462,0.36
 158,never,0,17,13814,0.28
 158,"above 400, until 300",31,13,12763,0.49
 158,"above 350, until 300",39,11,12526,0.5
-158,"above 370, until 370",22,11,12941,0.47
-158,"above 400, until 300, all paid",31,13,12763,0.12
+158,"above 370, until 370",22,11,12941,0.46
+158,"above 400, until 300, all paid",31,13,12763,0.13
 159,never,0,6,9748,0.0
 159,"above 400, until 300",15,5,9527,0.0
 159,"above 350, until 300",25,4,9370,0.0
@@ -806,7 +806,7 @@ future,rule,days closed,severe days,smog,in debt
 160,"above 400, until 300, all paid",14,6,9194,0.0
 161,never,0,10,12150,0.0
 161,"above 400, until 300",30,8,11548,0.0
-161,"above 350, until 300",42,7,11278,0.04
+161,"above 350, until 300",42,7,11278,0.03
 161,"above 370, until 370",16,9,11767,0.0
 161,"above 400, until 300, all paid",30,8,11548,0.0
 162,never,0,6,8280,0.0
@@ -814,95 +814,95 @@ future,rule,days closed,severe days,smog,in debt
 162,"above 350, until 300",15,5,8247,0.08
 162,"above 370, until 370",8,6,8261,0.02
 162,"above 400, until 300, all paid",15,5,8247,0.0
-163,never,0,15,12985,0.08
-163,"above 400, until 300",29,11,12321,0.24
+163,never,0,15,12985,0.07
+163,"above 400, until 300",29,11,12321,0.25
 163,"above 350, until 300",38,9,12102,0.26
 163,"above 370, until 370",21,10,12425,0.18
 163,"above 400, until 300, all paid",29,11,12321,0.0
-164,never,0,0,7623,0.04
-164,"above 400, until 300",0,0,7623,0.04
-164,"above 350, until 300",7,0,7606,0.16
-164,"above 370, until 370",2,0,7618,0.06
-164,"above 400, until 300, all paid",0,0,7623,0.04
-165,never,0,2,8864,0.44
-165,"above 400, until 300",11,2,8858,0.61
-165,"above 350, until 300",22,2,8853,0.68
-165,"above 370, until 370",7,2,8861,0.58
+164,never,0,0,7623,0.05
+164,"above 400, until 300",0,0,7623,0.05
+164,"above 350, until 300",7,0,7606,0.14
+164,"above 370, until 370",2,0,7618,0.07
+164,"above 400, until 300, all paid",0,0,7623,0.05
+165,never,0,2,8864,0.45
+165,"above 400, until 300",11,2,8858,0.62
+165,"above 350, until 300",22,2,8853,0.69
+165,"above 370, until 370",7,2,8861,0.6
 165,"above 400, until 300, all paid",11,2,8858,0.4
-166,never,0,0,8004,0.24
-166,"above 400, until 300",0,0,8004,0.24
+166,never,0,0,8004,0.25
+166,"above 400, until 300",0,0,8004,0.25
 166,"above 350, until 300",12,0,7948,0.6
-166,"above 370, until 370",3,0,7987,0.33
-166,"above 400, until 300, all paid",0,0,8004,0.24
+166,"above 370, until 370",3,0,7987,0.32
+166,"above 400, until 300, all paid",0,0,8004,0.25
 167,never,0,0,8915,0.03
 167,"above 400, until 300",0,0,8915,0.03
 167,"above 350, until 300",20,0,8760,0.16
 167,"above 370, until 370",2,0,8897,0.04
 167,"above 400, until 300, all paid",0,0,8915,0.03
-168,never,0,16,13034,0.22
+168,never,0,16,13034,0.21
 168,"above 400, until 300",29,9,12107,0.63
 168,"above 350, until 300",39,9,11789,0.65
-168,"above 370, until 370",19,12,12377,0.52
+168,"above 370, until 370",19,12,12377,0.54
 168,"above 400, until 300, all paid",29,9,12107,0.17
 169,never,0,3,9170,0.21
-169,"above 400, until 300",9,3,9083,0.26
+169,"above 400, until 300",9,3,9083,0.27
 169,"above 350, until 300",21,3,8968,0.39
 169,"above 370, until 370",5,3,9115,0.25
 169,"above 400, until 300, all paid",9,3,9083,0.06
-170,never,0,3,10626,0.26
-170,"above 400, until 300",14,3,10296,0.48
+170,never,0,3,10626,0.25
+170,"above 400, until 300",14,3,10296,0.49
 170,"above 350, until 300",24,2,10012,0.54
-170,"above 370, until 370",6,2,10461,0.35
+170,"above 370, until 370",6,2,10461,0.33
 170,"above 400, until 300, all paid",14,3,10296,0.14
-171,never,0,9,12710,0.25
-171,"above 400, until 300",26,6,11931,0.43
+171,never,0,9,12710,0.24
+171,"above 400, until 300",26,6,11931,0.44
 171,"above 350, until 300",43,6,11490,0.47
 171,"above 370, until 370",12,6,12276,0.35
 171,"above 400, until 300, all paid",26,6,11931,0.04
-172,never,0,7,10357,0.17
+172,never,0,7,10357,0.18
 172,"above 400, until 300",12,4,10196,0.42
 172,"above 350, until 300",30,2,9960,0.59
 172,"above 370, until 370",13,3,10159,0.44
-172,"above 400, until 300, all paid",12,4,10196,0.15
+172,"above 400, until 300, all paid",12,4,10196,0.16
 173,never,0,0,8972,0.07
 173,"above 400, until 300",0,0,8972,0.07
-173,"above 350, until 300",11,0,8875,0.19
+173,"above 350, until 300",11,0,8875,0.18
 173,"above 370, until 370",3,0,8940,0.11
 173,"above 400, until 300, all paid",0,0,8972,0.07
-174,never,0,8,11231,0.01
+174,never,0,8,11231,0.02
 174,"above 400, until 300",21,7,10587,0.48
 174,"above 350, until 300",25,7,10502,0.49
 174,"above 370, until 370",13,7,10817,0.36
-174,"above 400, until 300, all paid",21,7,10587,0.0
+174,"above 400, until 300, all paid",21,7,10587,0.01
 175,never,0,8,10869,0.0
 175,"above 400, until 300",20,5,10497,0.0
 175,"above 350, until 300",35,5,10224,0.03
 175,"above 370, until 370",12,6,10619,0.0
 175,"above 400, until 300, all paid",20,5,10497,0.0
 176,never,0,2,10071,0.0
-176,"above 400, until 300",18,2,10053,0.0
-176,"above 350, until 300",38,2,10030,0.28
+176,"above 400, until 300",18,2,10053,0.01
+176,"above 350, until 300",38,2,10030,0.27
 176,"above 370, until 370",10,2,10058,0.0
 176,"above 400, until 300, all paid",18,2,10053,0.0
 177,never,0,0,8661,0.06
 177,"above 400, until 300",0,0,8661,0.06
 177,"above 350, until 300",12,0,8319,0.11
-177,"above 370, until 370",3,0,8558,0.08
+177,"above 370, until 370",3,0,8558,0.06
 177,"above 400, until 300, all paid",0,0,8661,0.06
 178,never,0,3,9715,0.0
 178,"above 400, until 300",7,3,9504,0.0
-178,"above 350, until 300",17,2,9181,0.05
+178,"above 350, until 300",17,2,9181,0.03
 178,"above 370, until 370",7,2,9486,0.0
 178,"above 400, until 300, all paid",7,3,9504,0.0
-179,never,0,3,9221,0.42
+179,never,0,3,9221,0.43
 179,"above 400, until 300",13,2,8748,0.48
 179,"above 350, until 300",17,1,8586,0.49
 179,"above 370, until 370",5,2,8988,0.45
 179,"above 400, until 300, all paid",13,2,8748,0.02
-180,never,0,5,9781,0.3
-180,"above 400, until 300",22,4,9655,0.44
-180,"above 350, until 300",27,4,9629,0.49
-180,"above 370, until 370",6,4,9732,0.34
+180,never,0,5,9781,0.27
+180,"above 400, until 300",22,4,9655,0.45
+180,"above 350, until 300",27,4,9629,0.48
+180,"above 370, until 370",6,4,9732,0.35
 180,"above 400, until 300, all paid",22,4,9655,0.07
 181,never,0,7,11292,0.0
 181,"above 400, until 300",15,4,10913,0.0
@@ -911,7 +911,7 @@ future,rule,days closed,severe days,smog,in debt
 181,"above 400, until 300, all paid",15,4,10913,0.0
 182,never,0,4,10662,0.0
 182,"above 400, until 300",17,2,10379,0.05
-182,"above 350, until 300",28,2,10198,0.11
+182,"above 350, until 300",28,2,10198,0.12
 182,"above 370, until 370",8,2,10513,0.0
 182,"above 400, until 300, all paid",17,2,10379,0.0
 183,never,0,5,10224,0.0
@@ -925,19 +925,19 @@ future,rule,days closed,severe days,smog,in debt
 184,"above 370, until 370",4,1,8889,0.0
 184,"above 400, until 300, all paid",7,1,8859,0.0
 185,never,0,2,8485,0.12
-185,"above 400, until 300",7,1,8219,0.22
-185,"above 350, until 300",13,0,8033,0.32
-185,"above 370, until 370",5,1,8290,0.17
-185,"above 400, until 300, all paid",7,1,8219,0.03
+185,"above 400, until 300",7,1,8219,0.21
+185,"above 350, until 300",13,0,8033,0.35
+185,"above 370, until 370",5,1,8290,0.16
+185,"above 400, until 300, all paid",7,1,8219,0.04
 186,never,0,5,9818,0.0
 186,"above 400, until 300",15,5,9639,0.0
 186,"above 350, until 300",29,5,9500,0.0
 186,"above 370, until 370",9,5,9711,0.0
 186,"above 400, until 300, all paid",15,5,9639,0.0
-187,never,0,9,10419,0.15
-187,"above 400, until 300",23,7,10148,0.34
+187,never,0,9,10419,0.16
+187,"above 400, until 300",23,7,10148,0.35
 187,"above 350, until 300",27,6,10088,0.38
-187,"above 370, until 370",12,7,10247,0.27
+187,"above 370, until 370",12,7,10247,0.26
 187,"above 400, until 300, all paid",23,7,10148,0.0
 188,never,0,3,10134,0.7
 188,"above 400, until 300",14,2,9747,0.76
@@ -949,7 +949,7 @@ future,rule,days closed,severe days,smog,in debt
 189,"above 350, until 300",21,4,9758,0.0
 189,"above 370, until 370",8,4,9939,0.0
 189,"above 400, until 300, all paid",7,4,9975,0.0
-190,never,0,2,8931,0.16
+190,never,0,2,8931,0.14
 190,"above 400, until 300",10,1,8909,0.29
 190,"above 350, until 300",25,1,8878,0.39
 190,"above 370, until 370",6,1,8916,0.25
@@ -959,27 +959,27 @@ future,rule,days closed,severe days,smog,in debt
 191,"above 350, until 300",24,2,10236,0.0
 191,"above 370, until 370",10,4,10628,0.0
 191,"above 400, until 300, all paid",13,3,10547,0.0
-192,never,0,1,7990,0.19
+192,never,0,1,7990,0.16
 192,"above 400, until 300",3,1,7965,0.23
-192,"above 350, until 300",4,1,7951,0.25
-192,"above 370, until 370",2,1,7965,0.21
-192,"above 400, until 300, all paid",3,1,7965,0.13
+192,"above 350, until 300",4,1,7951,0.26
+192,"above 370, until 370",2,1,7965,0.2
+192,"above 400, until 300, all paid",3,1,7965,0.11
 193,never,0,5,11167,0.0
 193,"above 400, until 300",15,5,10790,0.01
-193,"above 350, until 300",20,4,10666,0.06
+193,"above 350, until 300",20,4,10666,0.05
 193,"above 370, until 370",10,4,10882,0.01
 193,"above 400, until 300, all paid",15,5,10790,0.0
 194,never,0,14,13199,0.0
 194,"above 400, until 300",22,13,12266,0.14
-194,"above 350, until 300",33,11,11896,0.2
-194,"above 370, until 370",20,13,12312,0.11
+194,"above 350, until 300",33,11,11896,0.19
+194,"above 370, until 370",20,13,12312,0.12
 194,"above 400, until 300, all paid",22,13,12266,0.0
 195,never,0,6,11506,0.0
 195,"above 400, until 300",26,3,10911,0.0
 195,"above 350, until 300",38,1,10650,0.0
 195,"above 370, until 370",12,3,11193,0.0
 195,"above 400, until 300, all paid",26,3,10911,0.0
-196,never,0,10,12066,0.17
+196,never,0,10,12066,0.16
 196,"above 400, until 300",28,7,11304,0.42
 196,"above 350, until 300",39,5,11046,0.47
 196,"above 370, until 370",12,6,11694,0.3
@@ -987,7 +987,7 @@ future,rule,days closed,severe days,smog,in debt
 197,never,0,14,13565,0.0
 197,"above 400, until 300",34,11,12741,0.22
 197,"above 350, until 300",50,10,12408,0.48
-197,"above 370, until 370",21,12,12980,0.02
+197,"above 370, until 370",21,12,12980,0.01
 197,"above 400, until 300, all paid",34,11,12741,0.0
 198,never,0,1,9000,0.0
 198,"above 400, until 300",5,1,8992,0.0
@@ -999,30 +999,30 @@ future,rule,days closed,severe days,smog,in debt
 199,"above 350, until 300",29,3,9763,0.23
 199,"above 370, until 370",9,3,10009,0.0
 199,"above 400, until 300, all paid",22,3,9854,0.0
-200,never,0,7,10158,0.3
-200,"above 400, until 300",22,7,10115,0.43
-200,"above 350, until 300",22,7,10115,0.43
-200,"above 370, until 370",13,7,10130,0.36
-200,"above 400, until 300, all paid",22,7,10115,0.08
+200,never,0,7,10158,0.31
+200,"above 400, until 300",22,7,10115,0.42
+200,"above 350, until 300",22,7,10115,0.42
+200,"above 370, until 370",13,7,10130,0.35
+200,"above 400, until 300, all paid",22,7,10115,0.09
 201,never,0,5,9115,0.0
 201,"above 400, until 300",21,5,9072,0.08
 201,"above 350, until 300",24,5,9066,0.13
 201,"above 370, until 370",6,5,9100,0.0
 201,"above 400, until 300, all paid",21,5,9072,0.0
 202,never,0,2,8586,0.21
-202,"above 400, until 300",8,2,8379,0.34
+202,"above 400, until 300",8,2,8379,0.35
 202,"above 350, until 300",11,2,8300,0.4
-202,"above 370, until 370",3,2,8495,0.27
+202,"above 370, until 370",3,2,8495,0.26
 202,"above 400, until 300, all paid",8,2,8379,0.08
-203,never,0,5,9833,0.09
+203,never,0,5,9833,0.08
 203,"above 400, until 300",27,5,9750,0.36
 203,"above 350, until 300",33,4,9731,0.4
-203,"above 370, until 370",9,5,9803,0.14
+203,"above 370, until 370",9,5,9803,0.13
 203,"above 400, until 300, all paid",27,5,9750,0.0
-204,never,0,1,8256,0.18
-204,"above 400, until 300",3,1,8218,0.28
+204,never,0,1,8256,0.19
+204,"above 400, until 300",3,1,8218,0.26
 204,"above 350, until 300",20,1,8004,0.49
-204,"above 370, until 370",3,1,8200,0.27
+204,"above 370, until 370",3,1,8200,0.26
 204,"above 400, until 300, all paid",3,1,8218,0.16
 205,never,0,4,9687,0.0
 205,"above 400, until 300",12,3,9471,0.0
@@ -1031,12 +1031,12 @@ future,rule,days closed,severe days,smog,in debt
 205,"above 400, until 300, all paid",12,3,9471,0.0
 206,never,0,3,8840,0.27
 206,"above 400, until 300",9,3,8838,0.42
-206,"above 350, until 300",24,3,8832,0.53
-206,"above 370, until 370",10,3,8837,0.44
-206,"above 400, until 300, all paid",9,3,8838,0.25
+206,"above 350, until 300",24,3,8832,0.54
+206,"above 370, until 370",10,3,8837,0.45
+206,"above 400, until 300, all paid",9,3,8838,0.26
 207,never,0,15,13250,0.29
-207,"above 400, until 300",33,8,12520,0.37
-207,"above 350, until 300",49,6,12172,0.41
+207,"above 400, until 300",33,8,12520,0.35
+207,"above 350, until 300",49,6,12172,0.42
 207,"above 370, until 370",23,9,12681,0.36
 207,"above 400, until 300, all paid",33,8,12520,0.0
 208,never,0,4,10004,0.0
@@ -1046,7 +1046,7 @@ future,rule,days closed,severe days,smog,in debt
 208,"above 400, until 300, all paid",9,4,9896,0.0
 209,never,0,13,12371,0.02
 209,"above 400, until 300",31,9,11599,0.49
-209,"above 350, until 300",38,8,11440,0.58
+209,"above 350, until 300",38,8,11440,0.57
 209,"above 370, until 370",23,8,11732,0.44
 209,"above 400, until 300, all paid",31,9,11599,0.0
 210,never,0,1,9191,0.0
@@ -1056,15 +1056,15 @@ future,rule,days closed,severe days,smog,in debt
 210,"above 400, until 300, all paid",2,1,9175,0.0
 211,never,0,12,12508,0.0
 211,"above 400, until 300",29,10,11784,0.0
-211,"above 350, until 300",40,7,11528,0.1
+211,"above 350, until 300",40,7,11528,0.09
 211,"above 370, until 370",18,8,11963,0.0
 211,"above 400, until 300, all paid",29,10,11784,0.0
 212,never,0,4,9179,0.33
-212,"above 400, until 300",12,3,8989,0.41
-212,"above 350, until 300",22,3,8853,0.46
-212,"above 370, until 370",7,3,9057,0.37
-212,"above 400, until 300, all paid",12,3,8989,0.23
-213,never,0,6,10522,0.4
+212,"above 400, until 300",12,3,8989,0.4
+212,"above 350, until 300",22,3,8853,0.47
+212,"above 370, until 370",7,3,9057,0.38
+212,"above 400, until 300, all paid",12,3,8989,0.22
+213,never,0,6,10522,0.37
 213,"above 400, until 300",14,5,10426,0.61
 213,"above 350, until 300",25,5,10365,0.66
 213,"above 370, until 370",11,5,10433,0.59
@@ -1077,25 +1077,25 @@ future,rule,days closed,severe days,smog,in debt
 215,never,0,3,9762,0.27
 215,"above 400, until 300",10,3,9745,0.47
 215,"above 350, until 300",21,3,9727,0.59
-215,"above 370, until 370",12,3,9739,0.5
-215,"above 400, until 300, all paid",10,3,9745,0.22
+215,"above 370, until 370",12,3,9739,0.51
+215,"above 400, until 300, all paid",10,3,9745,0.21
 216,never,0,6,9445,0.0
 216,"above 400, until 300",11,4,9106,0.06
-216,"above 350, until 300",17,1,8857,0.16
+216,"above 350, until 300",17,1,8857,0.18
 216,"above 370, until 370",7,4,9180,0.01
 216,"above 400, until 300, all paid",11,4,9106,0.0
 217,never,0,3,8259,0.0
-217,"above 400, until 300",8,2,7948,0.02
-217,"above 350, until 300",11,2,7869,0.05
+217,"above 400, until 300",8,2,7948,0.03
+217,"above 350, until 300",11,2,7869,0.04
 217,"above 370, until 370",4,2,8087,0.01
 217,"above 400, until 300, all paid",8,2,7948,0.0
 218,never,0,0,9390,0.0
 218,"above 400, until 300",0,0,9390,0.0
-218,"above 350, until 300",25,0,9135,0.25
+218,"above 350, until 300",25,0,9135,0.27
 218,"above 370, until 370",6,0,9325,0.01
 218,"above 400, until 300, all paid",0,0,9390,0.0
 219,never,0,10,11286,0.0
-219,"above 400, until 300",18,8,10803,0.17
+219,"above 400, until 300",18,8,10803,0.18
 219,"above 350, until 300",23,8,10659,0.25
 219,"above 370, until 370",12,8,10897,0.11
 219,"above 400, until 300, all paid",18,8,10803,0.0
@@ -1106,13 +1106,13 @@ future,rule,days closed,severe days,smog,in debt
 220,"above 400, until 300, all paid",15,4,10305,0.0
 221,never,0,9,10030,0.0
 221,"above 400, until 300",29,9,9742,0.05
-221,"above 350, until 300",33,9,9708,0.06
+221,"above 350, until 300",33,9,9708,0.07
 221,"above 370, until 370",13,9,9875,0.01
 221,"above 400, until 300, all paid",29,9,9742,0.0
-222,never,0,4,8659,0.5
+222,never,0,4,8659,0.48
 222,"above 400, until 300",11,2,8347,0.57
 222,"above 350, until 300",20,0,8085,0.58
-222,"above 370, until 370",5,3,8492,0.53
+222,"above 370, until 370",5,3,8492,0.54
 222,"above 400, until 300, all paid",11,2,8347,0.33
 223,never,0,1,9273,0.0
 223,"above 400, until 300",4,1,9242,0.0
@@ -1125,8 +1125,8 @@ future,rule,days closed,severe days,smog,in debt
 224,"above 370, until 370",11,6,10043,0.0
 224,"above 400, until 300, all paid",14,6,10040,0.0
 225,never,0,10,11870,0.0
-225,"above 400, until 300",24,8,11155,0.05
-225,"above 350, until 300",33,5,10897,0.14
+225,"above 400, until 300",24,8,11155,0.06
+225,"above 350, until 300",33,5,10897,0.15
 225,"above 370, until 370",15,7,11342,0.01
 225,"above 400, until 300, all paid",24,8,11155,0.0
 226,never,0,10,11283,0.01
@@ -1139,19 +1139,19 @@ future,rule,days closed,severe days,smog,in debt
 227,"above 350, until 300",34,4,9923,0.0
 227,"above 370, until 370",10,4,10219,0.0
 227,"above 400, until 300, all paid",19,4,10082,0.0
-228,never,0,9,12401,0.15
+228,never,0,9,12401,0.14
 228,"above 400, until 300",17,5,11621,0.32
 228,"above 350, until 300",38,3,10888,0.45
-228,"above 370, until 370",16,6,11667,0.3
+228,"above 370, until 370",16,6,11667,0.31
 228,"above 400, until 300, all paid",17,5,11621,0.01
 229,never,0,22,14679,0.02
 229,"above 400, until 300",43,16,13517,0.52
 229,"above 350, until 300",47,15,13419,0.53
-229,"above 370, until 370",29,16,13785,0.48
+229,"above 370, until 370",29,16,13785,0.49
 229,"above 400, until 300, all paid",43,16,13517,0.0
 230,never,0,13,12535,0.0
 230,"above 400, until 300",21,9,11785,0.0
-230,"above 350, until 300",35,9,11499,0.06
+230,"above 350, until 300",35,9,11499,0.05
 230,"above 370, until 370",16,9,11933,0.0
 230,"above 400, until 300, all paid",21,9,11785,0.0
 231,never,0,5,8998,0.0
@@ -1166,7 +1166,7 @@ future,rule,days closed,severe days,smog,in debt
 232,"above 400, until 300, all paid",9,1,8794,0.05
 233,never,0,10,11627,0.0
 233,"above 400, until 300",24,7,10919,0.02
-233,"above 350, until 300",30,6,10728,0.05
+233,"above 350, until 300",30,6,10728,0.06
 233,"above 370, until 370",14,7,11117,0.0
 233,"above 400, until 300, all paid",24,7,10919,0.0
 234,never,0,0,8827,0.0
@@ -1174,25 +1174,25 @@ future,rule,days closed,severe days,smog,in debt
 234,"above 350, until 300",10,0,8711,0.0
 234,"above 370, until 370",3,0,8792,0.0
 234,"above 400, until 300, all paid",0,0,8827,0.0
-235,never,0,3,9466,0.53
+235,never,0,3,9466,0.54
 235,"above 400, until 300",15,3,9288,0.65
-235,"above 350, until 300",24,2,9187,0.7
+235,"above 350, until 300",24,2,9187,0.69
 235,"above 370, until 370",5,2,9394,0.56
 235,"above 400, until 300, all paid",15,3,9288,0.51
 236,never,0,12,12228,0.06
-236,"above 400, until 300",27,9,11559,0.38
+236,"above 400, until 300",27,9,11559,0.37
 236,"above 350, until 300",36,6,11268,0.44
-236,"above 370, until 370",18,9,11685,0.33
+236,"above 370, until 370",18,9,11685,0.32
 236,"above 400, until 300, all paid",27,9,11559,0.0
 237,never,0,8,11914,0.0
-237,"above 400, until 300",25,5,11241,0.25
+237,"above 400, until 300",25,5,11241,0.24
 237,"above 350, until 300",32,4,11065,0.4
 237,"above 370, until 370",13,7,11557,0.03
 237,"above 400, until 300, all paid",25,5,11241,0.0
 238,never,0,4,9843,0.0
-238,"above 400, until 300",14,3,9382,0.24
+238,"above 400, until 300",14,3,9382,0.23
 238,"above 350, until 300",21,2,9185,0.35
-238,"above 370, until 370",7,3,9613,0.06
+238,"above 370, until 370",7,3,9613,0.07
 238,"above 400, until 300, all paid",14,3,9382,0.0
 239,never,0,10,10336,0.0
 239,"above 400, until 300",21,9,10228,0.0
@@ -1200,8 +1200,8 @@ future,rule,days closed,severe days,smog,in debt
 239,"above 370, until 370",14,9,10256,0.0
 239,"above 400, until 300, all paid",21,9,10228,0.0
 240,never,0,9,11642,0.0
-240,"above 400, until 300",20,3,10868,0.04
-240,"above 350, until 300",26,3,10624,0.19
+240,"above 400, until 300",20,3,10868,0.06
+240,"above 350, until 300",26,3,10624,0.16
 240,"above 370, until 370",13,6,11155,0.0
 240,"above 400, until 300, all paid",20,3,10868,0.0
 241,never,0,5,11387,0.0
@@ -1215,28 +1215,28 @@ future,rule,days closed,severe days,smog,in debt
 242,"above 370, until 370",10,6,10040,0.0
 242,"above 400, until 300, all paid",11,6,10035,0.0
 243,never,0,12,12041,0.02
-243,"above 400, until 300",23,6,10992,0.45
+243,"above 400, until 300",23,6,10992,0.44
 243,"above 350, until 300",28,6,10820,0.5
 243,"above 370, until 370",14,7,11333,0.27
 243,"above 400, until 300, all paid",23,6,10992,0.0
 244,never,0,11,12002,0.0
 244,"above 400, until 300",23,7,11139,0.53
 244,"above 350, until 300",31,5,10799,0.62
-244,"above 370, until 370",15,9,11354,0.4
+244,"above 370, until 370",15,9,11354,0.39
 244,"above 400, until 300, all paid",23,7,11139,0.0
-245,never,0,8,10295,0.01
+245,never,0,8,10295,0.03
 245,"above 400, until 300",27,8,10160,0.26
-245,"above 350, until 300",36,8,10127,0.34
-245,"above 370, until 370",12,8,10228,0.1
+245,"above 350, until 300",36,8,10127,0.36
+245,"above 370, until 370",12,8,10228,0.09
 245,"above 400, until 300, all paid",27,8,10160,0.0
-246,never,0,5,10285,0.29
-246,"above 400, until 300",15,4,9767,0.33
-246,"above 350, until 300",26,3,9373,0.4
+246,never,0,5,10285,0.3
+246,"above 400, until 300",15,4,9767,0.35
+246,"above 350, until 300",26,3,9373,0.42
 246,"above 370, until 370",11,4,9803,0.3
-246,"above 400, until 300, all paid",15,4,9767,0.2
+246,"above 400, until 300, all paid",15,4,9767,0.19
 247,never,0,4,10213,0.0
-247,"above 400, until 300",16,3,9927,0.02
-247,"above 350, until 300",30,2,9674,0.11
+247,"above 400, until 300",16,3,9927,0.03
+247,"above 350, until 300",30,2,9674,0.12
 247,"above 370, until 370",10,2,9996,0.0
 247,"above 400, until 300, all paid",16,3,9927,0.0
 248,never,0,4,9044,0.0
@@ -1249,27 +1249,27 @@ future,rule,days closed,severe days,smog,in debt
 249,"above 350, until 300",21,1,8365,0.0
 249,"above 370, until 370",5,2,8497,0.0
 249,"above 400, until 300, all paid",12,2,8438,0.0
-250,never,0,5,9631,0.52
-250,"above 400, until 300",13,5,9419,0.59
+250,never,0,5,9631,0.53
+250,"above 400, until 300",13,5,9419,0.58
 250,"above 350, until 300",15,5,9395,0.58
-250,"above 370, until 370",8,5,9497,0.55
-250,"above 400, until 300, all paid",13,5,9419,0.49
-251,never,0,0,8720,0.01
-251,"above 400, until 300",0,0,8720,0.01
-251,"above 350, until 300",16,0,8524,0.2
+250,"above 370, until 370",8,5,9497,0.56
+250,"above 400, until 300, all paid",13,5,9419,0.5
+251,never,0,0,8720,0.02
+251,"above 400, until 300",0,0,8720,0.02
+251,"above 350, until 300",16,0,8524,0.18
 251,"above 370, until 370",4,0,8668,0.03
-251,"above 400, until 300, all paid",0,0,8720,0.01
+251,"above 400, until 300, all paid",0,0,8720,0.02
 252,never,0,8,12017,0.14
 252,"above 400, until 300",23,4,11268,0.42
 252,"above 350, until 300",36,3,10883,0.52
 252,"above 370, until 370",12,4,11550,0.36
 252,"above 400, until 300, all paid",23,4,11268,0.1
-253,never,0,9,12269,0.27
+253,never,0,9,12269,0.28
 253,"above 400, until 300",32,7,11644,0.5
-253,"above 350, until 300",44,6,11365,0.54
-253,"above 370, until 370",15,6,11929,0.42
+253,"above 350, until 300",44,6,11365,0.55
+253,"above 370, until 370",15,6,11929,0.41
 253,"above 400, until 300, all paid",32,7,11644,0.0
-254,never,0,4,9947,0.18
+254,never,0,4,9947,0.17
 254,"above 400, until 300",7,4,9847,0.39
 254,"above 350, until 300",22,4,9677,0.61
 254,"above 370, until 370",8,4,9838,0.42
@@ -1287,12 +1287,12 @@ future,rule,days closed,severe days,smog,in debt
 257,never,0,3,8804,0.03
 257,"above 400, until 300",5,3,8739,0.07
 257,"above 350, until 300",15,2,8622,0.35
-257,"above 370, until 370",6,2,8716,0.08
+257,"above 370, until 370",6,2,8716,0.09
 257,"above 400, until 300, all paid",5,3,8739,0.01
 258,never,0,7,10778,0.03
 258,"above 400, until 300",27,5,10097,0.63
 258,"above 350, until 300",36,3,9871,0.67
-258,"above 370, until 370",12,5,10439,0.33
+258,"above 370, until 370",12,5,10439,0.35
 258,"above 400, until 300, all paid",27,5,10097,0.0
 259,never,0,2,7970,0.0
 259,"above 400, until 300",6,1,7962,0.0
@@ -1301,26 +1301,26 @@ future,rule,days closed,severe days,smog,in debt
 259,"above 400, until 300, all paid",6,1,7962,0.0
 260,never,0,8,11298,0.0
 260,"above 400, until 300",11,8,11205,0.01
-260,"above 350, until 300",31,8,11053,0.16
+260,"above 350, until 300",31,8,11053,0.17
 260,"above 370, until 370",15,8,11166,0.01
 260,"above 400, until 300, all paid",11,8,11205,0.0
 261,never,0,2,10027,0.37
-261,"above 400, until 300",11,2,9839,0.39
+261,"above 400, until 300",11,2,9839,0.4
 261,"above 350, until 300",30,2,9544,0.47
-261,"above 370, until 370",7,2,9913,0.39
+261,"above 370, until 370",7,2,9913,0.38
 261,"above 400, until 300, all paid",11,2,9839,0.23
-262,never,0,7,10292,0.05
-262,"above 400, until 300",18,4,10080,0.48
-262,"above 350, until 300",24,4,10025,0.56
-262,"above 370, until 370",9,5,10178,0.24
+262,never,0,7,10292,0.06
+262,"above 400, until 300",18,4,10080,0.47
+262,"above 350, until 300",24,4,10025,0.55
+262,"above 370, until 370",9,5,10178,0.27
 262,"above 400, until 300, all paid",18,4,10080,0.0
 263,never,0,7,11909,0.0
-263,"above 400, until 300",23,7,11271,0.02
-263,"above 350, until 300",36,4,10869,0.31
+263,"above 400, until 300",23,7,11271,0.03
+263,"above 350, until 300",36,4,10869,0.32
 263,"above 370, until 370",12,7,11539,0.0
 263,"above 400, until 300, all paid",23,7,11271,0.0
 264,never,0,7,10751,0.01
-264,"above 400, until 300",23,6,10254,0.4
+264,"above 400, until 300",23,6,10254,0.41
 264,"above 350, until 300",33,4,10042,0.51
 264,"above 370, until 370",10,6,10502,0.11
 264,"above 400, until 300, all paid",23,6,10254,0.0
@@ -1330,20 +1330,20 @@ future,rule,days closed,severe days,smog,in debt
 265,"above 370, until 370",7,1,9199,0.0
 265,"above 400, until 300, all paid",6,1,9228,0.0
 266,never,0,3,9485,0.27
-266,"above 400, until 300",11,2,9020,0.48
-266,"above 350, until 300",15,2,8909,0.5
-266,"above 370, until 370",6,3,9222,0.37
+266,"above 400, until 300",11,2,9020,0.46
+266,"above 350, until 300",15,2,8909,0.51
+266,"above 370, until 370",6,3,9222,0.39
 266,"above 400, until 300, all paid",11,2,9020,0.2
 267,never,0,4,9443,0.0
 267,"above 400, until 300",7,4,9387,0.0
 267,"above 350, until 300",17,4,9325,0.02
 267,"above 370, until 370",8,4,9382,0.0
 267,"above 400, until 300, all paid",7,4,9387,0.0
-268,never,0,4,11810,0.08
-268,"above 400, until 300",30,3,10954,0.68
+268,never,0,4,11810,0.1
+268,"above 400, until 300",30,3,10954,0.67
 268,"above 350, until 300",36,0,10754,0.7
-268,"above 370, until 370",13,3,11407,0.59
-268,"above 400, until 300, all paid",30,3,10954,0.01
+268,"above 370, until 370",13,3,11407,0.58
+268,"above 400, until 300, all paid",30,3,10954,0.02
 269,never,0,4,9162,0.0
 269,"above 400, until 300",20,4,9133,0.0
 269,"above 350, until 300",21,4,9132,0.0
@@ -1355,10 +1355,10 @@ future,rule,days closed,severe days,smog,in debt
 270,"above 370, until 370",4,1,8313,0.0
 270,"above 400, until 300, all paid",3,1,8351,0.0
 271,never,0,3,10342,0.24
-271,"above 400, until 300",15,3,10097,0.39
-271,"above 350, until 300",29,2,9871,0.5
-271,"above 370, until 370",8,3,10195,0.33
-271,"above 400, until 300, all paid",15,3,10097,0.08
+271,"above 400, until 300",15,3,10097,0.4
+271,"above 350, until 300",29,2,9871,0.49
+271,"above 370, until 370",8,3,10195,0.34
+271,"above 400, until 300, all paid",15,3,10097,0.07
 272,never,0,3,9245,0.0
 272,"above 400, until 300",11,3,8868,0.0
 272,"above 350, until 300",16,1,8670,0.0
@@ -1366,16 +1366,16 @@ future,rule,days closed,severe days,smog,in debt
 272,"above 400, until 300, all paid",11,3,8868,0.0
 273,never,0,0,8405,0.0
 273,"above 400, until 300",0,0,8405,0.0
-273,"above 350, until 300",10,0,8340,0.07
-273,"above 370, until 370",4,0,8373,0.03
+273,"above 350, until 300",10,0,8340,0.06
+273,"above 370, until 370",4,0,8373,0.02
 273,"above 400, until 300, all paid",0,0,8405,0.0
 274,never,0,2,8310,0.0
 274,"above 400, until 300",3,2,8296,0.0
 274,"above 350, until 300",15,2,8254,0.11
 274,"above 370, until 370",3,2,8296,0.0
 274,"above 400, until 300, all paid",3,2,8296,0.0
-275,never,0,3,8413,0.0
-275,"above 400, until 300",4,1,8279,0.03
+275,never,0,3,8413,0.01
+275,"above 400, until 300",4,1,8279,0.04
 275,"above 350, until 300",10,1,8102,0.18
 275,"above 370, until 370",5,1,8247,0.06
 275,"above 400, until 300, all paid",4,1,8279,0.01
@@ -1385,10 +1385,10 @@ future,rule,days closed,severe days,smog,in debt
 276,"above 370, until 370",2,1,8800,0.0
 276,"above 400, until 300, all paid",1,1,8817,0.0
 277,never,0,2,7137,0.56
-277,"above 400, until 300",4,1,6986,0.6
+277,"above 400, until 300",4,1,6986,0.61
 277,"above 350, until 300",9,1,6802,0.61
-277,"above 370, until 370",3,1,7012,0.58
-277,"above 400, until 300, all paid",4,1,6986,0.53
+277,"above 370, until 370",3,1,7012,0.6
+277,"above 400, until 300, all paid",4,1,6986,0.52
 278,never,0,1,9437,0.0
 278,"above 400, until 300",7,1,9233,0.0
 278,"above 350, until 300",16,1,8975,0.0
@@ -1399,19 +1399,19 @@ future,rule,days closed,severe days,smog,in debt
 279,"above 350, until 300",14,1,8273,0.0
 279,"above 370, until 370",3,1,8415,0.0
 279,"above 400, until 300, all paid",3,1,8423,0.0
-280,never,0,5,9215,0.08
-280,"above 400, until 300",14,4,9055,0.29
-280,"above 350, until 300",23,2,8955,0.42
-280,"above 370, until 370",10,3,9084,0.2
+280,never,0,5,9215,0.07
+280,"above 400, until 300",14,4,9055,0.28
+280,"above 350, until 300",23,2,8955,0.4
+280,"above 370, until 370",10,3,9084,0.21
 280,"above 400, until 300, all paid",14,4,9055,0.02
 281,never,0,5,9534,0.02
-281,"above 400, until 300",21,5,9522,0.33
-281,"above 350, until 300",23,5,9521,0.36
-281,"above 370, until 370",9,5,9528,0.09
+281,"above 400, until 300",21,5,9522,0.35
+281,"above 350, until 300",23,5,9521,0.37
+281,"above 370, until 370",9,5,9528,0.1
 281,"above 400, until 300, all paid",21,5,9522,0.0
 282,never,0,5,11445,0.0
-282,"above 400, until 300",18,1,10987,0.0
-282,"above 350, until 300",38,0,10524,0.25
+282,"above 400, until 300",18,1,10987,0.01
+282,"above 350, until 300",38,0,10524,0.26
 282,"above 370, until 370",9,1,11198,0.0
 282,"above 400, until 300, all paid",18,1,10987,0.0
 283,never,0,12,13658,0.0
@@ -1427,16 +1427,16 @@ future,rule,days closed,severe days,smog,in debt
 285,never,0,5,11156,0.02
 285,"above 400, until 300",29,5,10581,0.52
 285,"above 350, until 300",31,5,10560,0.53
-285,"above 370, until 370",11,5,10889,0.21
+285,"above 370, until 370",11,5,10889,0.22
 285,"above 400, until 300, all paid",29,5,10581,0.0
-286,never,0,4,10759,0.38
+286,never,0,4,10759,0.39
 286,"above 400, until 300",30,3,10187,0.55
 286,"above 350, until 300",30,3,10187,0.55
 286,"above 370, until 370",10,3,10558,0.45
 286,"above 400, until 300, all paid",30,3,10187,0.11
 287,never,0,6,11160,0.0
 287,"above 400, until 300",18,2,10818,0.0
-287,"above 350, until 300",27,1,10618,0.02
+287,"above 350, until 300",27,1,10618,0.01
 287,"above 370, until 370",12,3,10893,0.0
 287,"above 400, until 300, all paid",18,2,10818,0.0
 288,never,0,7,10533,0.0
@@ -1444,47 +1444,47 @@ future,rule,days closed,severe days,smog,in debt
 288,"above 350, until 300",28,3,9467,0.03
 288,"above 370, until 370",13,5,10027,0.0
 288,"above 400, until 300, all paid",20,5,9817,0.0
-289,never,0,5,9411,0.21
+289,never,0,5,9411,0.19
 289,"above 400, until 300",6,3,9185,0.35
-289,"above 350, until 300",13,3,8976,0.39
-289,"above 370, until 370",7,3,9129,0.33
+289,"above 350, until 300",13,3,8976,0.4
+289,"above 370, until 370",7,3,9129,0.34
 289,"above 400, until 300, all paid",6,3,9185,0.17
 290,never,0,9,12240,0.0
-290,"above 400, until 300",33,5,11508,0.56
+290,"above 400, until 300",33,5,11508,0.57
 290,"above 350, until 300",43,5,11329,0.59
-290,"above 370, until 370",17,7,11850,0.26
+290,"above 370, until 370",17,7,11850,0.25
 290,"above 400, until 300, all paid",33,5,11508,0.0
 291,never,0,11,12335,0.0
-291,"above 400, until 300",24,8,11582,0.13
-291,"above 350, until 300",35,7,11287,0.33
-291,"above 370, until 370",14,9,11834,0.02
+291,"above 400, until 300",24,8,11582,0.14
+291,"above 350, until 300",35,7,11287,0.31
+291,"above 370, until 370",14,9,11834,0.01
 291,"above 400, until 300, all paid",24,8,11582,0.0
 292,never,0,1,8464,0.0
-292,"above 400, until 300",3,1,8394,0.0
+292,"above 400, until 300",3,1,8394,0.01
 292,"above 350, until 300",14,0,8153,0.02
 292,"above 370, until 370",4,1,8374,0.01
 292,"above 400, until 300, all paid",3,1,8394,0.0
 293,never,0,5,11264,0.04
-293,"above 400, until 300",30,3,10730,0.55
+293,"above 400, until 300",30,3,10730,0.56
 293,"above 350, until 300",37,2,10588,0.6
-293,"above 370, until 370",9,3,11070,0.22
+293,"above 370, until 370",9,3,11070,0.21
 293,"above 400, until 300, all paid",30,3,10730,0.0
 294,never,0,6,9401,0.0
-294,"above 400, until 300",19,5,9286,0.04
+294,"above 400, until 300",19,5,9286,0.05
 294,"above 350, until 300",21,5,9269,0.09
 294,"above 370, until 370",10,5,9329,0.0
 294,"above 400, until 300, all paid",19,5,9286,0.0
 295,never,0,3,8266,0.0
 295,"above 400, until 300",5,1,8119,0.0
-295,"above 350, until 300",9,1,8020,0.0
+295,"above 350, until 300",9,1,8020,0.01
 295,"above 370, until 370",3,1,8163,0.0
 295,"above 400, until 300, all paid",5,1,8119,0.0
 296,never,0,4,9038,0.0
 296,"above 400, until 300",14,3,8998,0.0
-296,"above 350, until 300",17,2,8990,0.0
+296,"above 350, until 300",17,2,8990,0.01
 296,"above 370, until 370",9,2,9012,0.0
 296,"above 400, until 300, all paid",14,3,8998,0.0
-297,never,0,14,12713,0.31
+297,never,0,14,12713,0.3
 297,"above 400, until 300",26,14,12109,0.66
 297,"above 350, until 300",33,12,11925,0.68
 297,"above 370, until 370",19,13,12168,0.65
@@ -1500,8 +1500,8 @@ future,rule,days closed,severe days,smog,in debt
 299,"above 370, until 370",14,6,10976,0.0
 299,"above 400, until 300, all paid",25,5,10816,0.0
 300,never,0,5,11558,0.0
-300,"above 400, until 300",20,4,11126,0.1
-300,"above 350, until 300",36,4,10791,0.29
+300,"above 400, until 300",20,4,11126,0.09
+300,"above 350, until 300",36,4,10791,0.28
 300,"above 370, until 370",11,5,11279,0.04
 300,"above 400, until 300, all paid",20,4,11126,0.0
 301,never,0,7,9494,0.0
@@ -1512,45 +1512,45 @@ future,rule,days closed,severe days,smog,in debt
 302,never,0,13,13568,0.43
 302,"above 400, until 300",38,8,11938,0.61
 302,"above 350, until 300",38,7,11856,0.61
-302,"above 370, until 370",19,9,12627,0.56
+302,"above 370, until 370",19,9,12627,0.57
 302,"above 400, until 300, all paid",38,8,11938,0.4
 303,never,0,5,9892,0.0
 303,"above 400, until 300",16,5,9872,0.03
-303,"above 350, until 300",31,5,9857,0.26
+303,"above 350, until 300",31,5,9857,0.24
 303,"above 370, until 370",7,5,9882,0.0
 303,"above 400, until 300, all paid",16,5,9872,0.0
 304,never,0,5,9130,0.0
-304,"above 400, until 300",18,5,9051,0.08
+304,"above 400, until 300",18,5,9051,0.07
 304,"above 350, until 300",27,4,9015,0.39
 304,"above 370, until 370",7,5,9089,0.0
 304,"above 400, until 300, all paid",18,5,9051,0.0
-305,never,0,5,9491,0.22
-305,"above 400, until 300",11,5,9428,0.43
+305,never,0,5,9491,0.21
+305,"above 400, until 300",11,5,9428,0.42
 305,"above 350, until 300",24,5,9350,0.58
-305,"above 370, until 370",10,5,9429,0.41
+305,"above 370, until 370",10,5,9429,0.4
 305,"above 400, until 300, all paid",11,5,9428,0.17
 306,never,0,3,9651,0.0
-306,"above 400, until 300",17,2,9374,0.08
+306,"above 400, until 300",17,2,9374,0.07
 306,"above 350, until 300",25,1,9224,0.23
 306,"above 370, until 370",11,1,9449,0.01
 306,"above 400, until 300, all paid",17,2,9374,0.0
-307,never,0,9,12011,0.04
+307,never,0,9,12011,0.05
 307,"above 400, until 300",19,8,11485,0.31
-307,"above 350, until 300",27,6,11265,0.43
-307,"above 370, until 370",13,8,11606,0.27
+307,"above 350, until 300",27,6,11265,0.42
+307,"above 370, until 370",13,8,11606,0.23
 307,"above 400, until 300, all paid",19,8,11485,0.0
 308,never,0,6,9966,0.0
 308,"above 400, until 300",15,5,9874,0.04
-308,"above 350, until 300",27,4,9785,0.27
+308,"above 350, until 300",27,4,9785,0.29
 308,"above 370, until 370",11,5,9888,0.01
 308,"above 400, until 300, all paid",15,5,9874,0.0
 309,never,0,4,9309,0.0
 309,"above 400, until 300",9,4,9285,0.0
-309,"above 350, until 300",22,4,9257,0.12
+309,"above 350, until 300",22,4,9257,0.11
 309,"above 370, until 370",9,4,9283,0.0
 309,"above 400, until 300, all paid",9,4,9285,0.0
-310,never,0,9,12504,0.11
-310,"above 400, until 300",30,6,11798,0.35
+310,never,0,9,12504,0.1
+310,"above 400, until 300",30,6,11798,0.34
 310,"above 350, until 300",39,6,11611,0.39
 310,"above 370, until 370",16,9,12084,0.23
 310,"above 400, until 300, all paid",30,6,11798,0.0
@@ -1560,76 +1560,76 @@ future,rule,days closed,severe days,smog,in debt
 311,"above 370, until 370",4,2,9544,0.0
 311,"above 400, until 300, all paid",5,2,9540,0.0
 312,never,0,16,14536,0.22
-312,"above 400, until 300",35,12,13484,0.45
+312,"above 400, until 300",35,12,13484,0.44
 312,"above 350, until 300",51,12,13100,0.53
 312,"above 370, until 370",26,12,13662,0.43
 312,"above 400, until 300, all paid",35,12,13484,0.0
-313,never,0,11,12178,0.28
+313,never,0,11,12178,0.29
 313,"above 400, until 300",33,7,11437,0.47
 313,"above 350, until 300",35,6,11389,0.47
-313,"above 370, until 370",15,8,11782,0.38
+313,"above 370, until 370",15,8,11782,0.4
 313,"above 400, until 300, all paid",33,7,11437,0.0
 314,never,0,9,9933,0.0
-314,"above 400, until 300",20,8,9765,0.24
+314,"above 400, until 300",20,8,9765,0.22
 314,"above 350, until 300",32,7,9678,0.46
 314,"above 370, until 370",15,8,9790,0.1
 314,"above 400, until 300, all paid",20,8,9765,0.0
 315,never,0,8,9774,0.0
-315,"above 400, until 300",14,6,9561,0.13
-315,"above 350, until 300",16,6,9518,0.13
-315,"above 370, until 370",9,6,9615,0.03
+315,"above 400, until 300",14,6,9561,0.12
+315,"above 350, until 300",16,6,9518,0.14
+315,"above 370, until 370",9,6,9615,0.04
 315,"above 400, until 300, all paid",14,6,9561,0.0
 316,never,0,2,8657,0.0
 316,"above 400, until 300",7,2,8651,0.01
-316,"above 350, until 300",17,2,8641,0.19
+316,"above 350, until 300",17,2,8641,0.18
 316,"above 370, until 370",7,2,8649,0.01
 316,"above 400, until 300, all paid",7,2,8651,0.0
-317,never,0,4,10618,0.24
+317,never,0,4,10618,0.23
 317,"above 400, until 300",14,3,10413,0.6
 317,"above 350, until 300",28,2,10159,0.7
-317,"above 370, until 370",8,3,10476,0.48
+317,"above 370, until 370",8,3,10476,0.5
 317,"above 400, until 300, all paid",14,3,10413,0.1
 318,never,0,10,11483,0.0
-318,"above 400, until 300",19,9,10904,0.21
-318,"above 350, until 300",25,7,10741,0.36
-318,"above 370, until 370",14,7,10999,0.07
+318,"above 400, until 300",19,9,10904,0.23
+318,"above 350, until 300",25,7,10741,0.38
+318,"above 370, until 370",14,7,10999,0.09
 318,"above 400, until 300, all paid",19,9,10904,0.0
 319,never,0,7,9054,0.0
-319,"above 400, until 300",9,6,8965,0.0
+319,"above 400, until 300",9,6,8965,0.01
 319,"above 350, until 300",14,6,8937,0.02
-319,"above 370, until 370",7,6,8984,0.0
+319,"above 370, until 370",7,6,8984,0.01
 319,"above 400, until 300, all paid",9,6,8965,0.0
-320,never,0,3,9466,0.07
-320,"above 400, until 300",13,2,9237,0.39
+320,never,0,3,9466,0.06
+320,"above 400, until 300",13,2,9237,0.37
 320,"above 350, until 300",18,2,9153,0.46
-320,"above 370, until 370",5,3,9371,0.19
-320,"above 400, until 300, all paid",13,2,9237,0.04
+320,"above 370, until 370",5,3,9371,0.2
+320,"above 400, until 300, all paid",13,2,9237,0.02
 321,never,0,2,8857,0.0
 321,"above 400, until 300",3,2,8825,0.0
 321,"above 350, until 300",16,1,8682,0.01
 321,"above 370, until 370",6,1,8784,0.0
 321,"above 400, until 300, all paid",3,2,8825,0.0
-322,never,0,16,12606,0.28
+322,never,0,16,12606,0.27
 322,"above 400, until 300",35,6,11366,0.62
 322,"above 350, until 300",41,4,11154,0.62
 322,"above 370, until 370",17,7,11921,0.55
 322,"above 400, until 300, all paid",35,6,11366,0.05
-323,never,0,15,13632,0.06
+323,never,0,15,13632,0.08
 323,"above 400, until 300",35,13,12408,0.5
 323,"above 350, until 300",42,12,12165,0.53
 323,"above 370, until 370",19,13,12776,0.35
 323,"above 400, until 300, all paid",35,13,12408,0.0
-324,never,0,7,11364,0.04
-324,"above 400, until 300",18,6,10946,0.48
+324,never,0,7,11364,0.05
+324,"above 400, until 300",18,6,10946,0.47
 324,"above 350, until 300",39,5,10557,0.66
-324,"above 370, until 370",10,6,11111,0.26
+324,"above 370, until 370",10,6,11111,0.25
 324,"above 400, until 300, all paid",18,6,10946,0.0
 325,never,0,8,10119,0.0
 325,"above 400, until 300",11,7,9822,0.0
 325,"above 350, until 300",18,7,9690,0.0
 325,"above 370, until 370",10,7,9818,0.0
 325,"above 400, until 300, all paid",11,7,9822,0.0
-326,never,0,14,10793,0.08
+326,never,0,14,10793,0.07
 326,"above 400, until 300",22,13,10681,0.6
 326,"above 350, until 300",28,12,10662,0.65
 326,"above 370, until 370",18,12,10698,0.58
@@ -1644,19 +1644,19 @@ future,rule,days closed,severe days,smog,in debt
 328,"above 350, until 300",31,6,10836,0.01
 328,"above 370, until 370",16,7,11205,0.0
 328,"above 400, until 300, all paid",18,8,11208,0.0
-329,never,0,3,8633,0.24
+329,never,0,3,8633,0.25
 329,"above 400, until 300",15,1,8206,0.45
 329,"above 350, until 300",22,1,8019,0.48
-329,"above 370, until 370",4,3,8501,0.33
-329,"above 400, until 300, all paid",15,1,8206,0.19
+329,"above 370, until 370",4,3,8501,0.34
+329,"above 400, until 300, all paid",15,1,8206,0.17
 330,never,0,16,12279,0.07
 330,"above 400, until 300",30,8,11053,0.44
 330,"above 350, until 300",34,6,10879,0.45
 330,"above 370, until 370",16,9,11536,0.35
 330,"above 400, until 300, all paid",30,8,11053,0.07
-331,never,0,15,13990,0.01
+331,never,0,15,13990,0.02
 331,"above 400, until 300",34,13,12750,0.29
-331,"above 350, until 300",45,10,12341,0.36
+331,"above 350, until 300",45,10,12341,0.37
 331,"above 370, until 370",18,13,13184,0.17
 331,"above 400, until 300, all paid",34,13,12750,0.0
 332,never,0,1,8159,0.18
@@ -1664,15 +1664,15 @@ future,rule,days closed,severe days,smog,in debt
 332,"above 350, until 300",12,0,8068,0.48
 332,"above 370, until 370",6,0,8104,0.4
 332,"above 400, until 300, all paid",5,1,8120,0.19
-333,never,0,7,11486,0.09
+333,never,0,7,11486,0.08
 333,"above 400, until 300",19,4,11129,0.48
 333,"above 350, until 300",33,3,10873,0.65
-333,"above 370, until 370",11,5,11255,0.37
+333,"above 370, until 370",11,5,11255,0.35
 333,"above 400, until 300, all paid",19,4,11129,0.01
-334,never,0,9,9200,0.0
-334,"above 400, until 300",12,8,8753,0.31
+334,never,0,9,9200,0.01
+334,"above 400, until 300",12,8,8753,0.32
 334,"above 350, until 300",16,8,8610,0.38
-334,"above 370, until 370",10,8,8763,0.3
+334,"above 370, until 370",10,8,8763,0.29
 334,"above 400, until 300, all paid",12,8,8753,0.0
 335,never,0,2,9267,0.0
 335,"above 400, until 300",11,2,9220,0.0
@@ -1685,18 +1685,18 @@ future,rule,days closed,severe days,smog,in debt
 336,"above 370, until 370",4,2,8460,0.01
 336,"above 400, until 300, all paid",2,2,8461,0.0
 337,never,0,5,9660,0.01
-337,"above 400, until 300",25,5,9483,0.35
-337,"above 350, until 300",28,4,9458,0.38
+337,"above 400, until 300",25,5,9483,0.36
+337,"above 350, until 300",28,4,9458,0.37
 337,"above 370, until 370",10,5,9586,0.1
 337,"above 400, until 300, all paid",25,5,9483,0.0
-338,never,0,2,8696,0.14
+338,never,0,2,8696,0.15
 338,"above 400, until 300",9,2,8666,0.24
-338,"above 350, until 300",25,2,8614,0.34
-338,"above 370, until 370",8,2,8665,0.25
+338,"above 350, until 300",25,2,8614,0.35
+338,"above 370, until 370",8,2,8665,0.23
 338,"above 400, until 300, all paid",9,2,8666,0.05
 339,never,0,1,8226,0.0
 339,"above 400, until 300",8,1,8188,0.0
-339,"above 350, until 300",16,0,8148,0.02
+339,"above 350, until 300",16,0,8148,0.01
 339,"above 370, until 370",3,1,8211,0.0
 339,"above 400, until 300, all paid",8,1,8188,0.0
 340,never,0,2,9444,0.0
@@ -1708,54 +1708,54 @@ future,rule,days closed,severe days,smog,in debt
 341,"above 400, until 300",30,9,11328,0.47
 341,"above 350, until 300",41,8,11074,0.49
 341,"above 370, until 370",17,9,11578,0.39
-341,"above 400, until 300, all paid",30,9,11328,0.09
+341,"above 400, until 300, all paid",30,9,11328,0.08
 342,never,0,5,10848,0.0
-342,"above 400, until 300",36,5,10689,0.28
-342,"above 350, until 300",39,5,10671,0.31
-342,"above 370, until 370",14,5,10769,0.04
+342,"above 400, until 300",36,5,10689,0.25
+342,"above 350, until 300",39,5,10671,0.3
+342,"above 370, until 370",14,5,10769,0.03
 342,"above 400, until 300, all paid",36,5,10689,0.0
 343,never,0,7,10562,0.4
-343,"above 400, until 300",15,6,10437,0.52
-343,"above 350, until 300",24,5,10369,0.57
-343,"above 370, until 370",15,5,10433,0.53
-343,"above 400, until 300, all paid",15,6,10437,0.22
+343,"above 400, until 300",15,6,10437,0.53
+343,"above 350, until 300",24,5,10369,0.58
+343,"above 370, until 370",15,5,10433,0.52
+343,"above 400, until 300, all paid",15,6,10437,0.23
 344,never,0,1,9975,0.0
 344,"above 400, until 300",21,1,9684,0.01
 344,"above 350, until 300",25,1,9636,0.01
 344,"above 370, until 370",5,1,9902,0.0
 344,"above 400, until 300, all paid",21,1,9684,0.0
-345,never,0,4,10610,0.13
+345,never,0,4,10610,0.12
 345,"above 400, until 300",12,3,10237,0.5
-345,"above 350, until 300",32,2,9654,0.72
-345,"above 370, until 370",8,4,10333,0.42
+345,"above 350, until 300",32,2,9654,0.71
+345,"above 370, until 370",8,4,10333,0.44
 345,"above 400, until 300, all paid",12,3,10237,0.06
 346,never,0,4,11061,0.07
 346,"above 400, until 300",17,4,10699,0.33
 346,"above 350, until 300",34,3,10317,0.46
-346,"above 370, until 370",10,4,10796,0.21
+346,"above 370, until 370",10,4,10796,0.23
 346,"above 400, until 300, all paid",17,4,10699,0.0
 347,never,0,0,8546,0.11
 347,"above 400, until 300",0,0,8546,0.11
 347,"above 350, until 300",12,0,8424,0.3
 347,"above 370, until 370",0,0,8546,0.11
 347,"above 400, until 300, all paid",0,0,8546,0.11
-348,never,0,9,10347,0.0
+348,never,0,9,10347,0.01
 348,"above 400, until 300",13,6,9758,0.29
 348,"above 350, until 300",23,5,9420,0.52
 348,"above 370, until 370",11,6,9814,0.22
 348,"above 400, until 300, all paid",13,6,9758,0.0
-349,never,0,1,9257,0.07
-349,"above 400, until 300",2,1,9238,0.1
-349,"above 350, until 300",24,1,8942,0.44
-349,"above 370, until 370",4,1,9210,0.15
-349,"above 400, until 300, all paid",2,1,9238,0.06
+349,never,0,1,9257,0.06
+349,"above 400, until 300",2,1,9238,0.11
+349,"above 350, until 300",24,1,8942,0.46
+349,"above 370, until 370",4,1,9210,0.14
+349,"above 400, until 300, all paid",2,1,9238,0.05
 350,never,0,0,9040,0.0
 350,"above 400, until 300",0,0,9040,0.0
 350,"above 350, until 300",15,0,8550,0.0
 350,"above 370, until 370",4,0,8909,0.0
 350,"above 400, until 300, all paid",0,0,9040,0.0
 351,never,0,15,13437,0.01
-351,"above 400, until 300",24,11,12488,0.1
+351,"above 400, until 300",24,11,12488,0.11
 351,"above 350, until 300",33,10,12170,0.16
 351,"above 370, until 370",19,10,12648,0.08
 351,"above 400, until 300, all paid",24,11,12488,0.0
@@ -1764,31 +1764,31 @@ future,rule,days closed,severe days,smog,in debt
 352,"above 350, until 300",18,0,9159,0.12
 352,"above 370, until 370",5,2,9596,0.0
 352,"above 400, until 300, all paid",5,1,9585,0.0
-353,never,0,4,9542,0.28
+353,never,0,4,9542,0.27
 353,"above 400, until 300",11,4,9511,0.47
 353,"above 350, until 300",18,4,9492,0.51
 353,"above 370, until 370",6,4,9523,0.38
-353,"above 400, until 300, all paid",11,4,9511,0.2
+353,"above 400, until 300, all paid",11,4,9511,0.21
 354,never,0,5,10049,0.0
 354,"above 400, until 300",15,4,9935,0.0
 354,"above 350, until 300",33,4,9770,0.0
 354,"above 370, until 370",15,4,9901,0.0
 354,"above 400, until 300, all paid",15,4,9935,0.0
-355,never,0,4,9762,0.51
-355,"above 400, until 300",22,4,9640,0.66
+355,never,0,4,9762,0.52
+355,"above 400, until 300",22,4,9640,0.67
 355,"above 350, until 300",33,4,9595,0.68
 355,"above 370, until 370",7,4,9721,0.54
-355,"above 400, until 300, all paid",22,4,9640,0.24
+355,"above 400, until 300, all paid",22,4,9640,0.22
 356,never,0,12,12615,0.01
-356,"above 400, until 300",23,6,12037,0.2
+356,"above 400, until 300",23,6,12037,0.19
 356,"above 350, until 300",45,3,11504,0.46
-356,"above 370, until 370",17,7,12134,0.12
+356,"above 370, until 370",17,7,12134,0.11
 356,"above 400, until 300, all paid",23,6,12037,0.0
-357,never,0,0,8578,0.32
-357,"above 400, until 300",0,0,8578,0.32
-357,"above 350, until 300",22,0,8456,0.58
+357,never,0,0,8578,0.33
+357,"above 400, until 300",0,0,8578,0.33
+357,"above 350, until 300",22,0,8456,0.57
 357,"above 370, until 370",4,0,8546,0.4
-357,"above 400, until 300, all paid",0,0,8578,0.32
+357,"above 400, until 300, all paid",0,0,8578,0.33
 358,never,0,0,7561,0.0
 358,"above 400, until 300",0,0,7561,0.0
 358,"above 350, until 300",8,0,7361,0.0
@@ -1806,11 +1806,11 @@ future,rule,days closed,severe days,smog,in debt
 360,"above 400, until 300, all paid",15,3,9720,0.0
 361,never,0,13,12534,0.0
 361,"above 400, until 300",30,6,11292,0.4
-361,"above 350, until 300",35,5,11125,0.43
-361,"above 370, until 370",15,7,11898,0.22
+361,"above 350, until 300",35,5,11125,0.42
+361,"above 370, until 370",15,7,11898,0.2
 361,"above 400, until 300, all paid",30,6,11292,0.0
 362,never,0,10,11113,0.01
-362,"above 400, until 300",17,7,10530,0.16
+362,"above 400, until 300",17,7,10530,0.15
 362,"above 350, until 300",24,7,10316,0.25
 362,"above 370, until 370",12,8,10679,0.08
 362,"above 400, until 300, all paid",17,7,10530,0.0
@@ -1818,22 +1818,22 @@ future,rule,days closed,severe days,smog,in debt
 363,"above 400, until 300",12,4,9385,0.37
 363,"above 350, until 300",15,4,9268,0.4
 363,"above 370, until 370",6,5,9573,0.27
-363,"above 400, until 300, all paid",12,4,9385,0.21
+363,"above 400, until 300, all paid",12,4,9385,0.22
 364,never,0,15,12120,0.57
 364,"above 400, until 300",27,9,11025,0.69
 364,"above 350, until 300",30,9,10893,0.71
 364,"above 370, until 370",20,12,11268,0.68
 364,"above 400, until 300, all paid",27,9,11025,0.55
-365,never,0,5,11646,0.32
+365,never,0,5,11646,0.31
 365,"above 400, until 300",25,3,10970,0.51
 365,"above 350, until 300",32,2,10783,0.52
 365,"above 370, until 370",11,3,11318,0.4
 365,"above 400, until 300, all paid",25,3,10970,0.09
-366,never,0,2,8057,0.05
-366,"above 400, until 300",3,2,8049,0.1
+366,never,0,2,8057,0.07
+366,"above 400, until 300",3,2,8049,0.11
 366,"above 350, until 300",17,2,8015,0.44
-366,"above 370, until 370",6,2,8040,0.15
-366,"above 400, until 300, all paid",3,2,8049,0.04
+366,"above 370, until 370",6,2,8040,0.16
+366,"above 400, until 300, all paid",3,2,8049,0.05
 367,never,0,6,9322,0.0
 367,"above 400, until 300",24,6,9293,0.0
 367,"above 350, until 300",26,6,9290,0.0
@@ -1841,55 +1841,55 @@ future,rule,days closed,severe days,smog,in debt
 367,"above 400, until 300, all paid",24,6,9293,0.0
 368,never,0,7,10534,0.0
 368,"above 400, until 300",15,4,10020,0.01
-368,"above 350, until 300",25,2,9663,0.33
+368,"above 350, until 300",25,2,9663,0.35
 368,"above 370, until 370",8,4,10220,0.0
 368,"above 400, until 300, all paid",15,4,10020,0.0
 369,never,0,1,8421,0.36
 369,"above 400, until 300",5,1,8293,0.44
 369,"above 350, until 300",8,0,8193,0.48
-369,"above 370, until 370",3,1,8322,0.41
+369,"above 370, until 370",3,1,8322,0.42
 369,"above 400, until 300, all paid",5,1,8293,0.38
-370,never,0,0,8494,0.05
-370,"above 400, until 300",0,0,8494,0.05
-370,"above 350, until 300",16,0,8427,0.12
-370,"above 370, until 370",6,0,8467,0.07
-370,"above 400, until 300, all paid",0,0,8494,0.05
+370,never,0,0,8494,0.04
+370,"above 400, until 300",0,0,8494,0.04
+370,"above 350, until 300",16,0,8427,0.11
+370,"above 370, until 370",6,0,8467,0.06
+370,"above 400, until 300, all paid",0,0,8494,0.04
 371,never,0,8,11163,0.0
-371,"above 400, until 300",26,7,10813,0.31
-371,"above 350, until 300",32,7,10765,0.44
+371,"above 400, until 300",26,7,10813,0.29
+371,"above 350, until 300",32,7,10765,0.42
 371,"above 370, until 370",13,8,10978,0.0
 371,"above 400, until 300, all paid",26,7,10813,0.0
 372,never,0,2,8567,0.0
-372,"above 400, until 300",12,2,8516,0.02
+372,"above 400, until 300",12,2,8516,0.01
 372,"above 350, until 300",18,2,8494,0.02
-372,"above 370, until 370",9,2,8528,0.01
+372,"above 370, until 370",9,2,8528,0.0
 372,"above 400, until 300, all paid",12,2,8516,0.0
 373,never,0,8,10179,0.11
 373,"above 400, until 300",21,8,10148,0.34
-373,"above 350, until 300",28,7,10137,0.38
+373,"above 350, until 300",28,7,10137,0.37
 373,"above 370, until 370",15,7,10153,0.29
-373,"above 400, until 300, all paid",21,8,10148,0.03
+373,"above 400, until 300, all paid",21,8,10148,0.02
 374,never,0,6,10725,0.0
 374,"above 400, until 300",16,5,10517,0.0
 374,"above 350, until 300",37,4,10258,0.0
 374,"above 370, until 370",10,6,10564,0.0
 374,"above 400, until 300, all paid",16,5,10517,0.0
-375,never,0,1,8751,0.03
-375,"above 400, until 300",8,1,8692,0.07
-375,"above 350, until 300",22,1,8576,0.14
+375,never,0,1,8751,0.04
+375,"above 400, until 300",8,1,8692,0.08
+375,"above 350, until 300",22,1,8576,0.15
 375,"above 370, until 370",5,1,8705,0.04
 375,"above 400, until 300, all paid",8,1,8692,0.01
-376,never,0,4,9454,0.27
-376,"above 400, until 300",13,2,9147,0.43
+376,never,0,4,9454,0.3
+376,"above 400, until 300",13,2,9147,0.42
 376,"above 350, until 300",24,1,8904,0.5
 376,"above 370, until 370",10,2,9195,0.39
-376,"above 400, until 300, all paid",13,2,9147,0.1
-377,never,0,6,9672,0.04
-377,"above 400, until 300",13,4,9532,0.19
-377,"above 350, until 300",29,3,9402,0.36
+376,"above 400, until 300, all paid",13,2,9147,0.09
+377,never,0,6,9672,0.03
+377,"above 400, until 300",13,4,9532,0.18
+377,"above 350, until 300",29,3,9402,0.34
 377,"above 370, until 370",13,4,9529,0.19
 377,"above 400, until 300, all paid",13,4,9532,0.01
-378,never,0,7,10364,0.24
+378,never,0,7,10364,0.22
 378,"above 400, until 300",23,7,10345,0.46
 378,"above 350, until 300",34,7,10337,0.47
 378,"above 370, until 370",13,7,10351,0.38
@@ -1904,11 +1904,11 @@ future,rule,days closed,severe days,smog,in debt
 380,"above 350, until 300",18,2,8621,0.02
 380,"above 370, until 370",5,2,8970,0.01
 380,"above 400, until 300, all paid",5,2,8993,0.0
-381,never,0,3,10035,0.4
-381,"above 400, until 300",11,3,9828,0.53
+381,never,0,3,10035,0.41
+381,"above 400, until 300",11,3,9828,0.52
 381,"above 350, until 300",28,3,9566,0.65
-381,"above 370, until 370",5,3,9921,0.46
-381,"above 400, until 300, all paid",11,3,9828,0.17
+381,"above 370, until 370",5,3,9921,0.48
+381,"above 400, until 300, all paid",11,3,9828,0.16
 382,never,0,0,8913,0.04
 382,"above 400, until 300",0,0,8913,0.04
 382,"above 350, until 300",22,0,8869,0.61
@@ -1916,18 +1916,18 @@ future,rule,days closed,severe days,smog,in debt
 382,"above 400, until 300, all paid",0,0,8913,0.04
 383,never,0,8,11520,0.0
 383,"above 400, until 300",21,8,11058,0.05
-383,"above 350, until 300",31,7,10869,0.14
+383,"above 350, until 300",31,7,10869,0.12
 383,"above 370, until 370",9,8,11298,0.01
 383,"above 400, until 300, all paid",21,8,11058,0.0
 384,never,0,9,11289,0.0
 384,"above 400, until 300",14,7,10931,0.0
-384,"above 350, until 300",31,6,10514,0.09
+384,"above 350, until 300",31,6,10514,0.11
 384,"above 370, until 370",15,7,10891,0.01
 384,"above 400, until 300, all paid",14,7,10931,0.0
 385,never,0,6,9578,0.0
 385,"above 400, until 300",12,2,9135,0.04
-385,"above 350, until 300",17,2,8951,0.07
-385,"above 370, until 370",9,2,9222,0.01
+385,"above 350, until 300",17,2,8951,0.06
+385,"above 370, until 370",9,2,9222,0.0
 385,"above 400, until 300, all paid",12,2,9135,0.0
 386,never,0,8,11569,0.0
 386,"above 400, until 300",11,6,11226,0.0
@@ -1935,7 +1935,7 @@ future,rule,days closed,severe days,smog,in debt
 386,"above 370, until 370",11,6,11228,0.0
 386,"above 400, until 300, all paid",11,6,11226,0.0
 387,never,0,9,10748,0.26
-387,"above 400, until 300",28,7,10227,0.49
+387,"above 400, until 300",28,7,10227,0.5
 387,"above 350, until 300",33,5,10146,0.52
 387,"above 370, until 370",12,8,10494,0.39
 387,"above 400, until 300, all paid",28,7,10227,0.14
@@ -1944,19 +1944,19 @@ future,rule,days closed,severe days,smog,in debt
 388,"above 350, until 300",26,0,9136,0.0
 388,"above 370, until 370",5,2,9691,0.0
 388,"above 400, until 300, all paid",12,2,9543,0.0
-389,never,0,11,11708,0.04
-389,"above 400, until 300",29,9,10946,0.52
-389,"above 350, until 300",35,8,10770,0.54
-389,"above 370, until 370",12,11,11338,0.3
+389,never,0,11,11708,0.05
+389,"above 400, until 300",29,9,10946,0.51
+389,"above 350, until 300",35,8,10770,0.52
+389,"above 370, until 370",12,11,11338,0.31
 389,"above 400, until 300, all paid",29,9,10946,0.0
 390,never,0,11,12577,0.0
 390,"above 400, until 300",45,10,11470,0.07
 390,"above 350, until 300",45,10,11470,0.07
 390,"above 370, until 370",19,10,12024,0.0
 390,"above 400, until 300, all paid",45,10,11470,0.0
-391,never,0,8,10765,0.11
-391,"above 400, until 300",22,6,10270,0.21
-391,"above 350, until 300",24,6,10238,0.21
+391,never,0,8,10765,0.12
+391,"above 400, until 300",22,6,10270,0.22
+391,"above 350, until 300",24,6,10238,0.22
 391,"above 370, until 370",12,6,10452,0.18
 391,"above 400, until 300, all paid",22,6,10270,0.0
 392,never,0,1,9605,0.0
@@ -1966,36 +1966,36 @@ future,rule,days closed,severe days,smog,in debt
 392,"above 400, until 300, all paid",3,1,9552,0.0
 393,never,0,1,9164,0.0
 393,"above 400, until 300",5,1,9113,0.0
-393,"above 350, until 300",24,1,8852,0.01
+393,"above 350, until 300",24,1,8852,0.0
 393,"above 370, until 370",4,1,9113,0.0
 393,"above 400, until 300, all paid",5,1,9113,0.0
-394,never,0,5,8746,0.42
+394,never,0,5,8746,0.41
 394,"above 400, until 300",7,4,8388,0.44
 394,"above 350, until 300",14,3,8164,0.46
-394,"above 370, until 370",5,5,8503,0.44
+394,"above 370, until 370",5,5,8503,0.43
 394,"above 400, until 300, all paid",7,4,8388,0.38
 395,never,0,7,10715,0.0
 395,"above 400, until 300",29,5,10305,0.0
 395,"above 350, until 300",39,5,10152,0.0
 395,"above 370, until 370",15,6,10457,0.0
 395,"above 400, until 300, all paid",29,5,10305,0.0
-396,never,0,6,9415,0.33
+396,never,0,6,9415,0.32
 396,"above 400, until 300",13,6,9388,0.45
 396,"above 350, until 300",22,6,9372,0.49
-396,"above 370, until 370",8,6,9397,0.39
+396,"above 370, until 370",8,6,9397,0.4
 396,"above 400, until 300, all paid",13,6,9388,0.14
 397,never,0,5,9673,0.0
 397,"above 400, until 300",22,5,9580,0.0
 397,"above 350, until 300",28,4,9550,0.01
 397,"above 370, until 370",10,5,9624,0.0
 397,"above 400, until 300, all paid",22,5,9580,0.0
-398,never,0,1,8744,0.0
-398,"above 400, until 300",3,1,8650,0.04
-398,"above 350, until 300",10,1,8479,0.14
-398,"above 370, until 370",2,1,8680,0.03
-398,"above 400, until 300, all paid",3,1,8650,0.0
-399,never,0,2,9414,0.3
+398,never,0,1,8744,0.01
+398,"above 400, until 300",3,1,8650,0.03
+398,"above 350, until 300",10,1,8479,0.17
+398,"above 370, until 370",2,1,8680,0.02
+398,"above 400, until 300, all paid",3,1,8650,0.01
+399,never,0,2,9414,0.29
 399,"above 400, until 300",15,2,9398,0.43
 399,"above 350, until 300",28,2,9381,0.46
 399,"above 370, until 370",4,2,9408,0.35
-399,"above 400, until 300, all paid",15,2,9398,0.08
+399,"above 400, until 300, all paid",15,2,9398,0.07

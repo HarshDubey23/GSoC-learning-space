@@ -85,7 +85,7 @@ def main():
     errors = {True: [], False: []}
     for day in test:
         expected = fitted[0] * smog(day - timedelta(days=1)) + weather[day]
-        ban = any(first <= day < last for first, last in REAL_BANS)
+        ban = any(first < day <= last for first, last in REAL_BANS)
         errors[ban].append(smog(day) - expected)
     for ban, part in errors.items():
         print(f"ban {ban}: {np.exp(np.mean(part)) - 1:+.1%} PM2.5 against the weather")

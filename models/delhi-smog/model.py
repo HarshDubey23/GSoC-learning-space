@@ -17,8 +17,8 @@ with open(Path(__file__).parent / "days.csv", encoding="utf8") as file:
         if row["weather"]:
             WEATHER[date.fromisoformat(row["date"])] = float(row["weather"])
 
-# The days that Stage III was in force in the winter of 2025-26. The last day is the one on
-# which it was lifted.
+# When Stage III started and was lifted in the winter of 2025-26. The AQI of a day is about the 24
+# hours until 4 pm. So the first day mostly had no ban, and the last day, until the evening, had.
 REAL_BANS = [
     (date(2025, 11, 11), date(2025, 11, 26)),
     (date(2025, 12, 13), date(2026, 1, 2)),
@@ -126,7 +126,7 @@ class Delhi(Model):
         if self.today <= self.follow_until:
             self.aqi = DAYS[self.today]
             self.smog = log_pm25(self.aqi)
-            self.ban = any(first <= self.today < last for first, last in self.real_bans)
+            self.ban = any(first < self.today <= last for first, last in self.real_bans)
         else:
             # The city decides in the evening, with the AQI of that day
             self.ban = self.aqi > (self.stop_at if self.ban else self.start_above)
