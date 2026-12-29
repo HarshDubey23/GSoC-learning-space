@@ -1,0 +1,3121 @@
+case,rule,future,days closed,severe days,in debt
+effect 0%,no ban,0,0,14,0.34
+effect 0%,"above 400, until 400",0,14,14,0.62
+effect 0%,"above 400, until 350",0,22,14,0.6666666666666666
+effect 0%,"above 400, until 300",0,28,14,0.6966666666666667
+effect 0%,"above 350, until 300",0,31,14,0.7033333333333334
+effect 0%,"above 400, until 300, all paid",0,28,14,0.18333333333333332
+effect 0%,no ban,1,0,1,0.31333333333333335
+effect 0%,"above 400, until 400",1,1,1,0.36
+effect 0%,"above 400, until 350",1,2,1,0.4
+effect 0%,"above 400, until 300",1,2,1,0.4
+effect 0%,"above 350, until 300",1,9,1,0.59
+effect 0%,"above 400, until 300, all paid",1,2,1,0.2866666666666667
+effect 0%,no ban,2,0,13,0.3566666666666667
+effect 0%,"above 400, until 400",2,13,13,0.6233333333333333
+effect 0%,"above 400, until 350",2,16,13,0.6533333333333333
+effect 0%,"above 400, until 300",2,21,13,0.6766666666666666
+effect 0%,"above 350, until 300",2,24,13,0.68
+effect 0%,"above 400, until 300, all paid",2,21,13,0.21666666666666667
+effect 0%,no ban,3,0,7,0.3233333333333333
+effect 0%,"above 400, until 400",3,7,7,0.5466666666666666
+effect 0%,"above 400, until 350",3,11,7,0.6
+effect 0%,"above 400, until 300",3,18,7,0.6533333333333333
+effect 0%,"above 350, until 300",3,28,7,0.7
+effect 0%,"above 400, until 300, all paid",3,18,7,0.22
+effect 0%,no ban,4,0,4,0.37
+effect 0%,"above 400, until 400",4,4,4,0.4766666666666667
+effect 0%,"above 400, until 350",4,7,4,0.5233333333333333
+effect 0%,"above 400, until 300",4,12,4,0.6233333333333333
+effect 0%,"above 350, until 300",4,37,4,0.7166666666666667
+effect 0%,"above 400, until 300, all paid",4,12,4,0.2966666666666667
+effect 0%,no ban,5,0,10,0.37333333333333335
+effect 0%,"above 400, until 400",5,10,10,0.62
+effect 0%,"above 400, until 350",5,17,10,0.6466666666666666
+effect 0%,"above 400, until 300",5,36,10,0.7233333333333334
+effect 0%,"above 350, until 300",5,43,10,0.73
+effect 0%,"above 400, until 300, all paid",5,36,10,0.13333333333333333
+effect 0%,no ban,6,0,0,0.3233333333333333
+effect 0%,"above 400, until 400",6,0,0,0.3233333333333333
+effect 0%,"above 400, until 350",6,0,0,0.3233333333333333
+effect 0%,"above 400, until 300",6,0,0,0.3233333333333333
+effect 0%,"above 350, until 300",6,18,0,0.6566666666666666
+effect 0%,"above 400, until 300, all paid",6,0,0,0.3233333333333333
+effect 0%,no ban,7,0,3,0.3433333333333333
+effect 0%,"above 400, until 400",7,3,3,0.45666666666666667
+effect 0%,"above 400, until 350",7,5,3,0.49666666666666665
+effect 0%,"above 400, until 300",7,7,3,0.5266666666666666
+effect 0%,"above 350, until 300",7,20,3,0.67
+effect 0%,"above 400, until 300, all paid",7,7,3,0.29
+effect 0%,no ban,8,0,5,0.31666666666666665
+effect 0%,"above 400, until 400",8,5,5,0.51
+effect 0%,"above 400, until 350",8,8,5,0.5833333333333334
+effect 0%,"above 400, until 300",8,16,5,0.6466666666666666
+effect 0%,"above 350, until 300",8,21,5,0.68
+effect 0%,"above 400, until 300, all paid",8,16,5,0.24333333333333335
+effect 0%,no ban,9,0,6,0.32
+effect 0%,"above 400, until 400",9,6,6,0.54
+effect 0%,"above 400, until 350",9,10,6,0.61
+effect 0%,"above 400, until 300",9,18,6,0.65
+effect 0%,"above 350, until 300",9,29,6,0.6966666666666667
+effect 0%,"above 400, until 300, all paid",9,18,6,0.20666666666666667
+effect 0%,no ban,10,0,4,0.32
+effect 0%,"above 400, until 400",10,4,4,0.4666666666666667
+effect 0%,"above 400, until 350",10,11,4,0.5866666666666667
+effect 0%,"above 400, until 300",10,17,4,0.62
+effect 0%,"above 350, until 300",10,33,4,0.6866666666666666
+effect 0%,"above 400, until 300, all paid",10,17,4,0.21
+effect 0%,no ban,11,0,4,0.33666666666666667
+effect 0%,"above 400, until 400",11,4,4,0.46
+effect 0%,"above 400, until 350",11,14,4,0.6066666666666667
+effect 0%,"above 400, until 300",11,23,4,0.64
+effect 0%,"above 350, until 300",11,27,4,0.65
+effect 0%,"above 400, until 300, all paid",11,23,4,0.18666666666666668
+effect 0%,no ban,12,0,2,0.33
+effect 0%,"above 400, until 400",12,2,2,0.4066666666666667
+effect 0%,"above 400, until 350",12,6,2,0.5066666666666667
+effect 0%,"above 400, until 300",12,8,2,0.5366666666666666
+effect 0%,"above 350, until 300",12,26,2,0.6633333333333333
+effect 0%,"above 400, until 300, all paid",12,8,2,0.2866666666666667
+effect 0%,no ban,13,0,2,0.3433333333333333
+effect 0%,"above 400, until 400",13,2,2,0.3933333333333333
+effect 0%,"above 400, until 350",13,7,2,0.5533333333333333
+effect 0%,"above 400, until 300",13,11,2,0.58
+effect 0%,"above 350, until 300",13,12,2,0.5866666666666667
+effect 0%,"above 400, until 300, all paid",13,11,2,0.27666666666666667
+effect 0%,no ban,14,0,6,0.3333333333333333
+effect 0%,"above 400, until 400",14,6,6,0.51
+effect 0%,"above 400, until 350",14,7,6,0.5333333333333333
+effect 0%,"above 400, until 300",14,8,6,0.5433333333333333
+effect 0%,"above 350, until 300",14,22,6,0.64
+effect 0%,"above 400, until 300, all paid",14,8,6,0.3
+effect 0%,no ban,15,0,4,0.3
+effect 0%,"above 400, until 400",15,4,4,0.4533333333333333
+effect 0%,"above 400, until 350",15,9,4,0.56
+effect 0%,"above 400, until 300",15,10,4,0.5766666666666667
+effect 0%,"above 350, until 300",15,27,4,0.66
+effect 0%,"above 400, until 300, all paid",15,10,4,0.25333333333333335
+effect 0%,no ban,16,0,5,0.32666666666666666
+effect 0%,"above 400, until 400",16,5,5,0.5
+effect 0%,"above 400, until 350",16,12,5,0.59
+effect 0%,"above 400, until 300",16,14,5,0.61
+effect 0%,"above 350, until 300",16,25,5,0.6566666666666666
+effect 0%,"above 400, until 300, all paid",16,14,5,0.27
+effect 0%,no ban,17,0,7,0.31
+effect 0%,"above 400, until 400",17,7,7,0.5133333333333333
+effect 0%,"above 400, until 350",17,11,7,0.5866666666666667
+effect 0%,"above 400, until 300",17,30,7,0.6733333333333333
+effect 0%,"above 350, until 300",17,36,7,0.6866666666666666
+effect 0%,"above 400, until 300, all paid",17,30,7,0.14666666666666667
+effect 0%,no ban,18,0,4,0.31
+effect 0%,"above 400, until 400",18,4,4,0.4633333333333333
+effect 0%,"above 400, until 350",18,5,4,0.4866666666666667
+effect 0%,"above 400, until 300",18,14,4,0.5933333333333334
+effect 0%,"above 350, until 300",18,35,4,0.6966666666666667
+effect 0%,"above 400, until 300, all paid",18,14,4,0.25
+effect 0%,no ban,19,0,11,0.29
+effect 0%,"above 400, until 400",19,11,11,0.5833333333333334
+effect 0%,"above 400, until 350",19,18,11,0.6233333333333333
+effect 0%,"above 400, until 300",19,32,11,0.68
+effect 0%,"above 350, until 300",19,53,11,0.72
+effect 0%,"above 400, until 300, all paid",19,32,11,0.14
+effect 0%,no ban,20,0,11,0.37
+effect 0%,"above 400, until 400",20,11,11,0.6466666666666666
+effect 0%,"above 400, until 350",20,21,11,0.7266666666666667
+effect 0%,"above 400, until 300",20,45,11,0.78
+effect 0%,"above 350, until 300",20,56,11,0.79
+effect 0%,"above 400, until 300, all paid",20,45,11,0.10666666666666667
+effect 0%,no ban,21,0,5,0.35333333333333333
+effect 0%,"above 400, until 400",21,5,5,0.56
+effect 0%,"above 400, until 350",21,7,5,0.5966666666666667
+effect 0%,"above 400, until 300",21,18,5,0.7133333333333334
+effect 0%,"above 350, until 300",21,27,5,0.7533333333333333
+effect 0%,"above 400, until 300, all paid",21,18,5,0.26
+effect 0%,no ban,22,0,1,0.36666666666666664
+effect 0%,"above 400, until 400",22,1,1,0.4033333333333333
+effect 0%,"above 400, until 350",22,5,1,0.54
+effect 0%,"above 400, until 300",22,6,1,0.5633333333333334
+effect 0%,"above 350, until 300",22,18,1,0.6966666666666667
+effect 0%,"above 400, until 300, all paid",22,6,1,0.3233333333333333
+effect 0%,no ban,23,0,3,0.41333333333333333
+effect 0%,"above 400, until 400",23,3,3,0.49
+effect 0%,"above 400, until 350",23,4,3,0.5233333333333333
+effect 0%,"above 400, until 300",23,22,3,0.7266666666666667
+effect 0%,"above 350, until 300",23,25,3,0.7366666666666667
+effect 0%,"above 400, until 300, all paid",23,22,3,0.23666666666666666
+effect 0%,no ban,24,0,8,0.37666666666666665
+effect 0%,"above 400, until 400",24,8,8,0.6
+effect 0%,"above 400, until 350",24,16,8,0.68
+effect 0%,"above 400, until 300",24,30,8,0.76
+effect 0%,"above 350, until 300",24,42,8,0.77
+effect 0%,"above 400, until 300, all paid",24,30,8,0.16666666666666666
+effect 0%,no ban,25,0,1,0.36666666666666664
+effect 0%,"above 400, until 400",25,1,1,0.39
+effect 0%,"above 400, until 350",25,3,1,0.49666666666666665
+effect 0%,"above 400, until 300",25,4,1,0.5233333333333333
+effect 0%,"above 350, until 300",25,15,1,0.6833333333333333
+effect 0%,"above 400, until 300, all paid",25,4,1,0.33666666666666667
+effect 0%,no ban,26,0,1,0.36333333333333334
+effect 0%,"above 400, until 400",26,1,1,0.39666666666666667
+effect 0%,"above 400, until 350",26,2,1,0.4533333333333333
+effect 0%,"above 400, until 300",26,2,1,0.4533333333333333
+effect 0%,"above 350, until 300",26,36,1,0.7666666666666667
+effect 0%,"above 400, until 300, all paid",26,2,1,0.3433333333333333
+effect 0%,no ban,27,0,8,0.38666666666666666
+effect 0%,"above 400, until 400",27,8,8,0.5833333333333334
+effect 0%,"above 400, until 350",27,14,8,0.6933333333333334
+effect 0%,"above 400, until 300",27,28,8,0.75
+effect 0%,"above 350, until 300",27,43,8,0.7666666666666667
+effect 0%,"above 400, until 300, all paid",27,28,8,0.22333333333333333
+effect 0%,no ban,28,0,4,0.39
+effect 0%,"above 400, until 400",28,4,4,0.5266666666666666
+effect 0%,"above 400, until 350",28,7,4,0.5833333333333334
+effect 0%,"above 400, until 300",28,16,4,0.68
+effect 0%,"above 350, until 300",28,19,4,0.71
+effect 0%,"above 400, until 300, all paid",28,16,4,0.30333333333333334
+effect 0%,no ban,29,0,10,0.37333333333333335
+effect 0%,"above 400, until 400",29,10,10,0.6233333333333333
+effect 0%,"above 400, until 350",29,21,10,0.7266666666666667
+effect 0%,"above 400, until 300",29,29,10,0.75
+effect 0%,"above 350, until 300",29,38,10,0.77
+effect 0%,"above 400, until 300, all paid",29,29,10,0.17333333333333334
+effect 0%,no ban,30,0,0,0.35333333333333333
+effect 0%,"above 400, until 400",30,0,0,0.35333333333333333
+effect 0%,"above 400, until 350",30,0,0,0.35333333333333333
+effect 0%,"above 400, until 300",30,0,0,0.35333333333333333
+effect 0%,"above 350, until 300",30,29,0,0.78
+effect 0%,"above 400, until 300, all paid",30,0,0,0.35333333333333333
+effect 0%,no ban,31,0,2,0.4066666666666667
+effect 0%,"above 400, until 400",31,2,2,0.4666666666666667
+effect 0%,"above 400, until 350",31,4,2,0.5433333333333333
+effect 0%,"above 400, until 300",31,6,2,0.59
+effect 0%,"above 350, until 300",31,18,2,0.7333333333333333
+effect 0%,"above 400, until 300, all paid",31,6,2,0.39
+effect 0%,no ban,32,0,7,0.38
+effect 0%,"above 400, until 400",32,7,7,0.5966666666666667
+effect 0%,"above 400, until 350",32,13,7,0.6866666666666666
+effect 0%,"above 400, until 300",32,21,7,0.7366666666666667
+effect 0%,"above 350, until 300",32,24,7,0.7566666666666667
+effect 0%,"above 400, until 300, all paid",32,21,7,0.23333333333333334
+effect 0%,no ban,33,0,13,0.38333333333333336
+effect 0%,"above 400, until 400",33,13,13,0.68
+effect 0%,"above 400, until 350",33,22,13,0.7466666666666667
+effect 0%,"above 400, until 300",33,25,13,0.7566666666666667
+effect 0%,"above 350, until 300",33,35,13,0.79
+effect 0%,"above 400, until 300, all paid",33,25,13,0.22666666666666666
+effect 0%,no ban,34,0,12,0.37333333333333335
+effect 0%,"above 400, until 400",34,12,12,0.68
+effect 0%,"above 400, until 350",34,17,12,0.7166666666666667
+effect 0%,"above 400, until 300",34,27,12,0.7766666666666666
+effect 0%,"above 350, until 300",34,37,12,0.7933333333333333
+effect 0%,"above 400, until 300, all paid",34,27,12,0.21333333333333335
+effect 0%,no ban,35,0,16,0.37333333333333335
+effect 0%,"above 400, until 400",35,16,16,0.6933333333333334
+effect 0%,"above 400, until 350",35,30,16,0.7833333333333333
+effect 0%,"above 400, until 300",35,41,16,0.8
+effect 0%,"above 350, until 300",35,48,16,0.8066666666666666
+effect 0%,"above 400, until 300, all paid",35,41,16,0.11333333333333333
+effect 0%,no ban,36,0,5,0.38
+effect 0%,"above 400, until 400",36,5,5,0.53
+effect 0%,"above 400, until 350",36,11,5,0.65
+effect 0%,"above 400, until 300",36,26,5,0.77
+effect 0%,"above 350, until 300",36,36,5,0.7933333333333333
+effect 0%,"above 400, until 300, all paid",36,26,5,0.20333333333333334
+effect 0%,no ban,37,0,14,0.39666666666666667
+effect 0%,"above 400, until 400",37,14,14,0.6733333333333333
+effect 0%,"above 400, until 350",37,21,14,0.7366666666666667
+effect 0%,"above 400, until 300",37,23,14,0.7566666666666667
+effect 0%,"above 350, until 300",37,39,14,0.7966666666666666
+effect 0%,"above 400, until 300, all paid",37,23,14,0.22666666666666666
+effect 0%,no ban,38,0,6,0.36666666666666664
+effect 0%,"above 400, until 400",38,6,6,0.5733333333333334
+effect 0%,"above 400, until 350",38,11,6,0.67
+effect 0%,"above 400, until 300",38,21,6,0.7366666666666667
+effect 0%,"above 350, until 300",38,30,6,0.78
+effect 0%,"above 400, until 300, all paid",38,21,6,0.22666666666666666
+effect 0%,no ban,39,0,4,0.3566666666666667
+effect 0%,"above 400, until 400",39,4,4,0.5133333333333333
+effect 0%,"above 400, until 350",39,5,4,0.5533333333333333
+effect 0%,"above 400, until 300",39,15,4,0.6933333333333334
+effect 0%,"above 350, until 300",39,24,4,0.7533333333333333
+effect 0%,"above 400, until 300, all paid",39,15,4,0.29333333333333333
+effect 0%,no ban,40,0,3,0.31666666666666665
+effect 0%,"above 400, until 400",40,3,3,0.45
+effect 0%,"above 400, until 350",40,8,3,0.5833333333333334
+effect 0%,"above 400, until 300",40,21,3,0.67
+effect 0%,"above 350, until 300",40,35,3,0.7133333333333334
+effect 0%,"above 400, until 300, all paid",40,21,3,0.18
+effect 0%,no ban,41,0,0,0.36
+effect 0%,"above 400, until 400",41,0,0,0.36
+effect 0%,"above 400, until 350",41,0,0,0.36
+effect 0%,"above 400, until 300",41,0,0,0.36
+effect 0%,"above 350, until 300",41,16,0,0.6433333333333333
+effect 0%,"above 400, until 300, all paid",41,0,0,0.36
+effect 0%,no ban,42,0,12,0.3433333333333333
+effect 0%,"above 400, until 400",42,12,12,0.6066666666666667
+effect 0%,"above 400, until 350",42,17,12,0.65
+effect 0%,"above 400, until 300",42,25,12,0.6833333333333333
+effect 0%,"above 350, until 300",42,34,12,0.7166666666666667
+effect 0%,"above 400, until 300, all paid",42,25,12,0.18666666666666668
+effect 0%,no ban,43,0,8,0.34
+effect 0%,"above 400, until 400",43,8,8,0.5833333333333334
+effect 0%,"above 400, until 350",43,15,8,0.6333333333333333
+effect 0%,"above 400, until 300",43,22,8,0.6833333333333333
+effect 0%,"above 350, until 300",43,28,8,0.6966666666666667
+effect 0%,"above 400, until 300, all paid",43,22,8,0.19666666666666666
+effect 0%,no ban,44,0,3,0.31666666666666665
+effect 0%,"above 400, until 400",44,3,3,0.4533333333333333
+effect 0%,"above 400, until 350",44,5,3,0.5233333333333333
+effect 0%,"above 400, until 300",44,9,3,0.5933333333333334
+effect 0%,"above 350, until 300",44,21,3,0.6733333333333333
+effect 0%,"above 400, until 300, all paid",44,9,3,0.26
+effect 0%,no ban,45,0,0,0.3566666666666667
+effect 0%,"above 400, until 400",45,0,0,0.3566666666666667
+effect 0%,"above 400, until 350",45,0,0,0.3566666666666667
+effect 0%,"above 400, until 300",45,0,0,0.3566666666666667
+effect 0%,"above 350, until 300",45,12,0,0.62
+effect 0%,"above 400, until 300, all paid",45,0,0,0.3566666666666667
+effect 0%,no ban,46,0,0,0.34
+effect 0%,"above 400, until 400",46,0,0,0.34
+effect 0%,"above 400, until 350",46,0,0,0.34
+effect 0%,"above 400, until 300",46,0,0,0.34
+effect 0%,"above 350, until 300",46,15,0,0.6366666666666667
+effect 0%,"above 400, until 300, all paid",46,0,0,0.34
+effect 0%,no ban,47,0,3,0.37
+effect 0%,"above 400, until 400",47,3,3,0.4633333333333333
+effect 0%,"above 400, until 350",47,8,3,0.5566666666666666
+effect 0%,"above 400, until 300",47,22,3,0.6833333333333333
+effect 0%,"above 350, until 300",47,30,3,0.7033333333333334
+effect 0%,"above 400, until 300, all paid",47,22,3,0.20666666666666667
+effect 0%,no ban,48,0,10,0.34
+effect 0%,"above 400, until 400",48,10,10,0.61
+effect 0%,"above 400, until 350",48,22,10,0.68
+effect 0%,"above 400, until 300",48,35,10,0.72
+effect 0%,"above 350, until 300",48,41,10,0.73
+effect 0%,"above 400, until 300, all paid",48,35,10,0.16
+effect 0%,no ban,49,0,4,0.31666666666666665
+effect 0%,"above 400, until 400",49,4,4,0.49
+effect 0%,"above 400, until 350",49,5,4,0.5233333333333333
+effect 0%,"above 400, until 300",49,8,4,0.5633333333333334
+effect 0%,"above 350, until 300",49,14,4,0.63
+effect 0%,"above 400, until 300, all paid",49,8,4,0.27
+effect 0%,no ban,50,0,2,0.3233333333333333
+effect 0%,"above 400, until 400",50,2,2,0.4066666666666667
+effect 0%,"above 400, until 350",50,4,2,0.48333333333333334
+effect 0%,"above 400, until 300",50,11,2,0.61
+effect 0%,"above 350, until 300",50,21,2,0.6633333333333333
+effect 0%,"above 400, until 300, all paid",50,11,2,0.29
+effect 0%,no ban,51,0,0,0.3233333333333333
+effect 0%,"above 400, until 400",51,0,0,0.3233333333333333
+effect 0%,"above 400, until 350",51,0,0,0.3233333333333333
+effect 0%,"above 400, until 300",51,0,0,0.3233333333333333
+effect 0%,"above 350, until 300",51,14,0,0.6366666666666667
+effect 0%,"above 400, until 300, all paid",51,0,0,0.3233333333333333
+effect 0%,no ban,52,0,12,0.31
+effect 0%,"above 400, until 400",52,12,12,0.6266666666666667
+effect 0%,"above 400, until 350",52,21,12,0.67
+effect 0%,"above 400, until 300",52,25,12,0.6866666666666666
+effect 0%,"above 350, until 300",52,36,12,0.71
+effect 0%,"above 400, until 300, all paid",52,25,12,0.17
+effect 0%,no ban,53,0,5,0.3566666666666667
+effect 0%,"above 400, until 400",53,5,5,0.49666666666666665
+effect 0%,"above 400, until 350",53,11,5,0.6166666666666667
+effect 0%,"above 400, until 300",53,30,5,0.7033333333333334
+effect 0%,"above 350, until 300",53,37,5,0.7133333333333334
+effect 0%,"above 400, until 300, all paid",53,30,5,0.18666666666666668
+effect 0%,no ban,54,0,4,0.33666666666666667
+effect 0%,"above 400, until 400",54,4,4,0.47333333333333333
+effect 0%,"above 400, until 350",54,6,4,0.51
+effect 0%,"above 400, until 300",54,10,4,0.59
+effect 0%,"above 350, until 300",54,18,4,0.6533333333333333
+effect 0%,"above 400, until 300, all paid",54,10,4,0.28
+effect 0%,no ban,55,0,3,0.36666666666666664
+effect 0%,"above 400, until 400",55,3,3,0.4633333333333333
+effect 0%,"above 400, until 350",55,7,3,0.56
+effect 0%,"above 400, until 300",55,10,3,0.5866666666666667
+effect 0%,"above 350, until 300",55,25,3,0.69
+effect 0%,"above 400, until 300, all paid",55,10,3,0.31666666666666665
+effect 0%,no ban,56,0,16,0.33
+effect 0%,"above 400, until 400",56,16,16,0.64
+effect 0%,"above 400, until 350",56,28,16,0.6933333333333334
+effect 0%,"above 400, until 300",56,46,16,0.7366666666666667
+effect 0%,"above 350, until 300",56,50,16,0.74
+effect 0%,"above 400, until 300, all paid",56,46,16,0.09333333333333334
+effect 0%,no ban,57,0,1,0.32666666666666666
+effect 0%,"above 400, until 400",57,1,1,0.3566666666666667
+effect 0%,"above 400, until 350",57,2,1,0.4166666666666667
+effect 0%,"above 400, until 300",57,12,1,0.6166666666666667
+effect 0%,"above 350, until 300",57,37,1,0.72
+effect 0%,"above 400, until 300, all paid",57,12,1,0.27666666666666667
+effect 0%,no ban,58,0,5,0.37
+effect 0%,"above 400, until 400",58,5,5,0.51
+effect 0%,"above 400, until 350",58,11,5,0.6066666666666667
+effect 0%,"above 400, until 300",58,16,5,0.6466666666666666
+effect 0%,"above 350, until 300",58,48,5,0.7366666666666667
+effect 0%,"above 400, until 300, all paid",58,16,5,0.2833333333333333
+effect 0%,no ban,59,0,9,0.33666666666666667
+effect 0%,"above 400, until 400",59,9,9,0.5833333333333334
+effect 0%,"above 400, until 350",59,11,9,0.6
+effect 0%,"above 400, until 300",59,21,9,0.68
+effect 0%,"above 350, until 300",59,28,9,0.6933333333333334
+effect 0%,"above 400, until 300, all paid",59,21,9,0.23333333333333334
+effect 0%,no ban,60,0,4,0.31666666666666665
+effect 0%,"above 400, until 400",60,4,4,0.47333333333333333
+effect 0%,"above 400, until 350",60,9,4,0.6366666666666667
+effect 0%,"above 400, until 300",60,14,4,0.6866666666666666
+effect 0%,"above 350, until 300",60,20,4,0.71
+effect 0%,"above 400, until 300, all paid",60,14,4,0.24333333333333335
+effect 0%,no ban,61,0,14,0.36
+effect 0%,"above 400, until 400",61,14,14,0.6766666666666666
+effect 0%,"above 400, until 350",61,16,14,0.69
+effect 0%,"above 400, until 300",61,27,14,0.7366666666666667
+effect 0%,"above 350, until 300",61,33,14,0.75
+effect 0%,"above 400, until 300, all paid",61,27,14,0.21
+effect 0%,no ban,62,0,10,0.36333333333333334
+effect 0%,"above 400, until 400",62,10,10,0.65
+effect 0%,"above 400, until 350",62,14,10,0.6833333333333333
+effect 0%,"above 400, until 300",62,34,10,0.76
+effect 0%,"above 350, until 300",62,40,10,0.78
+effect 0%,"above 400, until 300, all paid",62,34,10,0.18333333333333332
+effect 0%,no ban,63,0,1,0.36333333333333334
+effect 0%,"above 400, until 400",63,1,1,0.41
+effect 0%,"above 400, until 350",63,3,1,0.45666666666666667
+effect 0%,"above 400, until 300",63,4,1,0.5033333333333333
+effect 0%,"above 350, until 300",63,26,1,0.74
+effect 0%,"above 400, until 300, all paid",63,4,1,0.35333333333333333
+effect 0%,no ban,64,0,1,0.34
+effect 0%,"above 400, until 400",64,1,1,0.4066666666666667
+effect 0%,"above 400, until 350",64,2,1,0.45
+effect 0%,"above 400, until 300",64,5,1,0.5566666666666666
+effect 0%,"above 350, until 300",64,23,1,0.7366666666666667
+effect 0%,"above 400, until 300, all paid",64,5,1,0.31333333333333335
+effect 0%,no ban,65,0,0,0.33
+effect 0%,"above 400, until 400",65,0,0,0.33
+effect 0%,"above 400, until 350",65,0,0,0.33
+effect 0%,"above 400, until 300",65,0,0,0.33
+effect 0%,"above 350, until 300",65,22,0,0.73
+effect 0%,"above 400, until 300, all paid",65,0,0,0.33
+effect 0%,no ban,66,0,3,0.35
+effect 0%,"above 400, until 400",66,3,3,0.4666666666666667
+effect 0%,"above 400, until 350",66,3,3,0.4666666666666667
+effect 0%,"above 400, until 300",66,8,3,0.6133333333333333
+effect 0%,"above 350, until 300",66,35,3,0.76
+effect 0%,"above 400, until 300, all paid",66,8,3,0.31666666666666665
+effect 0%,no ban,67,0,2,0.3433333333333333
+effect 0%,"above 400, until 400",67,2,2,0.43333333333333335
+effect 0%,"above 400, until 350",67,7,2,0.6066666666666667
+effect 0%,"above 400, until 300",67,10,2,0.64
+effect 0%,"above 350, until 300",67,26,2,0.7433333333333333
+effect 0%,"above 400, until 300, all paid",67,10,2,0.2733333333333333
+effect 0%,no ban,68,0,2,0.35
+effect 0%,"above 400, until 400",68,2,2,0.43
+effect 0%,"above 400, until 350",68,3,2,0.48
+effect 0%,"above 400, until 300",68,8,2,0.6166666666666667
+effect 0%,"above 350, until 300",68,35,2,0.7633333333333333
+effect 0%,"above 400, until 300, all paid",68,8,2,0.2833333333333333
+effect 0%,no ban,69,0,11,0.35333333333333333
+effect 0%,"above 400, until 400",69,11,11,0.65
+effect 0%,"above 400, until 350",69,18,11,0.7033333333333334
+effect 0%,"above 400, until 300",69,35,11,0.7633333333333333
+effect 0%,"above 350, until 300",69,49,11,0.79
+effect 0%,"above 400, until 300, all paid",69,35,11,0.15333333333333332
+effect 0%,no ban,70,0,7,0.36333333333333334
+effect 0%,"above 400, until 400",70,7,7,0.5666666666666667
+effect 0%,"above 400, until 350",70,7,7,0.5666666666666667
+effect 0%,"above 400, until 300",70,18,7,0.66
+effect 0%,"above 350, until 300",70,19,7,0.66
+effect 0%,"above 400, until 300, all paid",70,18,7,0.24333333333333335
+effect 0%,no ban,71,0,3,0.34
+effect 0%,"above 400, until 400",71,3,3,0.4766666666666667
+effect 0%,"above 400, until 350",71,6,3,0.5533333333333333
+effect 0%,"above 400, until 300",71,9,3,0.5966666666666667
+effect 0%,"above 350, until 300",71,16,3,0.6366666666666667
+effect 0%,"above 400, until 300, all paid",71,9,3,0.31666666666666665
+effect 0%,no ban,72,0,6,0.37666666666666665
+effect 0%,"above 400, until 400",72,6,6,0.54
+effect 0%,"above 400, until 350",72,7,6,0.5533333333333333
+effect 0%,"above 400, until 300",72,11,6,0.6066666666666667
+effect 0%,"above 350, until 300",72,14,6,0.6233333333333333
+effect 0%,"above 400, until 300, all paid",72,11,6,0.3
+effect 0%,no ban,73,0,8,0.37
+effect 0%,"above 400, until 400",73,8,8,0.5633333333333334
+effect 0%,"above 400, until 350",73,9,8,0.58
+effect 0%,"above 400, until 300",73,10,8,0.59
+effect 0%,"above 350, until 300",73,21,8,0.6533333333333333
+effect 0%,"above 400, until 300, all paid",73,10,8,0.31666666666666665
+effect 0%,no ban,74,0,9,0.35333333333333333
+effect 0%,"above 400, until 400",74,9,9,0.58
+effect 0%,"above 400, until 350",74,17,9,0.65
+effect 0%,"above 400, until 300",74,48,9,0.74
+effect 0%,"above 350, until 300",74,48,9,0.74
+effect 0%,"above 400, until 300, all paid",74,48,9,0.13333333333333333
+effect 0%,no ban,75,0,0,0.36333333333333334
+effect 0%,"above 400, until 400",75,0,0,0.36333333333333334
+effect 0%,"above 400, until 350",75,0,0,0.36333333333333334
+effect 0%,"above 400, until 300",75,0,0,0.36333333333333334
+effect 0%,"above 350, until 300",75,17,0,0.6366666666666667
+effect 0%,"above 400, until 300, all paid",75,0,0,0.36333333333333334
+effect 0%,no ban,76,0,6,0.3466666666666667
+effect 0%,"above 400, until 400",76,6,6,0.56
+effect 0%,"above 400, until 350",76,16,6,0.6366666666666667
+effect 0%,"above 400, until 300",76,23,6,0.6766666666666666
+effect 0%,"above 350, until 300",76,26,6,0.68
+effect 0%,"above 400, until 300, all paid",76,23,6,0.23666666666666666
+effect 0%,no ban,77,0,1,0.3466666666666667
+effect 0%,"above 400, until 400",77,1,1,0.39
+effect 0%,"above 400, until 350",77,2,1,0.41
+effect 0%,"above 400, until 300",77,11,1,0.59
+effect 0%,"above 350, until 300",77,20,1,0.6533333333333333
+effect 0%,"above 400, until 300, all paid",77,11,1,0.2866666666666667
+effect 0%,no ban,78,0,7,0.37333333333333335
+effect 0%,"above 400, until 400",78,7,7,0.5666666666666667
+effect 0%,"above 400, until 350",78,14,7,0.63
+effect 0%,"above 400, until 300",78,22,7,0.67
+effect 0%,"above 350, until 300",78,35,7,0.71
+effect 0%,"above 400, until 300, all paid",78,22,7,0.24666666666666667
+effect 0%,no ban,79,0,0,0.3433333333333333
+effect 0%,"above 400, until 400",79,0,0,0.3433333333333333
+effect 0%,"above 400, until 350",79,0,0,0.3433333333333333
+effect 0%,"above 400, until 300",79,0,0,0.3433333333333333
+effect 0%,"above 350, until 300",79,21,0,0.67
+effect 0%,"above 400, until 300, all paid",79,0,0,0.3433333333333333
+effect 0%,no ban,80,0,6,0.36333333333333334
+effect 0%,"above 400, until 400",80,6,6,0.54
+effect 0%,"above 400, until 350",80,13,6,0.61
+effect 0%,"above 400, until 300",80,15,6,0.6266666666666667
+effect 0%,"above 350, until 300",80,19,6,0.64
+effect 0%,"above 400, until 300, all paid",80,15,6,0.2633333333333333
+effect 0%,no ban,81,0,9,0.3433333333333333
+effect 0%,"above 400, until 400",81,9,9,0.59
+effect 0%,"above 400, until 350",81,13,9,0.6066666666666667
+effect 0%,"above 400, until 300",81,20,9,0.6433333333333333
+effect 0%,"above 350, until 300",81,34,9,0.6866666666666666
+effect 0%,"above 400, until 300, all paid",81,20,9,0.21333333333333335
+effect 0%,no ban,82,0,0,0.33
+effect 0%,"above 400, until 400",82,0,0,0.33
+effect 0%,"above 400, until 350",82,0,0,0.33
+effect 0%,"above 400, until 300",82,0,0,0.33
+effect 0%,"above 350, until 300",82,12,0,0.61
+effect 0%,"above 400, until 300, all paid",82,0,0,0.33
+effect 0%,no ban,83,0,1,0.37
+effect 0%,"above 400, until 400",83,1,1,0.4
+effect 0%,"above 400, until 350",83,3,1,0.45
+effect 0%,"above 400, until 300",83,7,1,0.5366666666666666
+effect 0%,"above 350, until 300",83,10,1,0.59
+effect 0%,"above 400, until 300, all paid",83,7,1,0.32666666666666666
+effect 0%,no ban,84,0,4,0.36
+effect 0%,"above 400, until 400",84,4,4,0.49
+effect 0%,"above 400, until 350",84,11,4,0.5966666666666667
+effect 0%,"above 400, until 300",84,23,4,0.65
+effect 0%,"above 350, until 300",84,51,4,0.7366666666666667
+effect 0%,"above 400, until 300, all paid",84,23,4,0.23666666666666666
+effect 0%,no ban,85,0,2,0.35
+effect 0%,"above 400, until 400",85,2,2,0.41333333333333333
+effect 0%,"above 400, until 350",85,5,2,0.49333333333333335
+effect 0%,"above 400, until 300",85,7,2,0.5533333333333333
+effect 0%,"above 350, until 300",85,21,2,0.6466666666666666
+effect 0%,"above 400, until 300, all paid",85,7,2,0.30666666666666664
+effect 0%,no ban,86,0,7,0.38
+effect 0%,"above 400, until 400",86,7,7,0.5433333333333333
+effect 0%,"above 400, until 350",86,9,7,0.5633333333333334
+effect 0%,"above 400, until 300",86,11,7,0.59
+effect 0%,"above 350, until 300",86,24,7,0.6566666666666666
+effect 0%,"above 400, until 300, all paid",86,11,7,0.31333333333333335
+effect 0%,no ban,87,0,4,0.37
+effect 0%,"above 400, until 400",87,4,4,0.4766666666666667
+effect 0%,"above 400, until 350",87,6,4,0.53
+effect 0%,"above 400, until 300",87,15,4,0.63
+effect 0%,"above 350, until 300",87,21,4,0.6466666666666666
+effect 0%,"above 400, until 300, all paid",87,15,4,0.28
+effect 0%,no ban,88,0,3,0.36333333333333334
+effect 0%,"above 400, until 400",88,3,3,0.4533333333333333
+effect 0%,"above 400, until 350",88,6,3,0.5233333333333333
+effect 0%,"above 400, until 300",88,13,3,0.5933333333333334
+effect 0%,"above 350, until 300",88,30,3,0.68
+effect 0%,"above 400, until 300, all paid",88,13,3,0.2733333333333333
+effect 0%,no ban,89,0,6,0.3333333333333333
+effect 0%,"above 400, until 400",89,6,6,0.5266666666666666
+effect 0%,"above 400, until 350",89,9,6,0.5766666666666667
+effect 0%,"above 400, until 300",89,19,6,0.6466666666666666
+effect 0%,"above 350, until 300",89,23,6,0.6566666666666666
+effect 0%,"above 400, until 300, all paid",89,19,6,0.24
+effect 0%,no ban,90,0,1,0.34
+effect 0%,"above 400, until 400",90,1,1,0.37
+effect 0%,"above 400, until 350",90,5,1,0.47
+effect 0%,"above 400, until 300",90,11,1,0.5733333333333334
+effect 0%,"above 350, until 300",90,16,1,0.63
+effect 0%,"above 400, until 300, all paid",90,11,1,0.26666666666666666
+effect 0%,no ban,91,0,1,0.32
+effect 0%,"above 400, until 400",91,1,1,0.35333333333333333
+effect 0%,"above 400, until 350",91,3,1,0.42
+effect 0%,"above 400, until 300",91,13,1,0.6166666666666667
+effect 0%,"above 350, until 300",91,20,1,0.6466666666666666
+effect 0%,"above 400, until 300, all paid",91,13,1,0.25
+effect 0%,no ban,92,0,6,0.3
+effect 0%,"above 400, until 400",92,6,6,0.5066666666666667
+effect 0%,"above 400, until 350",92,12,6,0.5966666666666667
+effect 0%,"above 400, until 300",92,13,6,0.6033333333333334
+effect 0%,"above 350, until 300",92,14,6,0.6166666666666667
+effect 0%,"above 400, until 300, all paid",92,13,6,0.23
+effect 0%,no ban,93,0,2,0.29333333333333333
+effect 0%,"above 400, until 400",93,2,2,0.3933333333333333
+effect 0%,"above 400, until 350",93,5,2,0.4633333333333333
+effect 0%,"above 400, until 300",93,18,2,0.6366666666666667
+effect 0%,"above 350, until 300",93,28,2,0.68
+effect 0%,"above 400, until 300, all paid",93,18,2,0.20666666666666667
+effect 0%,no ban,94,0,14,0.31
+effect 0%,"above 400, until 400",94,14,14,0.6233333333333333
+effect 0%,"above 400, until 350",94,17,14,0.6433333333333333
+effect 0%,"above 400, until 300",94,38,14,0.7033333333333334
+effect 0%,"above 350, until 300",94,46,14,0.71
+effect 0%,"above 400, until 300, all paid",94,38,14,0.14666666666666667
+effect 0%,no ban,95,0,13,0.33
+effect 0%,"above 400, until 400",95,13,13,0.6166666666666667
+effect 0%,"above 400, until 350",95,13,13,0.6166666666666667
+effect 0%,"above 400, until 300",95,28,13,0.6833333333333333
+effect 0%,"above 350, until 300",95,52,13,0.7133333333333334
+effect 0%,"above 400, until 300, all paid",95,28,13,0.17333333333333334
+effect 0%,no ban,96,0,6,0.33
+effect 0%,"above 400, until 400",96,6,6,0.51
+effect 0%,"above 400, until 350",96,10,6,0.5766666666666667
+effect 0%,"above 400, until 300",96,29,6,0.6833333333333333
+effect 0%,"above 350, until 300",96,34,6,0.6966666666666667
+effect 0%,"above 400, until 300, all paid",96,29,6,0.19333333333333333
+effect 0%,no ban,97,0,1,0.32666666666666666
+effect 0%,"above 400, until 400",97,1,1,0.3466666666666667
+effect 0%,"above 400, until 350",97,5,1,0.49
+effect 0%,"above 400, until 300",97,7,1,0.53
+effect 0%,"above 350, until 300",97,24,1,0.6633333333333333
+effect 0%,"above 400, until 300, all paid",97,7,1,0.26666666666666666
+effect 0%,no ban,98,0,0,0.3433333333333333
+effect 0%,"above 400, until 400",98,0,0,0.3433333333333333
+effect 0%,"above 400, until 350",98,0,0,0.3433333333333333
+effect 0%,"above 400, until 300",98,0,0,0.3433333333333333
+effect 0%,"above 350, until 300",98,13,0,0.6
+effect 0%,"above 400, until 300, all paid",98,0,0,0.3433333333333333
+effect 0%,no ban,99,0,0,0.35
+effect 0%,"above 400, until 400",99,0,0,0.35
+effect 0%,"above 400, until 350",99,0,0,0.35
+effect 0%,"above 400, until 300",99,0,0,0.35
+effect 0%,"above 350, until 300",99,36,0,0.7
+effect 0%,"above 400, until 300, all paid",99,0,0,0.35
+effect 5%,no ban,0,0,14,0.34
+effect 5%,"above 400, until 400",0,12,12,0.6133333333333333
+effect 5%,"above 400, until 350",0,19,10,0.66
+effect 5%,"above 400, until 300",0,28,9,0.6966666666666667
+effect 5%,"above 350, until 300",0,31,9,0.7033333333333334
+effect 5%,"above 400, until 300, all paid",0,28,9,0.18333333333333332
+effect 5%,no ban,1,0,1,0.31333333333333335
+effect 5%,"above 400, until 400",1,1,1,0.36
+effect 5%,"above 400, until 350",1,2,1,0.4
+effect 5%,"above 400, until 300",1,2,1,0.4
+effect 5%,"above 350, until 300",1,9,1,0.59
+effect 5%,"above 400, until 300, all paid",1,2,1,0.2866666666666667
+effect 5%,no ban,2,0,13,0.3566666666666667
+effect 5%,"above 400, until 400",2,13,13,0.6233333333333333
+effect 5%,"above 400, until 350",2,16,12,0.6533333333333333
+effect 5%,"above 400, until 300",2,20,12,0.6766666666666666
+effect 5%,"above 350, until 300",2,23,11,0.68
+effect 5%,"above 400, until 300, all paid",2,20,12,0.22333333333333333
+effect 5%,no ban,3,0,7,0.3233333333333333
+effect 5%,"above 400, until 400",3,6,6,0.52
+effect 5%,"above 400, until 350",3,11,5,0.6
+effect 5%,"above 400, until 300",3,15,5,0.6333333333333333
+effect 5%,"above 350, until 300",3,26,2,0.7
+effect 5%,"above 400, until 300, all paid",3,15,5,0.23333333333333334
+effect 5%,no ban,4,0,4,0.37
+effect 5%,"above 400, until 400",4,4,4,0.4766666666666667
+effect 5%,"above 400, until 350",4,7,4,0.5233333333333333
+effect 5%,"above 400, until 300",4,12,4,0.6233333333333333
+effect 5%,"above 350, until 300",4,27,3,0.7033333333333334
+effect 5%,"above 400, until 300, all paid",4,12,4,0.2966666666666667
+effect 5%,no ban,5,0,10,0.37333333333333335
+effect 5%,"above 400, until 400",5,8,8,0.58
+effect 5%,"above 400, until 350",5,17,8,0.6466666666666666
+effect 5%,"above 400, until 300",5,36,8,0.7233333333333334
+effect 5%,"above 350, until 300",5,43,8,0.73
+effect 5%,"above 400, until 300, all paid",5,36,8,0.13333333333333333
+effect 5%,no ban,6,0,0,0.3233333333333333
+effect 5%,"above 400, until 400",6,0,0,0.3233333333333333
+effect 5%,"above 400, until 350",6,0,0,0.3233333333333333
+effect 5%,"above 400, until 300",6,0,0,0.3233333333333333
+effect 5%,"above 350, until 300",6,17,0,0.6466666666666666
+effect 5%,"above 400, until 300, all paid",6,0,0,0.3233333333333333
+effect 5%,no ban,7,0,3,0.3433333333333333
+effect 5%,"above 400, until 400",7,3,3,0.45666666666666667
+effect 5%,"above 400, until 350",7,5,3,0.49666666666666665
+effect 5%,"above 400, until 300",7,7,3,0.5266666666666666
+effect 5%,"above 350, until 300",7,20,3,0.67
+effect 5%,"above 400, until 300, all paid",7,7,3,0.29
+effect 5%,no ban,8,0,5,0.31666666666666665
+effect 5%,"above 400, until 400",8,4,4,0.47333333333333333
+effect 5%,"above 400, until 350",8,8,4,0.5833333333333334
+effect 5%,"above 400, until 300",8,15,4,0.6366666666666667
+effect 5%,"above 350, until 300",8,20,4,0.6766666666666666
+effect 5%,"above 400, until 300, all paid",8,15,4,0.25666666666666665
+effect 5%,no ban,9,0,6,0.32
+effect 5%,"above 400, until 400",9,6,6,0.54
+effect 5%,"above 400, until 350",9,10,6,0.61
+effect 5%,"above 400, until 300",9,18,6,0.65
+effect 5%,"above 350, until 300",9,28,6,0.6966666666666667
+effect 5%,"above 400, until 300, all paid",9,18,6,0.20666666666666667
+effect 5%,no ban,10,0,4,0.32
+effect 5%,"above 400, until 400",10,4,4,0.4666666666666667
+effect 5%,"above 400, until 350",10,10,4,0.5766666666666667
+effect 5%,"above 400, until 300",10,17,4,0.62
+effect 5%,"above 350, until 300",10,33,3,0.6866666666666666
+effect 5%,"above 400, until 300, all paid",10,17,4,0.21
+effect 5%,no ban,11,0,4,0.33666666666666667
+effect 5%,"above 400, until 400",11,4,4,0.46
+effect 5%,"above 400, until 350",11,13,4,0.6
+effect 5%,"above 400, until 300",11,23,4,0.64
+effect 5%,"above 350, until 300",11,27,4,0.65
+effect 5%,"above 400, until 300, all paid",11,23,4,0.18666666666666668
+effect 5%,no ban,12,0,2,0.33
+effect 5%,"above 400, until 400",12,2,2,0.4066666666666667
+effect 5%,"above 400, until 350",12,6,2,0.5066666666666667
+effect 5%,"above 400, until 300",12,8,2,0.5366666666666666
+effect 5%,"above 350, until 300",12,26,2,0.6633333333333333
+effect 5%,"above 400, until 300, all paid",12,8,2,0.2866666666666667
+effect 5%,no ban,13,0,2,0.3433333333333333
+effect 5%,"above 400, until 400",13,2,2,0.3933333333333333
+effect 5%,"above 400, until 350",13,4,2,0.47
+effect 5%,"above 400, until 300",13,11,2,0.58
+effect 5%,"above 350, until 300",13,12,2,0.5866666666666667
+effect 5%,"above 400, until 300, all paid",13,11,2,0.27666666666666667
+effect 5%,no ban,14,0,6,0.3333333333333333
+effect 5%,"above 400, until 400",14,5,5,0.49
+effect 5%,"above 400, until 350",14,7,5,0.5333333333333333
+effect 5%,"above 400, until 300",14,8,5,0.5433333333333333
+effect 5%,"above 350, until 300",14,22,5,0.64
+effect 5%,"above 400, until 300, all paid",14,8,5,0.3
+effect 5%,no ban,15,0,4,0.3
+effect 5%,"above 400, until 400",15,4,4,0.4533333333333333
+effect 5%,"above 400, until 350",15,7,4,0.5366666666666666
+effect 5%,"above 400, until 300",15,10,4,0.5766666666666667
+effect 5%,"above 350, until 300",15,27,3,0.66
+effect 5%,"above 400, until 300, all paid",15,10,4,0.25333333333333335
+effect 5%,no ban,16,0,5,0.32666666666666666
+effect 5%,"above 400, until 400",16,5,5,0.5
+effect 5%,"above 400, until 350",16,12,4,0.59
+effect 5%,"above 400, until 300",16,14,4,0.61
+effect 5%,"above 350, until 300",16,24,3,0.6466666666666666
+effect 5%,"above 400, until 300, all paid",16,14,4,0.27
+effect 5%,no ban,17,0,7,0.31
+effect 5%,"above 400, until 400",17,7,7,0.5133333333333333
+effect 5%,"above 400, until 350",17,11,7,0.5866666666666667
+effect 5%,"above 400, until 300",17,30,6,0.6733333333333333
+effect 5%,"above 350, until 300",17,36,6,0.6866666666666666
+effect 5%,"above 400, until 300, all paid",17,30,6,0.14666666666666667
+effect 5%,no ban,18,0,4,0.31
+effect 5%,"above 400, until 400",18,4,4,0.4633333333333333
+effect 5%,"above 400, until 350",18,5,4,0.4866666666666667
+effect 5%,"above 400, until 300",18,14,3,0.5933333333333334
+effect 5%,"above 350, until 300",18,28,3,0.6666666666666666
+effect 5%,"above 400, until 300, all paid",18,14,3,0.25
+effect 5%,no ban,19,0,11,0.29
+effect 5%,"above 400, until 400",19,10,10,0.5766666666666667
+effect 5%,"above 400, until 350",19,18,10,0.6233333333333333
+effect 5%,"above 400, until 300",19,32,9,0.68
+effect 5%,"above 350, until 300",19,52,9,0.7166666666666667
+effect 5%,"above 400, until 300, all paid",19,32,9,0.14
+effect 5%,no ban,20,0,11,0.37
+effect 5%,"above 400, until 400",20,11,11,0.6466666666666666
+effect 5%,"above 400, until 350",20,20,11,0.72
+effect 5%,"above 400, until 300",20,45,10,0.78
+effect 5%,"above 350, until 300",20,56,10,0.79
+effect 5%,"above 400, until 300, all paid",20,45,10,0.10666666666666667
+effect 5%,no ban,21,0,5,0.35333333333333333
+effect 5%,"above 400, until 400",21,5,5,0.56
+effect 5%,"above 400, until 350",21,7,5,0.5966666666666667
+effect 5%,"above 400, until 300",21,15,5,0.6866666666666666
+effect 5%,"above 350, until 300",21,24,5,0.7433333333333333
+effect 5%,"above 400, until 300, all paid",21,15,5,0.27
+effect 5%,no ban,22,0,1,0.36666666666666664
+effect 5%,"above 400, until 400",22,1,1,0.4033333333333333
+effect 5%,"above 400, until 350",22,5,1,0.54
+effect 5%,"above 400, until 300",22,6,1,0.5633333333333334
+effect 5%,"above 350, until 300",22,18,1,0.6966666666666667
+effect 5%,"above 400, until 300, all paid",22,6,1,0.3233333333333333
+effect 5%,no ban,23,0,3,0.41333333333333333
+effect 5%,"above 400, until 400",23,2,2,0.47
+effect 5%,"above 400, until 350",23,4,2,0.5233333333333333
+effect 5%,"above 400, until 300",23,22,2,0.7266666666666667
+effect 5%,"above 350, until 300",23,25,2,0.7366666666666667
+effect 5%,"above 400, until 300, all paid",23,22,2,0.23666666666666666
+effect 5%,no ban,24,0,8,0.37666666666666665
+effect 5%,"above 400, until 400",24,7,7,0.59
+effect 5%,"above 400, until 350",24,11,6,0.64
+effect 5%,"above 400, until 300",24,30,6,0.76
+effect 5%,"above 350, until 300",24,42,6,0.77
+effect 5%,"above 400, until 300, all paid",24,30,6,0.16666666666666666
+effect 5%,no ban,25,0,1,0.36666666666666664
+effect 5%,"above 400, until 400",25,1,1,0.39
+effect 5%,"above 400, until 350",25,3,1,0.49666666666666665
+effect 5%,"above 400, until 300",25,4,1,0.5233333333333333
+effect 5%,"above 350, until 300",25,15,1,0.6833333333333333
+effect 5%,"above 400, until 300, all paid",25,4,1,0.33666666666666667
+effect 5%,no ban,26,0,1,0.36333333333333334
+effect 5%,"above 400, until 400",26,1,1,0.39666666666666667
+effect 5%,"above 400, until 350",26,1,1,0.39666666666666667
+effect 5%,"above 400, until 300",26,2,1,0.4533333333333333
+effect 5%,"above 350, until 300",26,30,1,0.7566666666666667
+effect 5%,"above 400, until 300, all paid",26,2,1,0.3433333333333333
+effect 5%,no ban,27,0,8,0.38666666666666666
+effect 5%,"above 400, until 400",27,7,7,0.57
+effect 5%,"above 400, until 350",27,14,7,0.6933333333333334
+effect 5%,"above 400, until 300",27,26,7,0.74
+effect 5%,"above 350, until 300",27,39,7,0.7666666666666667
+effect 5%,"above 400, until 300, all paid",27,26,7,0.23
+effect 5%,no ban,28,0,4,0.39
+effect 5%,"above 400, until 400",28,3,3,0.49666666666666665
+effect 5%,"above 400, until 350",28,7,3,0.5833333333333334
+effect 5%,"above 400, until 300",28,15,3,0.6766666666666666
+effect 5%,"above 350, until 300",28,18,3,0.7
+effect 5%,"above 400, until 300, all paid",28,15,3,0.30666666666666664
+effect 5%,no ban,29,0,10,0.37333333333333335
+effect 5%,"above 400, until 400",29,9,9,0.62
+effect 5%,"above 400, until 350",29,21,8,0.7266666666666667
+effect 5%,"above 400, until 300",29,29,8,0.75
+effect 5%,"above 350, until 300",29,38,8,0.77
+effect 5%,"above 400, until 300, all paid",29,29,8,0.17333333333333334
+effect 5%,no ban,30,0,0,0.35333333333333333
+effect 5%,"above 400, until 400",30,0,0,0.35333333333333333
+effect 5%,"above 400, until 350",30,0,0,0.35333333333333333
+effect 5%,"above 400, until 300",30,0,0,0.35333333333333333
+effect 5%,"above 350, until 300",30,24,0,0.7566666666666667
+effect 5%,"above 400, until 300, all paid",30,0,0,0.35333333333333333
+effect 5%,no ban,31,0,2,0.4066666666666667
+effect 5%,"above 400, until 400",31,2,2,0.4666666666666667
+effect 5%,"above 400, until 350",31,3,2,0.5033333333333333
+effect 5%,"above 400, until 300",31,6,2,0.59
+effect 5%,"above 350, until 300",31,17,1,0.7266666666666667
+effect 5%,"above 400, until 300, all paid",31,6,2,0.39
+effect 5%,no ban,32,0,7,0.38
+effect 5%,"above 400, until 400",32,7,7,0.5966666666666667
+effect 5%,"above 400, until 350",32,13,7,0.6866666666666666
+effect 5%,"above 400, until 300",32,21,7,0.7366666666666667
+effect 5%,"above 350, until 300",32,24,7,0.7566666666666667
+effect 5%,"above 400, until 300, all paid",32,21,7,0.23333333333333334
+effect 5%,no ban,33,0,13,0.38333333333333336
+effect 5%,"above 400, until 400",33,11,11,0.6566666666666666
+effect 5%,"above 400, until 350",33,18,10,0.71
+effect 5%,"above 400, until 300",33,25,10,0.7566666666666667
+effect 5%,"above 350, until 300",33,35,10,0.79
+effect 5%,"above 400, until 300, all paid",33,25,10,0.22666666666666666
+effect 5%,no ban,34,0,12,0.37333333333333335
+effect 5%,"above 400, until 400",34,11,11,0.67
+effect 5%,"above 400, until 350",34,14,11,0.6966666666666667
+effect 5%,"above 400, until 300",34,27,11,0.7766666666666666
+effect 5%,"above 350, until 300",34,36,10,0.7933333333333333
+effect 5%,"above 400, until 300, all paid",34,27,11,0.21333333333333335
+effect 5%,no ban,35,0,16,0.37333333333333335
+effect 5%,"above 400, until 400",35,16,16,0.6933333333333334
+effect 5%,"above 400, until 350",35,28,15,0.78
+effect 5%,"above 400, until 300",35,41,14,0.8
+effect 5%,"above 350, until 300",35,48,13,0.8066666666666666
+effect 5%,"above 400, until 300, all paid",35,41,14,0.11333333333333333
+effect 5%,no ban,36,0,5,0.38
+effect 5%,"above 400, until 400",36,5,5,0.53
+effect 5%,"above 400, until 350",36,10,4,0.6433333333333333
+effect 5%,"above 400, until 300",36,23,4,0.7533333333333333
+effect 5%,"above 350, until 300",36,31,4,0.7866666666666666
+effect 5%,"above 400, until 300, all paid",36,23,4,0.23
+effect 5%,no ban,37,0,14,0.39666666666666667
+effect 5%,"above 400, until 400",37,14,14,0.6733333333333333
+effect 5%,"above 400, until 350",37,19,14,0.7266666666666667
+effect 5%,"above 400, until 300",37,21,14,0.7366666666666667
+effect 5%,"above 350, until 300",37,36,13,0.79
+effect 5%,"above 400, until 300, all paid",37,21,14,0.26
+effect 5%,no ban,38,0,6,0.36666666666666664
+effect 5%,"above 400, until 400",38,6,6,0.5733333333333334
+effect 5%,"above 400, until 350",38,9,5,0.6433333333333333
+effect 5%,"above 400, until 300",38,19,5,0.7233333333333334
+effect 5%,"above 350, until 300",38,27,5,0.7733333333333333
+effect 5%,"above 400, until 300, all paid",38,19,5,0.2633333333333333
+effect 5%,no ban,39,0,4,0.3566666666666667
+effect 5%,"above 400, until 400",39,4,4,0.5133333333333333
+effect 5%,"above 400, until 350",39,5,4,0.5533333333333333
+effect 5%,"above 400, until 300",39,15,4,0.6933333333333334
+effect 5%,"above 350, until 300",39,24,4,0.7533333333333333
+effect 5%,"above 400, until 300, all paid",39,15,4,0.29333333333333333
+effect 5%,no ban,40,0,3,0.31666666666666665
+effect 5%,"above 400, until 400",40,3,3,0.45
+effect 5%,"above 400, until 350",40,6,3,0.5266666666666666
+effect 5%,"above 400, until 300",40,9,3,0.6033333333333334
+effect 5%,"above 350, until 300",40,30,3,0.7066666666666667
+effect 5%,"above 400, until 300, all paid",40,9,3,0.2733333333333333
+effect 5%,no ban,41,0,0,0.36
+effect 5%,"above 400, until 400",41,0,0,0.36
+effect 5%,"above 400, until 350",41,0,0,0.36
+effect 5%,"above 400, until 300",41,0,0,0.36
+effect 5%,"above 350, until 300",41,16,0,0.6433333333333333
+effect 5%,"above 400, until 300, all paid",41,0,0,0.36
+effect 5%,no ban,42,0,12,0.3433333333333333
+effect 5%,"above 400, until 400",42,12,12,0.6066666666666667
+effect 5%,"above 400, until 350",42,17,12,0.65
+effect 5%,"above 400, until 300",42,25,12,0.6833333333333333
+effect 5%,"above 350, until 300",42,34,12,0.7166666666666667
+effect 5%,"above 400, until 300, all paid",42,25,12,0.18666666666666668
+effect 5%,no ban,43,0,8,0.34
+effect 5%,"above 400, until 400",43,8,8,0.5833333333333334
+effect 5%,"above 400, until 350",43,14,8,0.63
+effect 5%,"above 400, until 300",43,20,8,0.6733333333333333
+effect 5%,"above 350, until 300",43,26,8,0.69
+effect 5%,"above 400, until 300, all paid",43,20,8,0.2
+effect 5%,no ban,44,0,3,0.31666666666666665
+effect 5%,"above 400, until 400",44,3,3,0.4533333333333333
+effect 5%,"above 400, until 350",44,5,3,0.5233333333333333
+effect 5%,"above 400, until 300",44,9,3,0.5933333333333334
+effect 5%,"above 350, until 300",44,21,2,0.6733333333333333
+effect 5%,"above 400, until 300, all paid",44,9,3,0.26
+effect 5%,no ban,45,0,0,0.3566666666666667
+effect 5%,"above 400, until 400",45,0,0,0.3566666666666667
+effect 5%,"above 400, until 350",45,0,0,0.3566666666666667
+effect 5%,"above 400, until 300",45,0,0,0.3566666666666667
+effect 5%,"above 350, until 300",45,11,0,0.61
+effect 5%,"above 400, until 300, all paid",45,0,0,0.3566666666666667
+effect 5%,no ban,46,0,0,0.34
+effect 5%,"above 400, until 400",46,0,0,0.34
+effect 5%,"above 400, until 350",46,0,0,0.34
+effect 5%,"above 400, until 300",46,0,0,0.34
+effect 5%,"above 350, until 300",46,15,0,0.6366666666666667
+effect 5%,"above 400, until 300, all paid",46,0,0,0.34
+effect 5%,no ban,47,0,3,0.37
+effect 5%,"above 400, until 400",47,3,3,0.4633333333333333
+effect 5%,"above 400, until 350",47,8,3,0.5566666666666666
+effect 5%,"above 400, until 300",47,22,3,0.6833333333333333
+effect 5%,"above 350, until 300",47,28,3,0.7
+effect 5%,"above 400, until 300, all paid",47,22,3,0.20666666666666667
+effect 5%,no ban,48,0,10,0.34
+effect 5%,"above 400, until 400",48,9,9,0.6
+effect 5%,"above 400, until 350",48,18,9,0.6666666666666666
+effect 5%,"above 400, until 300",48,34,8,0.7166666666666667
+effect 5%,"above 350, until 300",48,40,8,0.73
+effect 5%,"above 400, until 300, all paid",48,34,8,0.15666666666666668
+effect 5%,no ban,49,0,4,0.31666666666666665
+effect 5%,"above 400, until 400",49,4,4,0.49
+effect 5%,"above 400, until 350",49,5,4,0.5233333333333333
+effect 5%,"above 400, until 300",49,8,4,0.5633333333333334
+effect 5%,"above 350, until 300",49,14,4,0.63
+effect 5%,"above 400, until 300, all paid",49,8,4,0.27
+effect 5%,no ban,50,0,2,0.3233333333333333
+effect 5%,"above 400, until 400",50,2,2,0.4066666666666667
+effect 5%,"above 400, until 350",50,4,2,0.48333333333333334
+effect 5%,"above 400, until 300",50,11,2,0.61
+effect 5%,"above 350, until 300",50,21,2,0.6633333333333333
+effect 5%,"above 400, until 300, all paid",50,11,2,0.29
+effect 5%,no ban,51,0,0,0.3233333333333333
+effect 5%,"above 400, until 400",51,0,0,0.3233333333333333
+effect 5%,"above 400, until 350",51,0,0,0.3233333333333333
+effect 5%,"above 400, until 300",51,0,0,0.3233333333333333
+effect 5%,"above 350, until 300",51,14,0,0.6366666666666667
+effect 5%,"above 400, until 300, all paid",51,0,0,0.3233333333333333
+effect 5%,no ban,52,0,12,0.31
+effect 5%,"above 400, until 400",52,10,10,0.6033333333333334
+effect 5%,"above 400, until 350",52,13,10,0.6366666666666667
+effect 5%,"above 400, until 300",52,25,9,0.6866666666666666
+effect 5%,"above 350, until 300",52,36,9,0.71
+effect 5%,"above 400, until 300, all paid",52,25,9,0.17
+effect 5%,no ban,53,0,5,0.3566666666666667
+effect 5%,"above 400, until 400",53,5,5,0.49666666666666665
+effect 5%,"above 400, until 350",53,10,4,0.59
+effect 5%,"above 400, until 300",53,21,4,0.6766666666666666
+effect 5%,"above 350, until 300",53,34,4,0.71
+effect 5%,"above 400, until 300, all paid",53,21,4,0.22
+effect 5%,no ban,54,0,4,0.33666666666666667
+effect 5%,"above 400, until 400",54,4,4,0.47333333333333333
+effect 5%,"above 400, until 350",54,6,4,0.51
+effect 5%,"above 400, until 300",54,10,4,0.59
+effect 5%,"above 350, until 300",54,18,3,0.6533333333333333
+effect 5%,"above 400, until 300, all paid",54,10,4,0.28
+effect 5%,no ban,55,0,3,0.36666666666666664
+effect 5%,"above 400, until 400",55,3,3,0.4633333333333333
+effect 5%,"above 400, until 350",55,7,3,0.56
+effect 5%,"above 400, until 300",55,9,3,0.5766666666666667
+effect 5%,"above 350, until 300",55,21,3,0.6766666666666666
+effect 5%,"above 400, until 300, all paid",55,9,3,0.31333333333333335
+effect 5%,no ban,56,0,16,0.33
+effect 5%,"above 400, until 400",56,16,16,0.64
+effect 5%,"above 400, until 350",56,26,15,0.6866666666666666
+effect 5%,"above 400, until 300",56,36,14,0.7233333333333334
+effect 5%,"above 350, until 300",56,40,14,0.7266666666666667
+effect 5%,"above 400, until 300, all paid",56,36,14,0.11333333333333333
+effect 5%,no ban,57,0,1,0.32666666666666666
+effect 5%,"above 400, until 400",57,1,1,0.3566666666666667
+effect 5%,"above 400, until 350",57,2,1,0.4166666666666667
+effect 5%,"above 400, until 300",57,12,1,0.6166666666666667
+effect 5%,"above 350, until 300",57,31,1,0.7066666666666667
+effect 5%,"above 400, until 300, all paid",57,12,1,0.27666666666666667
+effect 5%,no ban,58,0,5,0.37
+effect 5%,"above 400, until 400",58,5,5,0.51
+effect 5%,"above 400, until 350",58,9,5,0.5833333333333334
+effect 5%,"above 400, until 300",58,15,5,0.6433333333333333
+effect 5%,"above 350, until 300",58,45,4,0.7333333333333333
+effect 5%,"above 400, until 300, all paid",58,15,5,0.29333333333333333
+effect 5%,no ban,59,0,9,0.33666666666666667
+effect 5%,"above 400, until 400",59,9,9,0.5833333333333334
+effect 5%,"above 400, until 350",59,11,9,0.6
+effect 5%,"above 400, until 300",59,16,9,0.6333333333333333
+effect 5%,"above 350, until 300",59,23,9,0.6833333333333333
+effect 5%,"above 400, until 300, all paid",59,16,9,0.2633333333333333
+effect 5%,no ban,60,0,4,0.31666666666666665
+effect 5%,"above 400, until 400",60,4,4,0.47333333333333333
+effect 5%,"above 400, until 350",60,9,4,0.6366666666666667
+effect 5%,"above 400, until 300",60,12,4,0.6633333333333333
+effect 5%,"above 350, until 300",60,18,4,0.71
+effect 5%,"above 400, until 300, all paid",60,12,4,0.26666666666666666
+effect 5%,no ban,61,0,14,0.36
+effect 5%,"above 400, until 400",61,14,14,0.6766666666666666
+effect 5%,"above 400, until 350",61,16,14,0.69
+effect 5%,"above 400, until 300",61,25,14,0.7366666666666667
+effect 5%,"above 350, until 300",61,31,13,0.75
+effect 5%,"above 400, until 300, all paid",61,25,14,0.21666666666666667
+effect 5%,no ban,62,0,10,0.36333333333333334
+effect 5%,"above 400, until 400",62,10,10,0.65
+effect 5%,"above 400, until 350",62,13,10,0.68
+effect 5%,"above 400, until 300",62,31,9,0.7533333333333333
+effect 5%,"above 350, until 300",62,38,6,0.77
+effect 5%,"above 400, until 300, all paid",62,31,9,0.19
+effect 5%,no ban,63,0,1,0.36333333333333334
+effect 5%,"above 400, until 400",63,1,1,0.41
+effect 5%,"above 400, until 350",63,2,1,0.4266666666666667
+effect 5%,"above 400, until 300",63,4,1,0.5033333333333333
+effect 5%,"above 350, until 300",63,25,1,0.74
+effect 5%,"above 400, until 300, all paid",63,4,1,0.35333333333333333
+effect 5%,no ban,64,0,1,0.34
+effect 5%,"above 400, until 400",64,1,1,0.4066666666666667
+effect 5%,"above 400, until 350",64,2,1,0.45
+effect 5%,"above 400, until 300",64,5,1,0.5566666666666666
+effect 5%,"above 350, until 300",64,16,0,0.69
+effect 5%,"above 400, until 300, all paid",64,5,1,0.31333333333333335
+effect 5%,no ban,65,0,0,0.33
+effect 5%,"above 400, until 400",65,0,0,0.33
+effect 5%,"above 400, until 350",65,0,0,0.33
+effect 5%,"above 400, until 300",65,0,0,0.33
+effect 5%,"above 350, until 300",65,22,0,0.73
+effect 5%,"above 400, until 300, all paid",65,0,0,0.33
+effect 5%,no ban,66,0,3,0.35
+effect 5%,"above 400, until 400",66,2,2,0.43666666666666665
+effect 5%,"above 400, until 350",66,3,2,0.4666666666666667
+effect 5%,"above 400, until 300",66,8,2,0.6133333333333333
+effect 5%,"above 350, until 300",66,34,2,0.76
+effect 5%,"above 400, until 300, all paid",66,8,2,0.31666666666666665
+effect 5%,no ban,67,0,2,0.3433333333333333
+effect 5%,"above 400, until 400",67,2,2,0.43333333333333335
+effect 5%,"above 400, until 350",67,2,2,0.43333333333333335
+effect 5%,"above 400, until 300",67,10,2,0.64
+effect 5%,"above 350, until 300",67,26,2,0.7433333333333333
+effect 5%,"above 400, until 300, all paid",67,10,2,0.2733333333333333
+effect 5%,no ban,68,0,2,0.35
+effect 5%,"above 400, until 400",68,2,2,0.43
+effect 5%,"above 400, until 350",68,3,2,0.48
+effect 5%,"above 400, until 300",68,8,2,0.6166666666666667
+effect 5%,"above 350, until 300",68,32,2,0.7533333333333333
+effect 5%,"above 400, until 300, all paid",68,8,2,0.2833333333333333
+effect 5%,no ban,69,0,11,0.35333333333333333
+effect 5%,"above 400, until 400",69,8,8,0.5966666666666667
+effect 5%,"above 400, until 350",69,16,7,0.6933333333333334
+effect 5%,"above 400, until 300",69,28,7,0.75
+effect 5%,"above 350, until 300",69,43,6,0.7833333333333333
+effect 5%,"above 400, until 300, all paid",69,28,7,0.19666666666666666
+effect 5%,no ban,70,0,7,0.36333333333333334
+effect 5%,"above 400, until 400",70,6,6,0.5333333333333333
+effect 5%,"above 400, until 350",70,7,6,0.5666666666666667
+effect 5%,"above 400, until 300",70,18,6,0.66
+effect 5%,"above 350, until 300",70,19,6,0.66
+effect 5%,"above 400, until 300, all paid",70,18,6,0.24333333333333335
+effect 5%,no ban,71,0,3,0.34
+effect 5%,"above 400, until 400",71,2,2,0.44
+effect 5%,"above 400, until 350",71,6,2,0.5533333333333333
+effect 5%,"above 400, until 300",71,9,2,0.5966666666666667
+effect 5%,"above 350, until 300",71,16,2,0.6366666666666667
+effect 5%,"above 400, until 300, all paid",71,9,2,0.31666666666666665
+effect 5%,no ban,72,0,6,0.37666666666666665
+effect 5%,"above 400, until 400",72,6,6,0.54
+effect 5%,"above 400, until 350",72,7,6,0.5533333333333333
+effect 5%,"above 400, until 300",72,11,6,0.6066666666666667
+effect 5%,"above 350, until 300",72,14,6,0.6233333333333333
+effect 5%,"above 400, until 300, all paid",72,11,6,0.3
+effect 5%,no ban,73,0,8,0.37
+effect 5%,"above 400, until 400",73,7,7,0.5466666666666666
+effect 5%,"above 400, until 350",73,9,7,0.58
+effect 5%,"above 400, until 300",73,10,7,0.59
+effect 5%,"above 350, until 300",73,21,7,0.6533333333333333
+effect 5%,"above 400, until 300, all paid",73,10,7,0.31666666666666665
+effect 5%,no ban,74,0,9,0.35333333333333333
+effect 5%,"above 400, until 400",74,9,9,0.58
+effect 5%,"above 400, until 350",74,16,9,0.6466666666666666
+effect 5%,"above 400, until 300",74,38,8,0.71
+effect 5%,"above 350, until 300",74,46,8,0.7366666666666667
+effect 5%,"above 400, until 300, all paid",74,38,8,0.17666666666666667
+effect 5%,no ban,75,0,0,0.36333333333333334
+effect 5%,"above 400, until 400",75,0,0,0.36333333333333334
+effect 5%,"above 400, until 350",75,0,0,0.36333333333333334
+effect 5%,"above 400, until 300",75,0,0,0.36333333333333334
+effect 5%,"above 350, until 300",75,17,0,0.6366666666666667
+effect 5%,"above 400, until 300, all paid",75,0,0,0.36333333333333334
+effect 5%,no ban,76,0,6,0.3466666666666667
+effect 5%,"above 400, until 400",76,6,6,0.56
+effect 5%,"above 400, until 350",76,10,5,0.5966666666666667
+effect 5%,"above 400, until 300",76,23,5,0.6766666666666666
+effect 5%,"above 350, until 300",76,26,5,0.68
+effect 5%,"above 400, until 300, all paid",76,23,5,0.23666666666666666
+effect 5%,no ban,77,0,1,0.3466666666666667
+effect 5%,"above 400, until 400",77,1,1,0.39
+effect 5%,"above 400, until 350",77,2,1,0.41
+effect 5%,"above 400, until 300",77,9,1,0.58
+effect 5%,"above 350, until 300",77,18,1,0.6433333333333333
+effect 5%,"above 400, until 300, all paid",77,9,1,0.30333333333333334
+effect 5%,no ban,78,0,7,0.37333333333333335
+effect 5%,"above 400, until 400",78,7,7,0.5666666666666667
+effect 5%,"above 400, until 350",78,11,7,0.6
+effect 5%,"above 400, until 300",78,22,7,0.67
+effect 5%,"above 350, until 300",78,35,7,0.71
+effect 5%,"above 400, until 300, all paid",78,22,7,0.24666666666666667
+effect 5%,no ban,79,0,0,0.3433333333333333
+effect 5%,"above 400, until 400",79,0,0,0.3433333333333333
+effect 5%,"above 400, until 350",79,0,0,0.3433333333333333
+effect 5%,"above 400, until 300",79,0,0,0.3433333333333333
+effect 5%,"above 350, until 300",79,20,0,0.66
+effect 5%,"above 400, until 300, all paid",79,0,0,0.3433333333333333
+effect 5%,no ban,80,0,6,0.36333333333333334
+effect 5%,"above 400, until 400",80,6,6,0.54
+effect 5%,"above 400, until 350",80,13,6,0.61
+effect 5%,"above 400, until 300",80,15,6,0.6266666666666667
+effect 5%,"above 350, until 300",80,19,4,0.64
+effect 5%,"above 400, until 300, all paid",80,15,6,0.2633333333333333
+effect 5%,no ban,81,0,9,0.3433333333333333
+effect 5%,"above 400, until 400",81,9,9,0.59
+effect 5%,"above 400, until 350",81,10,9,0.59
+effect 5%,"above 400, until 300",81,19,9,0.6366666666666667
+effect 5%,"above 350, until 300",81,33,9,0.68
+effect 5%,"above 400, until 300, all paid",81,19,9,0.21
+effect 5%,no ban,82,0,0,0.33
+effect 5%,"above 400, until 400",82,0,0,0.33
+effect 5%,"above 400, until 350",82,0,0,0.33
+effect 5%,"above 400, until 300",82,0,0,0.33
+effect 5%,"above 350, until 300",82,12,0,0.61
+effect 5%,"above 400, until 300, all paid",82,0,0,0.33
+effect 5%,no ban,83,0,1,0.37
+effect 5%,"above 400, until 400",83,1,1,0.4
+effect 5%,"above 400, until 350",83,3,1,0.45
+effect 5%,"above 400, until 300",83,7,1,0.5366666666666666
+effect 5%,"above 350, until 300",83,9,1,0.58
+effect 5%,"above 400, until 300, all paid",83,7,1,0.32666666666666666
+effect 5%,no ban,84,0,4,0.36
+effect 5%,"above 400, until 400",84,4,4,0.49
+effect 5%,"above 400, until 350",84,9,4,0.5833333333333334
+effect 5%,"above 400, until 300",84,15,3,0.6233333333333333
+effect 5%,"above 350, until 300",84,46,2,0.73
+effect 5%,"above 400, until 300, all paid",84,15,3,0.27
+effect 5%,no ban,85,0,2,0.35
+effect 5%,"above 400, until 400",85,2,2,0.41333333333333333
+effect 5%,"above 400, until 350",85,4,2,0.47
+effect 5%,"above 400, until 300",85,7,2,0.5533333333333333
+effect 5%,"above 350, until 300",85,21,2,0.6466666666666666
+effect 5%,"above 400, until 300, all paid",85,7,2,0.30666666666666664
+effect 5%,no ban,86,0,7,0.38
+effect 5%,"above 400, until 400",86,6,6,0.5133333333333333
+effect 5%,"above 400, until 350",86,9,6,0.5633333333333334
+effect 5%,"above 400, until 300",86,11,6,0.59
+effect 5%,"above 350, until 300",86,20,5,0.64
+effect 5%,"above 400, until 300, all paid",86,11,6,0.31333333333333335
+effect 5%,no ban,87,0,4,0.37
+effect 5%,"above 400, until 400",87,4,4,0.4766666666666667
+effect 5%,"above 400, until 350",87,6,4,0.53
+effect 5%,"above 400, until 300",87,14,3,0.62
+effect 5%,"above 350, until 300",87,20,3,0.6466666666666666
+effect 5%,"above 400, until 300, all paid",87,14,3,0.29
+effect 5%,no ban,88,0,3,0.36333333333333334
+effect 5%,"above 400, until 400",88,3,3,0.4533333333333333
+effect 5%,"above 400, until 350",88,5,3,0.5
+effect 5%,"above 400, until 300",88,13,3,0.5933333333333334
+effect 5%,"above 350, until 300",88,30,2,0.68
+effect 5%,"above 400, until 300, all paid",88,13,3,0.2733333333333333
+effect 5%,no ban,89,0,6,0.3333333333333333
+effect 5%,"above 400, until 400",89,5,5,0.5066666666666667
+effect 5%,"above 400, until 350",89,9,5,0.5766666666666667
+effect 5%,"above 400, until 300",89,19,5,0.6466666666666666
+effect 5%,"above 350, until 300",89,23,5,0.6566666666666666
+effect 5%,"above 400, until 300, all paid",89,19,5,0.24
+effect 5%,no ban,90,0,1,0.34
+effect 5%,"above 400, until 400",90,1,1,0.37
+effect 5%,"above 400, until 350",90,4,1,0.45
+effect 5%,"above 400, until 300",90,11,1,0.5733333333333334
+effect 5%,"above 350, until 300",90,16,1,0.63
+effect 5%,"above 400, until 300, all paid",90,11,1,0.26666666666666666
+effect 5%,no ban,91,0,1,0.32
+effect 5%,"above 400, until 400",91,1,1,0.35333333333333333
+effect 5%,"above 400, until 350",91,1,1,0.35333333333333333
+effect 5%,"above 400, until 300",91,13,1,0.6166666666666667
+effect 5%,"above 350, until 300",91,20,1,0.6466666666666666
+effect 5%,"above 400, until 300, all paid",91,13,1,0.25
+effect 5%,no ban,92,0,6,0.3
+effect 5%,"above 400, until 400",92,6,6,0.5066666666666667
+effect 5%,"above 400, until 350",92,12,6,0.5966666666666667
+effect 5%,"above 400, until 300",92,13,6,0.6033333333333334
+effect 5%,"above 350, until 300",92,14,6,0.6166666666666667
+effect 5%,"above 400, until 300, all paid",92,13,6,0.23
+effect 5%,no ban,93,0,2,0.29333333333333333
+effect 5%,"above 400, until 400",93,2,2,0.3933333333333333
+effect 5%,"above 400, until 350",93,5,2,0.4633333333333333
+effect 5%,"above 400, until 300",93,18,2,0.6366666666666667
+effect 5%,"above 350, until 300",93,25,2,0.67
+effect 5%,"above 400, until 300, all paid",93,18,2,0.20666666666666667
+effect 5%,no ban,94,0,14,0.31
+effect 5%,"above 400, until 400",94,13,13,0.61
+effect 5%,"above 400, until 350",94,17,13,0.6433333333333333
+effect 5%,"above 400, until 300",94,27,12,0.68
+effect 5%,"above 350, until 300",94,41,11,0.7066666666666667
+effect 5%,"above 400, until 300, all paid",94,27,12,0.18
+effect 5%,no ban,95,0,13,0.33
+effect 5%,"above 400, until 400",95,12,12,0.6066666666666667
+effect 5%,"above 400, until 350",95,13,12,0.6166666666666667
+effect 5%,"above 400, until 300",95,28,12,0.6833333333333333
+effect 5%,"above 350, until 300",95,52,12,0.7133333333333334
+effect 5%,"above 400, until 300, all paid",95,28,12,0.17333333333333334
+effect 5%,no ban,96,0,6,0.33
+effect 5%,"above 400, until 400",96,6,6,0.51
+effect 5%,"above 400, until 350",96,10,6,0.5766666666666667
+effect 5%,"above 400, until 300",96,16,6,0.6166666666666667
+effect 5%,"above 350, until 300",96,33,6,0.69
+effect 5%,"above 400, until 300, all paid",96,16,6,0.25333333333333335
+effect 5%,no ban,97,0,1,0.32666666666666666
+effect 5%,"above 400, until 400",97,1,1,0.3466666666666667
+effect 5%,"above 400, until 350",97,5,1,0.49
+effect 5%,"above 400, until 300",97,7,1,0.53
+effect 5%,"above 350, until 300",97,24,1,0.6633333333333333
+effect 5%,"above 400, until 300, all paid",97,7,1,0.26666666666666666
+effect 5%,no ban,98,0,0,0.3433333333333333
+effect 5%,"above 400, until 400",98,0,0,0.3433333333333333
+effect 5%,"above 400, until 350",98,0,0,0.3433333333333333
+effect 5%,"above 400, until 300",98,0,0,0.3433333333333333
+effect 5%,"above 350, until 300",98,13,0,0.6
+effect 5%,"above 400, until 300, all paid",98,0,0,0.3433333333333333
+effect 5%,no ban,99,0,0,0.35
+effect 5%,"above 400, until 400",99,0,0,0.35
+effect 5%,"above 400, until 350",99,0,0,0.35
+effect 5%,"above 400, until 300",99,0,0,0.35
+effect 5%,"above 350, until 300",99,36,0,0.7
+effect 5%,"above 400, until 300, all paid",99,0,0,0.35
+effect 10%,no ban,0,0,14,0.34
+effect 10%,"above 400, until 400",0,11,11,0.61
+effect 10%,"above 400, until 350",0,19,9,0.66
+effect 10%,"above 400, until 300",0,27,8,0.6933333333333334
+effect 10%,"above 350, until 300",0,30,8,0.7033333333333334
+effect 10%,"above 400, until 300, all paid",0,27,8,0.18666666666666668
+effect 10%,no ban,1,0,1,0.31333333333333335
+effect 10%,"above 400, until 400",1,1,1,0.36
+effect 10%,"above 400, until 350",1,2,1,0.4
+effect 10%,"above 400, until 300",1,2,1,0.4
+effect 10%,"above 350, until 300",1,9,1,0.59
+effect 10%,"above 400, until 300, all paid",1,2,1,0.2866666666666667
+effect 10%,no ban,2,0,13,0.3566666666666667
+effect 10%,"above 400, until 400",2,10,10,0.58
+effect 10%,"above 400, until 350",2,15,10,0.6366666666666667
+effect 10%,"above 400, until 300",2,17,10,0.67
+effect 10%,"above 350, until 300",2,21,9,0.6766666666666666
+effect 10%,"above 400, until 300, all paid",2,17,10,0.22666666666666666
+effect 10%,no ban,3,0,7,0.3233333333333333
+effect 10%,"above 400, until 400",3,5,5,0.4766666666666667
+effect 10%,"above 400, until 350",3,9,4,0.5733333333333334
+effect 10%,"above 400, until 300",3,15,4,0.6333333333333333
+effect 10%,"above 350, until 300",3,24,2,0.6866666666666666
+effect 10%,"above 400, until 300, all paid",3,15,4,0.23333333333333334
+effect 10%,no ban,4,0,4,0.37
+effect 10%,"above 400, until 400",4,4,4,0.4766666666666667
+effect 10%,"above 400, until 350",4,7,4,0.5233333333333333
+effect 10%,"above 400, until 300",4,11,4,0.62
+effect 10%,"above 350, until 300",4,26,3,0.6966666666666667
+effect 10%,"above 400, until 300, all paid",4,11,4,0.2966666666666667
+effect 10%,no ban,5,0,10,0.37333333333333335
+effect 10%,"above 400, until 400",5,8,8,0.58
+effect 10%,"above 400, until 350",5,17,8,0.6466666666666666
+effect 10%,"above 400, until 300",5,36,8,0.7233333333333334
+effect 10%,"above 350, until 300",5,43,7,0.73
+effect 10%,"above 400, until 300, all paid",5,36,8,0.13333333333333333
+effect 10%,no ban,6,0,0,0.3233333333333333
+effect 10%,"above 400, until 400",6,0,0,0.3233333333333333
+effect 10%,"above 400, until 350",6,0,0,0.3233333333333333
+effect 10%,"above 400, until 300",6,0,0,0.3233333333333333
+effect 10%,"above 350, until 300",6,14,0,0.63
+effect 10%,"above 400, until 300, all paid",6,0,0,0.3233333333333333
+effect 10%,no ban,7,0,3,0.3433333333333333
+effect 10%,"above 400, until 400",7,3,3,0.45666666666666667
+effect 10%,"above 400, until 350",7,5,3,0.49666666666666665
+effect 10%,"above 400, until 300",7,7,3,0.5266666666666666
+effect 10%,"above 350, until 300",7,20,3,0.67
+effect 10%,"above 400, until 300, all paid",7,7,3,0.29
+effect 10%,no ban,8,0,5,0.31666666666666665
+effect 10%,"above 400, until 400",8,4,4,0.47333333333333333
+effect 10%,"above 400, until 350",8,8,4,0.5833333333333334
+effect 10%,"above 400, until 300",8,15,4,0.6366666666666667
+effect 10%,"above 350, until 300",8,20,4,0.6766666666666666
+effect 10%,"above 400, until 300, all paid",8,15,4,0.25666666666666665
+effect 10%,no ban,9,0,6,0.32
+effect 10%,"above 400, until 400",9,6,6,0.54
+effect 10%,"above 400, until 350",9,8,6,0.57
+effect 10%,"above 400, until 300",9,15,6,0.64
+effect 10%,"above 350, until 300",9,25,6,0.69
+effect 10%,"above 400, until 300, all paid",9,15,6,0.21666666666666667
+effect 10%,no ban,10,0,4,0.32
+effect 10%,"above 400, until 400",10,4,4,0.4666666666666667
+effect 10%,"above 400, until 350",10,5,4,0.4866666666666667
+effect 10%,"above 400, until 300",10,17,4,0.62
+effect 10%,"above 350, until 300",10,33,3,0.6866666666666666
+effect 10%,"above 400, until 300, all paid",10,17,4,0.21
+effect 10%,no ban,11,0,4,0.33666666666666667
+effect 10%,"above 400, until 400",11,4,4,0.46
+effect 10%,"above 400, until 350",11,10,4,0.5866666666666667
+effect 10%,"above 400, until 300",11,20,3,0.63
+effect 10%,"above 350, until 300",11,24,3,0.6433333333333333
+effect 10%,"above 400, until 300, all paid",11,20,3,0.21666666666666667
+effect 10%,no ban,12,0,2,0.33
+effect 10%,"above 400, until 400",12,2,2,0.4066666666666667
+effect 10%,"above 400, until 350",12,5,2,0.47333333333333333
+effect 10%,"above 400, until 300",12,6,2,0.5066666666666667
+effect 10%,"above 350, until 300",12,21,1,0.64
+effect 10%,"above 400, until 300, all paid",12,6,2,0.2966666666666667
+effect 10%,no ban,13,0,2,0.3433333333333333
+effect 10%,"above 400, until 400",13,2,2,0.3933333333333333
+effect 10%,"above 400, until 350",13,4,2,0.47
+effect 10%,"above 400, until 300",13,11,2,0.58
+effect 10%,"above 350, until 300",13,12,1,0.5866666666666667
+effect 10%,"above 400, until 300, all paid",13,11,2,0.27666666666666667
+effect 10%,no ban,14,0,6,0.3333333333333333
+effect 10%,"above 400, until 400",14,5,5,0.49
+effect 10%,"above 400, until 350",14,6,5,0.51
+effect 10%,"above 400, until 300",14,8,5,0.5433333333333333
+effect 10%,"above 350, until 300",14,22,3,0.64
+effect 10%,"above 400, until 300, all paid",14,8,5,0.3
+effect 10%,no ban,15,0,4,0.3
+effect 10%,"above 400, until 400",15,4,4,0.4533333333333333
+effect 10%,"above 400, until 350",15,7,4,0.5366666666666666
+effect 10%,"above 400, until 300",15,10,4,0.5766666666666667
+effect 10%,"above 350, until 300",15,27,2,0.66
+effect 10%,"above 400, until 300, all paid",15,10,4,0.25333333333333335
+effect 10%,no ban,16,0,5,0.32666666666666666
+effect 10%,"above 400, until 400",16,4,4,0.47333333333333333
+effect 10%,"above 400, until 350",16,9,3,0.56
+effect 10%,"above 400, until 300",16,14,2,0.61
+effect 10%,"above 350, until 300",16,24,1,0.6466666666666666
+effect 10%,"above 400, until 300, all paid",16,14,2,0.27
+effect 10%,no ban,17,0,7,0.31
+effect 10%,"above 400, until 400",17,7,7,0.5133333333333333
+effect 10%,"above 400, until 350",17,10,7,0.5666666666666667
+effect 10%,"above 400, until 300",17,30,6,0.6733333333333333
+effect 10%,"above 350, until 300",17,35,4,0.6866666666666666
+effect 10%,"above 400, until 300, all paid",17,30,6,0.14666666666666667
+effect 10%,no ban,18,0,4,0.31
+effect 10%,"above 400, until 400",18,3,3,0.44
+effect 10%,"above 400, until 350",18,5,3,0.4866666666666667
+effect 10%,"above 400, until 300",18,13,2,0.5866666666666667
+effect 10%,"above 350, until 300",18,27,2,0.6633333333333333
+effect 10%,"above 400, until 300, all paid",18,13,2,0.24666666666666667
+effect 10%,no ban,19,0,11,0.29
+effect 10%,"above 400, until 400",19,9,9,0.57
+effect 10%,"above 400, until 350",19,18,8,0.6233333333333333
+effect 10%,"above 400, until 300",19,26,7,0.6566666666666666
+effect 10%,"above 350, until 300",19,45,6,0.7
+effect 10%,"above 400, until 300, all paid",19,26,7,0.16333333333333333
+effect 10%,no ban,20,0,11,0.37
+effect 10%,"above 400, until 400",20,9,9,0.6366666666666667
+effect 10%,"above 400, until 350",20,16,9,0.7066666666666667
+effect 10%,"above 400, until 300",20,44,9,0.78
+effect 10%,"above 350, until 300",20,53,9,0.7866666666666666
+effect 10%,"above 400, until 300, all paid",20,44,9,0.10666666666666667
+effect 10%,no ban,21,0,5,0.35333333333333333
+effect 10%,"above 400, until 400",21,4,4,0.54
+effect 10%,"above 400, until 350",21,6,4,0.57
+effect 10%,"above 400, until 300",21,14,4,0.6766666666666666
+effect 10%,"above 350, until 300",21,23,4,0.74
+effect 10%,"above 400, until 300, all paid",21,14,4,0.27666666666666667
+effect 10%,no ban,22,0,1,0.36666666666666664
+effect 10%,"above 400, until 400",22,1,1,0.4033333333333333
+effect 10%,"above 400, until 350",22,5,1,0.54
+effect 10%,"above 400, until 300",22,6,1,0.5633333333333334
+effect 10%,"above 350, until 300",22,18,1,0.6966666666666667
+effect 10%,"above 400, until 300, all paid",22,6,1,0.3233333333333333
+effect 10%,no ban,23,0,3,0.41333333333333333
+effect 10%,"above 400, until 400",23,2,2,0.47
+effect 10%,"above 400, until 350",23,4,2,0.5233333333333333
+effect 10%,"above 400, until 300",23,20,2,0.7166666666666667
+effect 10%,"above 350, until 300",23,23,2,0.73
+effect 10%,"above 400, until 300, all paid",23,20,2,0.25666666666666665
+effect 10%,no ban,24,0,8,0.37666666666666665
+effect 10%,"above 400, until 400",24,6,6,0.5633333333333334
+effect 10%,"above 400, until 350",24,10,6,0.6233333333333333
+effect 10%,"above 400, until 300",24,25,5,0.7466666666666667
+effect 10%,"above 350, until 300",24,39,4,0.7666666666666667
+effect 10%,"above 400, until 300, all paid",24,25,5,0.18
+effect 10%,no ban,25,0,1,0.36666666666666664
+effect 10%,"above 400, until 400",25,1,1,0.39
+effect 10%,"above 400, until 350",25,3,1,0.49666666666666665
+effect 10%,"above 400, until 300",25,4,1,0.5233333333333333
+effect 10%,"above 350, until 300",25,13,1,0.6666666666666666
+effect 10%,"above 400, until 300, all paid",25,4,1,0.33666666666666667
+effect 10%,no ban,26,0,1,0.36333333333333334
+effect 10%,"above 400, until 400",26,1,1,0.39666666666666667
+effect 10%,"above 400, until 350",26,1,1,0.39666666666666667
+effect 10%,"above 400, until 300",26,2,1,0.4533333333333333
+effect 10%,"above 350, until 300",26,29,0,0.7533333333333333
+effect 10%,"above 400, until 300, all paid",26,2,1,0.3433333333333333
+effect 10%,no ban,27,0,8,0.38666666666666666
+effect 10%,"above 400, until 400",27,7,7,0.57
+effect 10%,"above 400, until 350",27,11,7,0.65
+effect 10%,"above 400, until 300",27,19,7,0.72
+effect 10%,"above 350, until 300",27,36,7,0.7666666666666667
+effect 10%,"above 400, until 300, all paid",27,19,7,0.27
+effect 10%,no ban,28,0,4,0.39
+effect 10%,"above 400, until 400",28,3,3,0.49666666666666665
+effect 10%,"above 400, until 350",28,7,3,0.5833333333333334
+effect 10%,"above 400, until 300",28,15,3,0.6766666666666666
+effect 10%,"above 350, until 300",28,18,3,0.7
+effect 10%,"above 400, until 300, all paid",28,15,3,0.30666666666666664
+effect 10%,no ban,29,0,10,0.37333333333333335
+effect 10%,"above 400, until 400",29,9,9,0.62
+effect 10%,"above 400, until 350",29,21,7,0.7266666666666667
+effect 10%,"above 400, until 300",29,29,6,0.75
+effect 10%,"above 350, until 300",29,38,6,0.77
+effect 10%,"above 400, until 300, all paid",29,29,6,0.17333333333333334
+effect 10%,no ban,30,0,0,0.35333333333333333
+effect 10%,"above 400, until 400",30,0,0,0.35333333333333333
+effect 10%,"above 400, until 350",30,0,0,0.35333333333333333
+effect 10%,"above 400, until 300",30,0,0,0.35333333333333333
+effect 10%,"above 350, until 300",30,20,0,0.7333333333333333
+effect 10%,"above 400, until 300, all paid",30,0,0,0.35333333333333333
+effect 10%,no ban,31,0,2,0.4066666666666667
+effect 10%,"above 400, until 400",31,2,2,0.4666666666666667
+effect 10%,"above 400, until 350",31,3,2,0.5033333333333333
+effect 10%,"above 400, until 300",31,6,2,0.59
+effect 10%,"above 350, until 300",31,16,1,0.7166666666666667
+effect 10%,"above 400, until 300, all paid",31,6,2,0.39
+effect 10%,no ban,32,0,7,0.38
+effect 10%,"above 400, until 400",32,7,7,0.5966666666666667
+effect 10%,"above 400, until 350",32,12,7,0.67
+effect 10%,"above 400, until 300",32,18,5,0.72
+effect 10%,"above 350, until 300",32,21,5,0.7433333333333333
+effect 10%,"above 400, until 300, all paid",32,18,5,0.23333333333333334
+effect 10%,no ban,33,0,13,0.38333333333333336
+effect 10%,"above 400, until 400",33,11,11,0.6566666666666666
+effect 10%,"above 400, until 350",33,17,10,0.7066666666666667
+effect 10%,"above 400, until 300",33,25,10,0.7566666666666667
+effect 10%,"above 350, until 300",33,34,10,0.79
+effect 10%,"above 400, until 300, all paid",33,25,10,0.22666666666666666
+effect 10%,no ban,34,0,12,0.37333333333333335
+effect 10%,"above 400, until 400",34,11,11,0.67
+effect 10%,"above 400, until 350",34,14,11,0.6966666666666667
+effect 10%,"above 400, until 300",34,23,11,0.7533333333333333
+effect 10%,"above 350, until 300",34,28,10,0.7733333333333333
+effect 10%,"above 400, until 300, all paid",34,23,11,0.24
+effect 10%,no ban,35,0,16,0.37333333333333335
+effect 10%,"above 400, until 400",35,16,16,0.6933333333333334
+effect 10%,"above 400, until 350",35,22,15,0.75
+effect 10%,"above 400, until 300",35,32,13,0.7833333333333333
+effect 10%,"above 350, until 300",35,45,13,0.8033333333333333
+effect 10%,"above 400, until 300, all paid",35,32,13,0.14
+effect 10%,no ban,36,0,5,0.38
+effect 10%,"above 400, until 400",36,5,5,0.53
+effect 10%,"above 400, until 350",36,10,4,0.6433333333333333
+effect 10%,"above 400, until 300",36,23,4,0.7533333333333333
+effect 10%,"above 350, until 300",36,31,2,0.7866666666666666
+effect 10%,"above 400, until 300, all paid",36,23,4,0.23
+effect 10%,no ban,37,0,14,0.39666666666666667
+effect 10%,"above 400, until 400",37,14,14,0.6733333333333333
+effect 10%,"above 400, until 350",37,15,14,0.68
+effect 10%,"above 400, until 300",37,21,13,0.7366666666666667
+effect 10%,"above 350, until 300",37,35,12,0.79
+effect 10%,"above 400, until 300, all paid",37,21,13,0.26
+effect 10%,no ban,38,0,6,0.36666666666666664
+effect 10%,"above 400, until 400",38,5,5,0.5533333333333333
+effect 10%,"above 400, until 350",38,9,5,0.6433333333333333
+effect 10%,"above 400, until 300",38,19,5,0.7233333333333334
+effect 10%,"above 350, until 300",38,27,5,0.7733333333333333
+effect 10%,"above 400, until 300, all paid",38,19,5,0.2633333333333333
+effect 10%,no ban,39,0,4,0.3566666666666667
+effect 10%,"above 400, until 400",39,4,4,0.5133333333333333
+effect 10%,"above 400, until 350",39,5,4,0.5533333333333333
+effect 10%,"above 400, until 300",39,15,4,0.6933333333333334
+effect 10%,"above 350, until 300",39,22,3,0.7333333333333333
+effect 10%,"above 400, until 300, all paid",39,15,4,0.29333333333333333
+effect 10%,no ban,40,0,3,0.31666666666666665
+effect 10%,"above 400, until 400",40,3,3,0.45
+effect 10%,"above 400, until 350",40,6,2,0.5266666666666666
+effect 10%,"above 400, until 300",40,9,2,0.6033333333333334
+effect 10%,"above 350, until 300",40,30,2,0.7066666666666667
+effect 10%,"above 400, until 300, all paid",40,9,2,0.2733333333333333
+effect 10%,no ban,41,0,0,0.36
+effect 10%,"above 400, until 400",41,0,0,0.36
+effect 10%,"above 400, until 350",41,0,0,0.36
+effect 10%,"above 400, until 300",41,0,0,0.36
+effect 10%,"above 350, until 300",41,14,0,0.62
+effect 10%,"above 400, until 300, all paid",41,0,0,0.36
+effect 10%,no ban,42,0,12,0.3433333333333333
+effect 10%,"above 400, until 400",42,12,12,0.6066666666666667
+effect 10%,"above 400, until 350",42,14,11,0.6333333333333333
+effect 10%,"above 400, until 300",42,25,11,0.6833333333333333
+effect 10%,"above 350, until 300",42,33,11,0.71
+effect 10%,"above 400, until 300, all paid",42,25,11,0.18666666666666668
+effect 10%,no ban,43,0,8,0.34
+effect 10%,"above 400, until 400",43,7,7,0.5666666666666667
+effect 10%,"above 400, until 350",43,13,6,0.6233333333333333
+effect 10%,"above 400, until 300",43,20,5,0.6733333333333333
+effect 10%,"above 350, until 300",43,25,5,0.69
+effect 10%,"above 400, until 300, all paid",43,20,5,0.2
+effect 10%,no ban,44,0,3,0.31666666666666665
+effect 10%,"above 400, until 400",44,3,3,0.4533333333333333
+effect 10%,"above 400, until 350",44,5,3,0.5233333333333333
+effect 10%,"above 400, until 300",44,9,2,0.5933333333333334
+effect 10%,"above 350, until 300",44,19,1,0.67
+effect 10%,"above 400, until 300, all paid",44,9,2,0.26
+effect 10%,no ban,45,0,0,0.3566666666666667
+effect 10%,"above 400, until 400",45,0,0,0.3566666666666667
+effect 10%,"above 400, until 350",45,0,0,0.3566666666666667
+effect 10%,"above 400, until 300",45,0,0,0.3566666666666667
+effect 10%,"above 350, until 300",45,10,0,0.6033333333333334
+effect 10%,"above 400, until 300, all paid",45,0,0,0.3566666666666667
+effect 10%,no ban,46,0,0,0.34
+effect 10%,"above 400, until 400",46,0,0,0.34
+effect 10%,"above 400, until 350",46,0,0,0.34
+effect 10%,"above 400, until 300",46,0,0,0.34
+effect 10%,"above 350, until 300",46,8,0,0.5866666666666667
+effect 10%,"above 400, until 300, all paid",46,0,0,0.34
+effect 10%,no ban,47,0,3,0.37
+effect 10%,"above 400, until 400",47,3,3,0.4633333333333333
+effect 10%,"above 400, until 350",47,8,3,0.5566666666666666
+effect 10%,"above 400, until 300",47,22,3,0.6833333333333333
+effect 10%,"above 350, until 300",47,28,3,0.7
+effect 10%,"above 400, until 300, all paid",47,22,3,0.20666666666666667
+effect 10%,no ban,48,0,10,0.34
+effect 10%,"above 400, until 400",48,9,9,0.6
+effect 10%,"above 400, until 350",48,15,9,0.6433333333333333
+effect 10%,"above 400, until 300",48,34,7,0.7166666666666667
+effect 10%,"above 350, until 300",48,40,7,0.73
+effect 10%,"above 400, until 300, all paid",48,34,7,0.15666666666666668
+effect 10%,no ban,49,0,4,0.31666666666666665
+effect 10%,"above 400, until 400",49,4,4,0.49
+effect 10%,"above 400, until 350",49,5,4,0.5233333333333333
+effect 10%,"above 400, until 300",49,8,4,0.5633333333333334
+effect 10%,"above 350, until 300",49,14,3,0.63
+effect 10%,"above 400, until 300, all paid",49,8,4,0.27
+effect 10%,no ban,50,0,2,0.3233333333333333
+effect 10%,"above 400, until 400",50,2,2,0.4066666666666667
+effect 10%,"above 400, until 350",50,2,2,0.4066666666666667
+effect 10%,"above 400, until 300",50,11,2,0.61
+effect 10%,"above 350, until 300",50,21,2,0.6633333333333333
+effect 10%,"above 400, until 300, all paid",50,11,2,0.29
+effect 10%,no ban,51,0,0,0.3233333333333333
+effect 10%,"above 400, until 400",51,0,0,0.3233333333333333
+effect 10%,"above 400, until 350",51,0,0,0.3233333333333333
+effect 10%,"above 400, until 300",51,0,0,0.3233333333333333
+effect 10%,"above 350, until 300",51,13,0,0.6266666666666667
+effect 10%,"above 400, until 300, all paid",51,0,0,0.3233333333333333
+effect 10%,no ban,52,0,12,0.31
+effect 10%,"above 400, until 400",52,10,10,0.6033333333333334
+effect 10%,"above 400, until 350",52,13,9,0.6366666666666667
+effect 10%,"above 400, until 300",52,21,7,0.67
+effect 10%,"above 350, until 300",52,32,7,0.6966666666666667
+effect 10%,"above 400, until 300, all paid",52,21,7,0.19666666666666666
+effect 10%,no ban,53,0,5,0.3566666666666667
+effect 10%,"above 400, until 400",53,5,5,0.49666666666666665
+effect 10%,"above 400, until 350",53,10,4,0.59
+effect 10%,"above 400, until 300",53,20,4,0.6766666666666666
+effect 10%,"above 350, until 300",53,33,4,0.71
+effect 10%,"above 400, until 300, all paid",53,20,4,0.22666666666666666
+effect 10%,no ban,54,0,4,0.33666666666666667
+effect 10%,"above 400, until 400",54,4,4,0.47333333333333333
+effect 10%,"above 400, until 350",54,6,4,0.51
+effect 10%,"above 400, until 300",54,10,4,0.59
+effect 10%,"above 350, until 300",54,18,3,0.6533333333333333
+effect 10%,"above 400, until 300, all paid",54,10,4,0.28
+effect 10%,no ban,55,0,3,0.36666666666666664
+effect 10%,"above 400, until 400",55,3,3,0.4633333333333333
+effect 10%,"above 400, until 350",55,7,3,0.56
+effect 10%,"above 400, until 300",55,9,2,0.5766666666666667
+effect 10%,"above 350, until 300",55,21,2,0.6766666666666666
+effect 10%,"above 400, until 300, all paid",55,9,2,0.31333333333333335
+effect 10%,no ban,56,0,16,0.33
+effect 10%,"above 400, until 400",56,15,15,0.6366666666666667
+effect 10%,"above 400, until 350",56,26,13,0.6866666666666666
+effect 10%,"above 400, until 300",56,32,13,0.71
+effect 10%,"above 350, until 300",56,38,10,0.7266666666666667
+effect 10%,"above 400, until 300, all paid",56,32,13,0.15333333333333332
+effect 10%,no ban,57,0,1,0.32666666666666666
+effect 10%,"above 400, until 400",57,1,1,0.3566666666666667
+effect 10%,"above 400, until 350",57,2,1,0.4166666666666667
+effect 10%,"above 400, until 300",57,12,1,0.6166666666666667
+effect 10%,"above 350, until 300",57,29,1,0.7
+effect 10%,"above 400, until 300, all paid",57,12,1,0.27666666666666667
+effect 10%,no ban,58,0,5,0.37
+effect 10%,"above 400, until 400",58,5,5,0.51
+effect 10%,"above 400, until 350",58,9,5,0.5833333333333334
+effect 10%,"above 400, until 300",58,15,4,0.6433333333333333
+effect 10%,"above 350, until 300",58,44,3,0.7333333333333333
+effect 10%,"above 400, until 300, all paid",58,15,4,0.29333333333333333
+effect 10%,no ban,59,0,9,0.33666666666666667
+effect 10%,"above 400, until 400",59,9,9,0.5833333333333334
+effect 10%,"above 400, until 350",59,10,9,0.5933333333333334
+effect 10%,"above 400, until 300",59,16,9,0.6333333333333333
+effect 10%,"above 350, until 300",59,23,9,0.6833333333333333
+effect 10%,"above 400, until 300, all paid",59,16,9,0.2633333333333333
+effect 10%,no ban,60,0,4,0.31666666666666665
+effect 10%,"above 400, until 400",60,4,4,0.47333333333333333
+effect 10%,"above 400, until 350",60,9,4,0.6366666666666667
+effect 10%,"above 400, until 300",60,11,4,0.65
+effect 10%,"above 350, until 300",60,17,4,0.7066666666666667
+effect 10%,"above 400, until 300, all paid",60,11,4,0.27666666666666667
+effect 10%,no ban,61,0,14,0.36
+effect 10%,"above 400, until 400",61,13,13,0.6666666666666666
+effect 10%,"above 400, until 350",61,16,12,0.69
+effect 10%,"above 400, until 300",61,24,12,0.7366666666666667
+effect 10%,"above 350, until 300",61,29,11,0.75
+effect 10%,"above 400, until 300, all paid",61,24,12,0.22
+effect 10%,no ban,62,0,10,0.36333333333333334
+effect 10%,"above 400, until 400",62,9,9,0.63
+effect 10%,"above 400, until 350",62,13,9,0.68
+effect 10%,"above 400, until 300",62,29,7,0.75
+effect 10%,"above 350, until 300",62,36,5,0.7666666666666667
+effect 10%,"above 400, until 300, all paid",62,29,7,0.19666666666666666
+effect 10%,no ban,63,0,1,0.36333333333333334
+effect 10%,"above 400, until 400",63,1,1,0.41
+effect 10%,"above 400, until 350",63,2,1,0.4266666666666667
+effect 10%,"above 400, until 300",63,4,1,0.5033333333333333
+effect 10%,"above 350, until 300",63,25,0,0.74
+effect 10%,"above 400, until 300, all paid",63,4,1,0.35333333333333333
+effect 10%,no ban,64,0,1,0.34
+effect 10%,"above 400, until 400",64,1,1,0.4066666666666667
+effect 10%,"above 400, until 350",64,2,1,0.45
+effect 10%,"above 400, until 300",64,4,1,0.5266666666666666
+effect 10%,"above 350, until 300",64,15,0,0.6866666666666666
+effect 10%,"above 400, until 300, all paid",64,4,1,0.32666666666666666
+effect 10%,no ban,65,0,0,0.33
+effect 10%,"above 400, until 400",65,0,0,0.33
+effect 10%,"above 400, until 350",65,0,0,0.33
+effect 10%,"above 400, until 300",65,0,0,0.33
+effect 10%,"above 350, until 300",65,22,0,0.73
+effect 10%,"above 400, until 300, all paid",65,0,0,0.33
+effect 10%,no ban,66,0,3,0.35
+effect 10%,"above 400, until 400",66,2,2,0.43666666666666665
+effect 10%,"above 400, until 350",66,3,2,0.4666666666666667
+effect 10%,"above 400, until 300",66,8,2,0.6133333333333333
+effect 10%,"above 350, until 300",66,29,2,0.75
+effect 10%,"above 400, until 300, all paid",66,8,2,0.31666666666666665
+effect 10%,no ban,67,0,2,0.3433333333333333
+effect 10%,"above 400, until 400",67,2,2,0.43333333333333335
+effect 10%,"above 400, until 350",67,2,2,0.43333333333333335
+effect 10%,"above 400, until 300",67,9,2,0.6333333333333333
+effect 10%,"above 350, until 300",67,25,2,0.7433333333333333
+effect 10%,"above 400, until 300, all paid",67,9,2,0.28
+effect 10%,no ban,68,0,2,0.35
+effect 10%,"above 400, until 400",68,2,2,0.43
+effect 10%,"above 400, until 350",68,3,2,0.48
+effect 10%,"above 400, until 300",68,8,2,0.6166666666666667
+effect 10%,"above 350, until 300",68,32,2,0.7533333333333333
+effect 10%,"above 400, until 300, all paid",68,8,2,0.2833333333333333
+effect 10%,no ban,69,0,11,0.35333333333333333
+effect 10%,"above 400, until 400",69,7,7,0.5833333333333334
+effect 10%,"above 400, until 350",69,14,6,0.68
+effect 10%,"above 400, until 300",69,22,5,0.7266666666666667
+effect 10%,"above 350, until 300",69,37,5,0.7633333333333333
+effect 10%,"above 400, until 300, all paid",69,22,5,0.22666666666666666
+effect 10%,no ban,70,0,7,0.36333333333333334
+effect 10%,"above 400, until 400",70,5,5,0.5233333333333333
+effect 10%,"above 400, until 350",70,7,5,0.5666666666666667
+effect 10%,"above 400, until 300",70,18,5,0.66
+effect 10%,"above 350, until 300",70,19,5,0.66
+effect 10%,"above 400, until 300, all paid",70,18,5,0.24333333333333335
+effect 10%,no ban,71,0,3,0.34
+effect 10%,"above 400, until 400",71,2,2,0.44
+effect 10%,"above 400, until 350",71,5,2,0.5366666666666666
+effect 10%,"above 400, until 300",71,8,2,0.59
+effect 10%,"above 350, until 300",71,15,2,0.6366666666666667
+effect 10%,"above 400, until 300, all paid",71,8,2,0.31333333333333335
+effect 10%,no ban,72,0,6,0.37666666666666665
+effect 10%,"above 400, until 400",72,6,6,0.54
+effect 10%,"above 400, until 350",72,7,6,0.5533333333333333
+effect 10%,"above 400, until 300",72,10,6,0.6033333333333334
+effect 10%,"above 350, until 300",72,13,6,0.6133333333333333
+effect 10%,"above 400, until 300, all paid",72,10,6,0.30666666666666664
+effect 10%,no ban,73,0,8,0.37
+effect 10%,"above 400, until 400",73,6,6,0.5233333333333333
+effect 10%,"above 400, until 350",73,9,6,0.58
+effect 10%,"above 400, until 300",73,9,6,0.58
+effect 10%,"above 350, until 300",73,20,6,0.6533333333333333
+effect 10%,"above 400, until 300, all paid",73,9,6,0.31333333333333335
+effect 10%,no ban,74,0,9,0.35333333333333333
+effect 10%,"above 400, until 400",74,9,9,0.58
+effect 10%,"above 400, until 350",74,13,8,0.62
+effect 10%,"above 400, until 300",74,38,8,0.71
+effect 10%,"above 350, until 300",74,46,7,0.7366666666666667
+effect 10%,"above 400, until 300, all paid",74,38,8,0.17666666666666667
+effect 10%,no ban,75,0,0,0.36333333333333334
+effect 10%,"above 400, until 400",75,0,0,0.36333333333333334
+effect 10%,"above 400, until 350",75,0,0,0.36333333333333334
+effect 10%,"above 400, until 300",75,0,0,0.36333333333333334
+effect 10%,"above 350, until 300",75,15,0,0.6266666666666667
+effect 10%,"above 400, until 300, all paid",75,0,0,0.36333333333333334
+effect 10%,no ban,76,0,6,0.3466666666666667
+effect 10%,"above 400, until 400",76,5,5,0.53
+effect 10%,"above 400, until 350",76,7,5,0.5666666666666667
+effect 10%,"above 400, until 300",76,23,3,0.6766666666666666
+effect 10%,"above 350, until 300",76,26,3,0.68
+effect 10%,"above 400, until 300, all paid",76,23,3,0.23666666666666666
+effect 10%,no ban,77,0,1,0.3466666666666667
+effect 10%,"above 400, until 400",77,1,1,0.39
+effect 10%,"above 400, until 350",77,2,1,0.41
+effect 10%,"above 400, until 300",77,9,1,0.58
+effect 10%,"above 350, until 300",77,17,1,0.6366666666666667
+effect 10%,"above 400, until 300, all paid",77,9,1,0.30333333333333334
+effect 10%,no ban,78,0,7,0.37333333333333335
+effect 10%,"above 400, until 400",78,7,7,0.5666666666666667
+effect 10%,"above 400, until 350",78,9,7,0.58
+effect 10%,"above 400, until 300",78,16,5,0.64
+effect 10%,"above 350, until 300",78,31,4,0.6933333333333334
+effect 10%,"above 400, until 300, all paid",78,16,5,0.27666666666666667
+effect 10%,no ban,79,0,0,0.3433333333333333
+effect 10%,"above 400, until 400",79,0,0,0.3433333333333333
+effect 10%,"above 400, until 350",79,0,0,0.3433333333333333
+effect 10%,"above 400, until 300",79,0,0,0.3433333333333333
+effect 10%,"above 350, until 300",79,12,0,0.62
+effect 10%,"above 400, until 300, all paid",79,0,0,0.3433333333333333
+effect 10%,no ban,80,0,6,0.36333333333333334
+effect 10%,"above 400, until 400",80,6,6,0.54
+effect 10%,"above 400, until 350",80,12,6,0.6066666666666667
+effect 10%,"above 400, until 300",80,14,6,0.6166666666666667
+effect 10%,"above 350, until 300",80,18,3,0.6366666666666667
+effect 10%,"above 400, until 300, all paid",80,14,6,0.25333333333333335
+effect 10%,no ban,81,0,9,0.3433333333333333
+effect 10%,"above 400, until 400",81,9,9,0.59
+effect 10%,"above 400, until 350",81,10,8,0.59
+effect 10%,"above 400, until 300",81,19,8,0.6366666666666667
+effect 10%,"above 350, until 300",81,33,8,0.68
+effect 10%,"above 400, until 300, all paid",81,19,8,0.21
+effect 10%,no ban,82,0,0,0.33
+effect 10%,"above 400, until 400",82,0,0,0.33
+effect 10%,"above 400, until 350",82,0,0,0.33
+effect 10%,"above 400, until 300",82,0,0,0.33
+effect 10%,"above 350, until 300",82,12,0,0.61
+effect 10%,"above 400, until 300, all paid",82,0,0,0.33
+effect 10%,no ban,83,0,1,0.37
+effect 10%,"above 400, until 400",83,1,1,0.4
+effect 10%,"above 400, until 350",83,3,1,0.45
+effect 10%,"above 400, until 300",83,7,1,0.5366666666666666
+effect 10%,"above 350, until 300",83,9,1,0.58
+effect 10%,"above 400, until 300, all paid",83,7,1,0.32666666666666666
+effect 10%,no ban,84,0,4,0.36
+effect 10%,"above 400, until 400",84,3,3,0.46
+effect 10%,"above 400, until 350",84,7,3,0.5566666666666666
+effect 10%,"above 400, until 300",84,14,2,0.6233333333333333
+effect 10%,"above 350, until 300",84,42,1,0.7233333333333334
+effect 10%,"above 400, until 300, all paid",84,14,2,0.27
+effect 10%,no ban,85,0,2,0.35
+effect 10%,"above 400, until 400",85,2,2,0.41333333333333333
+effect 10%,"above 400, until 350",85,4,2,0.47
+effect 10%,"above 400, until 300",85,7,2,0.5533333333333333
+effect 10%,"above 350, until 300",85,21,2,0.6466666666666666
+effect 10%,"above 400, until 300, all paid",85,7,2,0.30666666666666664
+effect 10%,no ban,86,0,7,0.38
+effect 10%,"above 400, until 400",86,6,6,0.5133333333333333
+effect 10%,"above 400, until 350",86,9,6,0.5633333333333334
+effect 10%,"above 400, until 300",86,11,6,0.59
+effect 10%,"above 350, until 300",86,20,5,0.64
+effect 10%,"above 400, until 300, all paid",86,11,6,0.31333333333333335
+effect 10%,no ban,87,0,4,0.37
+effect 10%,"above 400, until 400",87,4,4,0.4766666666666667
+effect 10%,"above 400, until 350",87,6,4,0.53
+effect 10%,"above 400, until 300",87,13,3,0.6166666666666667
+effect 10%,"above 350, until 300",87,19,3,0.6433333333333333
+effect 10%,"above 400, until 300, all paid",87,13,3,0.29333333333333333
+effect 10%,no ban,88,0,3,0.36333333333333334
+effect 10%,"above 400, until 400",88,3,3,0.4533333333333333
+effect 10%,"above 400, until 350",88,5,3,0.5
+effect 10%,"above 400, until 300",88,13,3,0.5933333333333334
+effect 10%,"above 350, until 300",88,28,2,0.6733333333333333
+effect 10%,"above 400, until 300, all paid",88,13,3,0.2733333333333333
+effect 10%,no ban,89,0,6,0.3333333333333333
+effect 10%,"above 400, until 400",89,5,5,0.5066666666666667
+effect 10%,"above 400, until 350",89,8,5,0.5633333333333334
+effect 10%,"above 400, until 300",89,12,5,0.6
+effect 10%,"above 350, until 300",89,16,4,0.63
+effect 10%,"above 400, until 300, all paid",89,12,5,0.29
+effect 10%,no ban,90,0,1,0.34
+effect 10%,"above 400, until 400",90,1,1,0.37
+effect 10%,"above 400, until 350",90,2,1,0.4066666666666667
+effect 10%,"above 400, until 300",90,11,1,0.5733333333333334
+effect 10%,"above 350, until 300",90,16,1,0.63
+effect 10%,"above 400, until 300, all paid",90,11,1,0.26666666666666666
+effect 10%,no ban,91,0,1,0.32
+effect 10%,"above 400, until 400",91,1,1,0.35333333333333333
+effect 10%,"above 400, until 350",91,1,1,0.35333333333333333
+effect 10%,"above 400, until 300",91,13,1,0.6166666666666667
+effect 10%,"above 350, until 300",91,20,1,0.6466666666666666
+effect 10%,"above 400, until 300, all paid",91,13,1,0.25
+effect 10%,no ban,92,0,6,0.3
+effect 10%,"above 400, until 400",92,5,5,0.4766666666666667
+effect 10%,"above 400, until 350",92,7,5,0.5266666666666666
+effect 10%,"above 400, until 300",92,12,4,0.5966666666666667
+effect 10%,"above 350, until 300",92,13,4,0.61
+effect 10%,"above 400, until 300, all paid",92,12,4,0.22666666666666666
+effect 10%,no ban,93,0,2,0.29333333333333333
+effect 10%,"above 400, until 400",93,2,2,0.3933333333333333
+effect 10%,"above 400, until 350",93,5,2,0.4633333333333333
+effect 10%,"above 400, until 300",93,6,2,0.4866666666666667
+effect 10%,"above 350, until 300",93,22,2,0.6466666666666666
+effect 10%,"above 400, until 300, all paid",93,6,2,0.25
+effect 10%,no ban,94,0,14,0.31
+effect 10%,"above 400, until 400",94,13,13,0.61
+effect 10%,"above 400, until 350",94,17,13,0.6433333333333333
+effect 10%,"above 400, until 300",94,25,11,0.67
+effect 10%,"above 350, until 300",94,39,11,0.7066666666666667
+effect 10%,"above 400, until 300, all paid",94,25,11,0.18666666666666668
+effect 10%,no ban,95,0,13,0.33
+effect 10%,"above 400, until 400",95,11,11,0.5933333333333334
+effect 10%,"above 400, until 350",95,13,11,0.6166666666666667
+effect 10%,"above 400, until 300",95,26,11,0.67
+effect 10%,"above 350, until 300",95,44,10,0.71
+effect 10%,"above 400, until 300, all paid",95,26,11,0.18666666666666668
+effect 10%,no ban,96,0,6,0.33
+effect 10%,"above 400, until 400",96,6,6,0.51
+effect 10%,"above 400, until 350",96,10,6,0.5766666666666667
+effect 10%,"above 400, until 300",96,16,6,0.6166666666666667
+effect 10%,"above 350, until 300",96,31,4,0.69
+effect 10%,"above 400, until 300, all paid",96,16,6,0.25333333333333335
+effect 10%,no ban,97,0,1,0.32666666666666666
+effect 10%,"above 400, until 400",97,1,1,0.3466666666666667
+effect 10%,"above 400, until 350",97,5,1,0.49
+effect 10%,"above 400, until 300",97,7,1,0.53
+effect 10%,"above 350, until 300",97,24,1,0.6633333333333333
+effect 10%,"above 400, until 300, all paid",97,7,1,0.26666666666666666
+effect 10%,no ban,98,0,0,0.3433333333333333
+effect 10%,"above 400, until 400",98,0,0,0.3433333333333333
+effect 10%,"above 400, until 350",98,0,0,0.3433333333333333
+effect 10%,"above 400, until 300",98,0,0,0.3433333333333333
+effect 10%,"above 350, until 300",98,13,0,0.6
+effect 10%,"above 400, until 300, all paid",98,0,0,0.3433333333333333
+effect 10%,no ban,99,0,0,0.35
+effect 10%,"above 400, until 400",99,0,0,0.35
+effect 10%,"above 400, until 350",99,0,0,0.35
+effect 10%,"above 400, until 300",99,0,0,0.35
+effect 10%,"above 350, until 300",99,27,0,0.6766666666666666
+effect 10%,"above 400, until 300, all paid",99,0,0,0.35
+effect 20%,no ban,0,0,14,0.34
+effect 20%,"above 400, until 400",0,9,9,0.5766666666666667
+effect 20%,"above 400, until 350",0,14,9,0.6166666666666667
+effect 20%,"above 400, until 300",0,27,8,0.6933333333333334
+effect 20%,"above 350, until 300",0,30,8,0.7033333333333334
+effect 20%,"above 400, until 300, all paid",0,27,8,0.18666666666666668
+effect 20%,no ban,1,0,1,0.31333333333333335
+effect 20%,"above 400, until 400",1,1,1,0.36
+effect 20%,"above 400, until 350",1,2,1,0.4
+effect 20%,"above 400, until 300",1,2,1,0.4
+effect 20%,"above 350, until 300",1,9,1,0.59
+effect 20%,"above 400, until 300, all paid",1,2,1,0.2866666666666667
+effect 20%,no ban,2,0,13,0.3566666666666667
+effect 20%,"above 400, until 400",2,8,8,0.5666666666666667
+effect 20%,"above 400, until 350",2,15,7,0.6366666666666667
+effect 20%,"above 400, until 300",2,17,7,0.67
+effect 20%,"above 350, until 300",2,21,5,0.6766666666666666
+effect 20%,"above 400, until 300, all paid",2,17,7,0.22666666666666666
+effect 20%,no ban,3,0,7,0.3233333333333333
+effect 20%,"above 400, until 400",3,4,4,0.4533333333333333
+effect 20%,"above 400, until 350",3,8,4,0.56
+effect 20%,"above 400, until 300",3,12,3,0.6133333333333333
+effect 20%,"above 350, until 300",3,22,0,0.67
+effect 20%,"above 400, until 300, all paid",3,12,3,0.24
+effect 20%,no ban,4,0,4,0.37
+effect 20%,"above 400, until 400",4,4,4,0.4766666666666667
+effect 20%,"above 400, until 350",4,7,4,0.5233333333333333
+effect 20%,"above 400, until 300",4,11,4,0.62
+effect 20%,"above 350, until 300",4,25,2,0.6966666666666667
+effect 20%,"above 400, until 300, all paid",4,11,4,0.2966666666666667
+effect 20%,no ban,5,0,10,0.37333333333333335
+effect 20%,"above 400, until 400",5,7,7,0.5633333333333334
+effect 20%,"above 400, until 350",5,13,7,0.63
+effect 20%,"above 400, until 300",5,30,6,0.7
+effect 20%,"above 350, until 300",5,37,3,0.7233333333333334
+effect 20%,"above 400, until 300, all paid",5,30,6,0.17666666666666667
+effect 20%,no ban,6,0,0,0.3233333333333333
+effect 20%,"above 400, until 400",6,0,0,0.3233333333333333
+effect 20%,"above 400, until 350",6,0,0,0.3233333333333333
+effect 20%,"above 400, until 300",6,0,0,0.3233333333333333
+effect 20%,"above 350, until 300",6,13,0,0.6233333333333333
+effect 20%,"above 400, until 300, all paid",6,0,0,0.3233333333333333
+effect 20%,no ban,7,0,3,0.3433333333333333
+effect 20%,"above 400, until 400",7,3,3,0.45666666666666667
+effect 20%,"above 400, until 350",7,5,2,0.49666666666666665
+effect 20%,"above 400, until 300",7,7,2,0.5266666666666666
+effect 20%,"above 350, until 300",7,18,1,0.6633333333333333
+effect 20%,"above 400, until 300, all paid",7,7,2,0.29
+effect 20%,no ban,8,0,5,0.31666666666666665
+effect 20%,"above 400, until 400",8,4,4,0.47333333333333333
+effect 20%,"above 400, until 350",8,5,4,0.51
+effect 20%,"above 400, until 300",8,15,4,0.6366666666666667
+effect 20%,"above 350, until 300",8,20,3,0.6766666666666666
+effect 20%,"above 400, until 300, all paid",8,15,4,0.25666666666666665
+effect 20%,no ban,9,0,6,0.32
+effect 20%,"above 400, until 400",9,5,5,0.49666666666666665
+effect 20%,"above 400, until 350",9,8,4,0.57
+effect 20%,"above 400, until 300",9,15,4,0.64
+effect 20%,"above 350, until 300",9,24,2,0.6866666666666666
+effect 20%,"above 400, until 300, all paid",9,15,4,0.21666666666666667
+effect 20%,no ban,10,0,4,0.32
+effect 20%,"above 400, until 400",10,4,4,0.4666666666666667
+effect 20%,"above 400, until 350",10,5,4,0.4866666666666667
+effect 20%,"above 400, until 300",10,15,4,0.6133333333333333
+effect 20%,"above 350, until 300",10,31,2,0.6833333333333333
+effect 20%,"above 400, until 300, all paid",10,15,4,0.23666666666666666
+effect 20%,no ban,11,0,4,0.33666666666666667
+effect 20%,"above 400, until 400",11,4,4,0.46
+effect 20%,"above 400, until 350",11,5,3,0.49333333333333335
+effect 20%,"above 400, until 300",11,19,2,0.63
+effect 20%,"above 350, until 300",11,23,1,0.64
+effect 20%,"above 400, until 300, all paid",11,19,2,0.22
+effect 20%,no ban,12,0,2,0.33
+effect 20%,"above 400, until 400",12,2,2,0.4066666666666667
+effect 20%,"above 400, until 350",12,4,2,0.45
+effect 20%,"above 400, until 300",12,6,1,0.5066666666666667
+effect 20%,"above 350, until 300",12,19,0,0.6233333333333333
+effect 20%,"above 400, until 300, all paid",12,6,1,0.2966666666666667
+effect 20%,no ban,13,0,2,0.3433333333333333
+effect 20%,"above 400, until 400",13,2,2,0.3933333333333333
+effect 20%,"above 400, until 350",13,2,2,0.3933333333333333
+effect 20%,"above 400, until 300",13,9,2,0.57
+effect 20%,"above 350, until 300",13,10,1,0.58
+effect 20%,"above 400, until 300, all paid",13,9,2,0.2866666666666667
+effect 20%,no ban,14,0,6,0.3333333333333333
+effect 20%,"above 400, until 400",14,5,5,0.49
+effect 20%,"above 400, until 350",14,6,5,0.51
+effect 20%,"above 400, until 300",14,8,5,0.5433333333333333
+effect 20%,"above 350, until 300",14,22,2,0.64
+effect 20%,"above 400, until 300, all paid",14,8,5,0.3
+effect 20%,no ban,15,0,4,0.3
+effect 20%,"above 400, until 400",15,4,4,0.4533333333333333
+effect 20%,"above 400, until 350",15,6,4,0.5133333333333333
+effect 20%,"above 400, until 300",15,10,3,0.5766666666666667
+effect 20%,"above 350, until 300",15,21,1,0.6366666666666667
+effect 20%,"above 400, until 300, all paid",15,10,3,0.25333333333333335
+effect 20%,no ban,16,0,5,0.32666666666666666
+effect 20%,"above 400, until 400",16,4,4,0.47333333333333333
+effect 20%,"above 400, until 350",16,9,3,0.56
+effect 20%,"above 400, until 300",16,14,1,0.61
+effect 20%,"above 350, until 300",16,24,0,0.6466666666666666
+effect 20%,"above 400, until 300, all paid",16,14,1,0.27
+effect 20%,no ban,17,0,7,0.31
+effect 20%,"above 400, until 400",17,7,7,0.5133333333333333
+effect 20%,"above 400, until 350",17,8,7,0.53
+effect 20%,"above 400, until 300",17,24,7,0.66
+effect 20%,"above 350, until 300",17,32,4,0.6733333333333333
+effect 20%,"above 400, until 300, all paid",17,24,7,0.18666666666666668
+effect 20%,no ban,18,0,4,0.31
+effect 20%,"above 400, until 400",18,3,3,0.44
+effect 20%,"above 400, until 350",18,4,3,0.4633333333333333
+effect 20%,"above 400, until 300",18,13,2,0.5866666666666667
+effect 20%,"above 350, until 300",18,24,1,0.6466666666666666
+effect 20%,"above 400, until 300, all paid",18,13,2,0.24666666666666667
+effect 20%,no ban,19,0,11,0.29
+effect 20%,"above 400, until 400",19,8,8,0.5433333333333333
+effect 20%,"above 400, until 350",19,12,6,0.59
+effect 20%,"above 400, until 300",19,18,6,0.6266666666666667
+effect 20%,"above 350, until 300",19,38,3,0.6933333333333334
+effect 20%,"above 400, until 300, all paid",19,18,6,0.20666666666666667
+effect 20%,no ban,20,0,11,0.37
+effect 20%,"above 400, until 400",20,9,9,0.6366666666666667
+effect 20%,"above 400, until 350",20,15,9,0.6966666666666667
+effect 20%,"above 400, until 300",20,30,6,0.7433333333333333
+effect 20%,"above 350, until 300",20,52,3,0.7866666666666666
+effect 20%,"above 400, until 300, all paid",20,30,6,0.18333333333333332
+effect 20%,no ban,21,0,5,0.35333333333333333
+effect 20%,"above 400, until 400",21,4,4,0.54
+effect 20%,"above 400, until 350",21,6,4,0.57
+effect 20%,"above 400, until 300",21,9,4,0.6366666666666667
+effect 20%,"above 350, until 300",21,19,3,0.7266666666666667
+effect 20%,"above 400, until 300, all paid",21,9,4,0.31333333333333335
+effect 20%,no ban,22,0,1,0.36666666666666664
+effect 20%,"above 400, until 400",22,1,1,0.4033333333333333
+effect 20%,"above 400, until 350",22,3,1,0.49333333333333335
+effect 20%,"above 400, until 300",22,6,1,0.5633333333333334
+effect 20%,"above 350, until 300",22,18,0,0.6966666666666667
+effect 20%,"above 400, until 300, all paid",22,6,1,0.3233333333333333
+effect 20%,no ban,23,0,3,0.41333333333333333
+effect 20%,"above 400, until 400",23,2,2,0.47
+effect 20%,"above 400, until 350",23,4,2,0.5233333333333333
+effect 20%,"above 400, until 300",23,5,2,0.5366666666666666
+effect 20%,"above 350, until 300",23,13,2,0.6666666666666666
+effect 20%,"above 400, until 300, all paid",23,5,2,0.38
+effect 20%,no ban,24,0,8,0.37666666666666665
+effect 20%,"above 400, until 400",24,6,6,0.5633333333333334
+effect 20%,"above 400, until 350",24,10,6,0.6233333333333333
+effect 20%,"above 400, until 300",24,20,5,0.72
+effect 20%,"above 350, until 300",24,26,2,0.7533333333333333
+effect 20%,"above 400, until 300, all paid",24,20,5,0.23333333333333334
+effect 20%,no ban,25,0,1,0.36666666666666664
+effect 20%,"above 400, until 400",25,1,1,0.39
+effect 20%,"above 400, until 350",25,3,1,0.49666666666666665
+effect 20%,"above 400, until 300",25,3,1,0.49666666666666665
+effect 20%,"above 350, until 300",25,12,1,0.6533333333333333
+effect 20%,"above 400, until 300, all paid",25,3,1,0.3433333333333333
+effect 20%,no ban,26,0,1,0.36333333333333334
+effect 20%,"above 400, until 400",26,1,1,0.39666666666666667
+effect 20%,"above 400, until 350",26,1,1,0.39666666666666667
+effect 20%,"above 400, until 300",26,2,1,0.4533333333333333
+effect 20%,"above 350, until 300",26,27,0,0.7466666666666667
+effect 20%,"above 400, until 300, all paid",26,2,1,0.3433333333333333
+effect 20%,no ban,27,0,8,0.38666666666666666
+effect 20%,"above 400, until 400",27,7,7,0.57
+effect 20%,"above 400, until 350",27,10,7,0.6266666666666667
+effect 20%,"above 400, until 300",27,17,7,0.7033333333333334
+effect 20%,"above 350, until 300",27,31,7,0.76
+effect 20%,"above 400, until 300, all paid",27,17,7,0.2833333333333333
+effect 20%,no ban,28,0,4,0.39
+effect 20%,"above 400, until 400",28,3,3,0.49666666666666665
+effect 20%,"above 400, until 350",28,6,3,0.5733333333333334
+effect 20%,"above 400, until 300",28,15,3,0.6766666666666666
+effect 20%,"above 350, until 300",28,18,2,0.7
+effect 20%,"above 400, until 300, all paid",28,15,3,0.30666666666666664
+effect 20%,no ban,29,0,10,0.37333333333333335
+effect 20%,"above 400, until 400",29,8,8,0.6033333333333334
+effect 20%,"above 400, until 350",29,16,8,0.6833333333333333
+effect 20%,"above 400, until 300",29,29,4,0.75
+effect 20%,"above 350, until 300",29,38,3,0.77
+effect 20%,"above 400, until 300, all paid",29,29,4,0.17333333333333334
+effect 20%,no ban,30,0,0,0.35333333333333333
+effect 20%,"above 400, until 400",30,0,0,0.35333333333333333
+effect 20%,"above 400, until 350",30,0,0,0.35333333333333333
+effect 20%,"above 400, until 300",30,0,0,0.35333333333333333
+effect 20%,"above 350, until 300",30,18,0,0.7266666666666667
+effect 20%,"above 400, until 300, all paid",30,0,0,0.35333333333333333
+effect 20%,no ban,31,0,2,0.4066666666666667
+effect 20%,"above 400, until 400",31,2,2,0.4666666666666667
+effect 20%,"above 400, until 350",31,3,2,0.5033333333333333
+effect 20%,"above 400, until 300",31,5,2,0.5666666666666667
+effect 20%,"above 350, until 300",31,14,1,0.68
+effect 20%,"above 400, until 300, all paid",31,5,2,0.3933333333333333
+effect 20%,no ban,32,0,7,0.38
+effect 20%,"above 400, until 400",32,6,6,0.58
+effect 20%,"above 400, until 350",32,8,6,0.6133333333333333
+effect 20%,"above 400, until 300",32,17,5,0.7166666666666667
+effect 20%,"above 350, until 300",32,19,5,0.72
+effect 20%,"above 400, until 300, all paid",32,17,5,0.24333333333333335
+effect 20%,no ban,33,0,13,0.38333333333333336
+effect 20%,"above 400, until 400",33,9,9,0.6266666666666667
+effect 20%,"above 400, until 350",33,17,8,0.7066666666666667
+effect 20%,"above 400, until 300",33,22,8,0.7466666666666667
+effect 20%,"above 350, until 300",33,29,8,0.7666666666666667
+effect 20%,"above 400, until 300, all paid",33,22,8,0.25
+effect 20%,no ban,34,0,12,0.37333333333333335
+effect 20%,"above 400, until 400",34,10,10,0.64
+effect 20%,"above 400, until 350",34,14,7,0.6966666666666667
+effect 20%,"above 400, until 300",34,20,7,0.7366666666666667
+effect 20%,"above 350, until 300",34,26,6,0.7666666666666667
+effect 20%,"above 400, until 300, all paid",34,20,7,0.2633333333333333
+effect 20%,no ban,35,0,16,0.37333333333333335
+effect 20%,"above 400, until 400",35,16,16,0.6933333333333334
+effect 20%,"above 400, until 350",35,19,15,0.7333333333333333
+effect 20%,"above 400, until 300",35,32,11,0.7833333333333333
+effect 20%,"above 350, until 300",35,41,10,0.7966666666666666
+effect 20%,"above 400, until 300, all paid",35,32,11,0.14
+effect 20%,no ban,36,0,5,0.38
+effect 20%,"above 400, until 400",36,4,4,0.51
+effect 20%,"above 400, until 350",36,10,3,0.6433333333333333
+effect 20%,"above 400, until 300",36,22,2,0.7433333333333333
+effect 20%,"above 350, until 300",36,29,1,0.7833333333333333
+effect 20%,"above 400, until 300, all paid",36,22,2,0.22333333333333333
+effect 20%,no ban,37,0,14,0.39666666666666667
+effect 20%,"above 400, until 400",37,12,12,0.6566666666666666
+effect 20%,"above 400, until 350",37,14,12,0.6666666666666666
+effect 20%,"above 400, until 300",37,21,12,0.7366666666666667
+effect 20%,"above 350, until 300",37,35,11,0.79
+effect 20%,"above 400, until 300, all paid",37,21,12,0.26
+effect 20%,no ban,38,0,6,0.36666666666666664
+effect 20%,"above 400, until 400",38,5,5,0.5533333333333333
+effect 20%,"above 400, until 350",38,5,5,0.5533333333333333
+effect 20%,"above 400, until 300",38,17,4,0.7166666666666667
+effect 20%,"above 350, until 300",38,20,1,0.7333333333333333
+effect 20%,"above 400, until 300, all paid",38,17,4,0.28
+effect 20%,no ban,39,0,4,0.3566666666666667
+effect 20%,"above 400, until 400",39,4,4,0.5133333333333333
+effect 20%,"above 400, until 350",39,5,4,0.5533333333333333
+effect 20%,"above 400, until 300",39,7,4,0.59
+effect 20%,"above 350, until 300",39,11,3,0.66
+effect 20%,"above 400, until 300, all paid",39,7,4,0.33
+effect 20%,no ban,40,0,3,0.31666666666666665
+effect 20%,"above 400, until 400",40,3,3,0.45
+effect 20%,"above 400, until 350",40,4,2,0.47333333333333333
+effect 20%,"above 400, until 300",40,9,2,0.6033333333333334
+effect 20%,"above 350, until 300",40,29,0,0.6966666666666667
+effect 20%,"above 400, until 300, all paid",40,9,2,0.2733333333333333
+effect 20%,no ban,41,0,0,0.36
+effect 20%,"above 400, until 400",41,0,0,0.36
+effect 20%,"above 400, until 350",41,0,0,0.36
+effect 20%,"above 400, until 300",41,0,0,0.36
+effect 20%,"above 350, until 300",41,11,0,0.5933333333333334
+effect 20%,"above 400, until 300, all paid",41,0,0,0.36
+effect 20%,no ban,42,0,12,0.3433333333333333
+effect 20%,"above 400, until 400",42,11,11,0.6033333333333334
+effect 20%,"above 400, until 350",42,14,11,0.6333333333333333
+effect 20%,"above 400, until 300",42,23,11,0.6733333333333333
+effect 20%,"above 350, until 300",42,30,9,0.7
+effect 20%,"above 400, until 300, all paid",42,23,11,0.19333333333333333
+effect 20%,no ban,43,0,8,0.34
+effect 20%,"above 400, until 400",43,5,5,0.5366666666666666
+effect 20%,"above 400, until 350",43,10,4,0.6
+effect 20%,"above 400, until 300",43,16,4,0.64
+effect 20%,"above 350, until 300",43,23,4,0.6866666666666666
+effect 20%,"above 400, until 300, all paid",43,16,4,0.23
+effect 20%,no ban,44,0,3,0.31666666666666665
+effect 20%,"above 400, until 400",44,3,3,0.4533333333333333
+effect 20%,"above 400, until 350",44,5,3,0.5233333333333333
+effect 20%,"above 400, until 300",44,9,2,0.5933333333333334
+effect 20%,"above 350, until 300",44,19,1,0.67
+effect 20%,"above 400, until 300, all paid",44,9,2,0.26
+effect 20%,no ban,45,0,0,0.3566666666666667
+effect 20%,"above 400, until 400",45,0,0,0.3566666666666667
+effect 20%,"above 400, until 350",45,0,0,0.3566666666666667
+effect 20%,"above 400, until 300",45,0,0,0.3566666666666667
+effect 20%,"above 350, until 300",45,10,0,0.6033333333333334
+effect 20%,"above 400, until 300, all paid",45,0,0,0.3566666666666667
+effect 20%,no ban,46,0,0,0.34
+effect 20%,"above 400, until 400",46,0,0,0.34
+effect 20%,"above 400, until 350",46,0,0,0.34
+effect 20%,"above 400, until 300",46,0,0,0.34
+effect 20%,"above 350, until 300",46,7,0,0.58
+effect 20%,"above 400, until 300, all paid",46,0,0,0.34
+effect 20%,no ban,47,0,3,0.37
+effect 20%,"above 400, until 400",47,3,3,0.4633333333333333
+effect 20%,"above 400, until 350",47,7,3,0.5466666666666666
+effect 20%,"above 400, until 300",47,17,2,0.6566666666666666
+effect 20%,"above 350, until 300",47,25,2,0.69
+effect 20%,"above 400, until 300, all paid",47,17,2,0.25
+effect 20%,no ban,48,0,10,0.34
+effect 20%,"above 400, until 400",48,9,9,0.6
+effect 20%,"above 400, until 350",48,13,8,0.6333333333333333
+effect 20%,"above 400, until 300",48,31,7,0.7066666666666667
+effect 20%,"above 350, until 300",48,38,3,0.7233333333333334
+effect 20%,"above 400, until 300, all paid",48,31,7,0.16
+effect 20%,no ban,49,0,4,0.31666666666666665
+effect 20%,"above 400, until 400",49,4,4,0.49
+effect 20%,"above 400, until 350",49,5,4,0.5233333333333333
+effect 20%,"above 400, until 300",49,8,4,0.5633333333333334
+effect 20%,"above 350, until 300",49,14,3,0.63
+effect 20%,"above 400, until 300, all paid",49,8,4,0.27
+effect 20%,no ban,50,0,2,0.3233333333333333
+effect 20%,"above 400, until 400",50,2,2,0.4066666666666667
+effect 20%,"above 400, until 350",50,2,2,0.4066666666666667
+effect 20%,"above 400, until 300",50,6,2,0.5333333333333333
+effect 20%,"above 350, until 300",50,8,2,0.5766666666666667
+effect 20%,"above 400, until 300, all paid",50,6,2,0.31
+effect 20%,no ban,51,0,0,0.3233333333333333
+effect 20%,"above 400, until 400",51,0,0,0.3233333333333333
+effect 20%,"above 400, until 350",51,0,0,0.3233333333333333
+effect 20%,"above 400, until 300",51,0,0,0.3233333333333333
+effect 20%,"above 350, until 300",51,12,0,0.6066666666666667
+effect 20%,"above 400, until 300, all paid",51,0,0,0.3233333333333333
+effect 20%,no ban,52,0,12,0.31
+effect 20%,"above 400, until 400",52,9,9,0.5866666666666667
+effect 20%,"above 400, until 350",52,11,9,0.6166666666666667
+effect 20%,"above 400, until 300",52,21,5,0.67
+effect 20%,"above 350, until 300",52,30,5,0.6933333333333334
+effect 20%,"above 400, until 300, all paid",52,21,5,0.19666666666666666
+effect 20%,no ban,53,0,5,0.3566666666666667
+effect 20%,"above 400, until 400",53,5,5,0.49666666666666665
+effect 20%,"above 400, until 350",53,10,4,0.59
+effect 20%,"above 400, until 300",53,17,4,0.6566666666666666
+effect 20%,"above 350, until 300",53,30,2,0.7033333333333334
+effect 20%,"above 400, until 300, all paid",53,17,4,0.24666666666666667
+effect 20%,no ban,54,0,4,0.33666666666666667
+effect 20%,"above 400, until 400",54,4,4,0.47333333333333333
+effect 20%,"above 400, until 350",54,6,4,0.51
+effect 20%,"above 400, until 300",54,7,4,0.53
+effect 20%,"above 350, until 300",54,15,3,0.63
+effect 20%,"above 400, until 300, all paid",54,7,4,0.31333333333333335
+effect 20%,no ban,55,0,3,0.36666666666666664
+effect 20%,"above 400, until 400",55,3,3,0.4633333333333333
+effect 20%,"above 400, until 350",55,6,3,0.54
+effect 20%,"above 400, until 300",55,9,2,0.5766666666666667
+effect 20%,"above 350, until 300",55,20,1,0.67
+effect 20%,"above 400, until 300, all paid",55,9,2,0.31333333333333335
+effect 20%,no ban,56,0,16,0.33
+effect 20%,"above 400, until 400",56,13,13,0.6166666666666667
+effect 20%,"above 400, until 350",56,22,11,0.6666666666666666
+effect 20%,"above 400, until 300",56,31,10,0.7
+effect 20%,"above 350, until 300",56,36,8,0.7233333333333334
+effect 20%,"above 400, until 300, all paid",56,31,10,0.15
+effect 20%,no ban,57,0,1,0.32666666666666666
+effect 20%,"above 400, until 400",57,1,1,0.3566666666666667
+effect 20%,"above 400, until 350",57,2,1,0.4166666666666667
+effect 20%,"above 400, until 300",57,5,1,0.5133333333333333
+effect 20%,"above 350, until 300",57,26,1,0.6866666666666666
+effect 20%,"above 400, until 300, all paid",57,5,1,0.30333333333333334
+effect 20%,no ban,58,0,5,0.37
+effect 20%,"above 400, until 400",58,5,5,0.51
+effect 20%,"above 400, until 350",58,7,5,0.5433333333333333
+effect 20%,"above 400, until 300",58,15,4,0.6433333333333333
+effect 20%,"above 350, until 300",58,41,1,0.73
+effect 20%,"above 400, until 300, all paid",58,15,4,0.29333333333333333
+effect 20%,no ban,59,0,9,0.33666666666666667
+effect 20%,"above 400, until 400",59,8,8,0.5666666666666667
+effect 20%,"above 400, until 350",59,10,8,0.5933333333333334
+effect 20%,"above 400, until 300",59,16,8,0.6333333333333333
+effect 20%,"above 350, until 300",59,23,8,0.6833333333333333
+effect 20%,"above 400, until 300, all paid",59,16,8,0.2633333333333333
+effect 20%,no ban,60,0,4,0.31666666666666665
+effect 20%,"above 400, until 400",60,4,4,0.47333333333333333
+effect 20%,"above 400, until 350",60,7,4,0.57
+effect 20%,"above 400, until 300",60,10,4,0.6433333333333333
+effect 20%,"above 350, until 300",60,15,3,0.6966666666666667
+effect 20%,"above 400, until 300, all paid",60,10,4,0.2733333333333333
+effect 20%,no ban,61,0,14,0.36
+effect 20%,"above 400, until 400",61,10,10,0.6366666666666667
+effect 20%,"above 400, until 350",61,16,6,0.69
+effect 20%,"above 400, until 300",61,21,6,0.7266666666666667
+effect 20%,"above 350, until 300",61,26,6,0.74
+effect 20%,"above 400, until 300, all paid",61,21,6,0.23666666666666666
+effect 20%,no ban,62,0,10,0.36333333333333334
+effect 20%,"above 400, until 400",62,8,8,0.61
+effect 20%,"above 400, until 350",62,10,8,0.6533333333333333
+effect 20%,"above 400, until 300",62,27,6,0.7366666666666667
+effect 20%,"above 350, until 300",62,33,2,0.76
+effect 20%,"above 400, until 300, all paid",62,27,6,0.20333333333333334
+effect 20%,no ban,63,0,1,0.36333333333333334
+effect 20%,"above 400, until 400",63,1,1,0.41
+effect 20%,"above 400, until 350",63,2,1,0.4266666666666667
+effect 20%,"above 400, until 300",63,4,1,0.5033333333333333
+effect 20%,"above 350, until 300",63,21,0,0.72
+effect 20%,"above 400, until 300, all paid",63,4,1,0.35333333333333333
+effect 20%,no ban,64,0,1,0.34
+effect 20%,"above 400, until 400",64,1,1,0.4066666666666667
+effect 20%,"above 400, until 350",64,1,1,0.4066666666666667
+effect 20%,"above 400, until 300",64,4,1,0.5266666666666666
+effect 20%,"above 350, until 300",64,13,0,0.6733333333333333
+effect 20%,"above 400, until 300, all paid",64,4,1,0.32666666666666666
+effect 20%,no ban,65,0,0,0.33
+effect 20%,"above 400, until 400",65,0,0,0.33
+effect 20%,"above 400, until 350",65,0,0,0.33
+effect 20%,"above 400, until 300",65,0,0,0.33
+effect 20%,"above 350, until 300",65,20,0,0.7133333333333334
+effect 20%,"above 400, until 300, all paid",65,0,0,0.33
+effect 20%,no ban,66,0,3,0.35
+effect 20%,"above 400, until 400",66,2,2,0.43666666666666665
+effect 20%,"above 400, until 350",66,3,2,0.4666666666666667
+effect 20%,"above 400, until 300",66,4,2,0.5033333333333333
+effect 20%,"above 350, until 300",66,25,2,0.74
+effect 20%,"above 400, until 300, all paid",66,4,2,0.3333333333333333
+effect 20%,no ban,67,0,2,0.3433333333333333
+effect 20%,"above 400, until 400",67,2,2,0.43333333333333335
+effect 20%,"above 400, until 350",67,2,2,0.43333333333333335
+effect 20%,"above 400, until 300",67,9,2,0.6333333333333333
+effect 20%,"above 350, until 300",67,22,2,0.74
+effect 20%,"above 400, until 300, all paid",67,9,2,0.28
+effect 20%,no ban,68,0,2,0.35
+effect 20%,"above 400, until 400",68,2,2,0.43
+effect 20%,"above 400, until 350",68,3,2,0.48
+effect 20%,"above 400, until 300",68,8,2,0.6166666666666667
+effect 20%,"above 350, until 300",68,29,2,0.74
+effect 20%,"above 400, until 300, all paid",68,8,2,0.2833333333333333
+effect 20%,no ban,69,0,11,0.35333333333333333
+effect 20%,"above 400, until 400",69,6,6,0.56
+effect 20%,"above 400, until 350",69,12,5,0.6633333333333333
+effect 20%,"above 400, until 300",69,21,5,0.72
+effect 20%,"above 350, until 300",69,33,4,0.76
+effect 20%,"above 400, until 300, all paid",69,21,5,0.23333333333333334
+effect 20%,no ban,70,0,7,0.36333333333333334
+effect 20%,"above 400, until 400",70,4,4,0.49
+effect 20%,"above 400, until 350",70,7,4,0.5666666666666667
+effect 20%,"above 400, until 300",70,17,3,0.6533333333333333
+effect 20%,"above 350, until 300",70,18,3,0.6566666666666666
+effect 20%,"above 400, until 300, all paid",70,17,3,0.26
+effect 20%,no ban,71,0,3,0.34
+effect 20%,"above 400, until 400",71,2,2,0.44
+effect 20%,"above 400, until 350",71,3,2,0.4766666666666667
+effect 20%,"above 400, until 300",71,7,2,0.5733333333333334
+effect 20%,"above 350, until 300",71,12,2,0.6233333333333333
+effect 20%,"above 400, until 300, all paid",71,7,2,0.3233333333333333
+effect 20%,no ban,72,0,6,0.37666666666666665
+effect 20%,"above 400, until 400",72,6,6,0.54
+effect 20%,"above 400, until 350",72,7,6,0.5533333333333333
+effect 20%,"above 400, until 300",72,9,6,0.5933333333333334
+effect 20%,"above 350, until 300",72,12,5,0.61
+effect 20%,"above 400, until 300, all paid",72,9,6,0.31
+effect 20%,no ban,73,0,8,0.37
+effect 20%,"above 400, until 400",73,5,5,0.5033333333333333
+effect 20%,"above 400, until 350",73,9,3,0.58
+effect 20%,"above 400, until 300",73,9,3,0.58
+effect 20%,"above 350, until 300",73,18,3,0.65
+effect 20%,"above 400, until 300, all paid",73,9,3,0.31333333333333335
+effect 20%,no ban,74,0,9,0.35333333333333333
+effect 20%,"above 400, until 400",74,8,8,0.5633333333333334
+effect 20%,"above 400, until 350",74,12,7,0.6033333333333334
+effect 20%,"above 400, until 300",74,31,6,0.6966666666666667
+effect 20%,"above 350, until 300",74,37,5,0.7066666666666667
+effect 20%,"above 400, until 300, all paid",74,31,6,0.22
+effect 20%,no ban,75,0,0,0.36333333333333334
+effect 20%,"above 400, until 400",75,0,0,0.36333333333333334
+effect 20%,"above 400, until 350",75,0,0,0.36333333333333334
+effect 20%,"above 400, until 300",75,0,0,0.36333333333333334
+effect 20%,"above 350, until 300",75,13,0,0.6233333333333333
+effect 20%,"above 400, until 300, all paid",75,0,0,0.36333333333333334
+effect 20%,no ban,76,0,6,0.3466666666666667
+effect 20%,"above 400, until 400",76,5,5,0.53
+effect 20%,"above 400, until 350",76,6,5,0.55
+effect 20%,"above 400, until 300",76,23,2,0.6766666666666666
+effect 20%,"above 350, until 300",76,26,2,0.68
+effect 20%,"above 400, until 300, all paid",76,23,2,0.23666666666666666
+effect 20%,no ban,77,0,1,0.3466666666666667
+effect 20%,"above 400, until 400",77,1,1,0.39
+effect 20%,"above 400, until 350",77,2,1,0.41
+effect 20%,"above 400, until 300",77,7,1,0.56
+effect 20%,"above 350, until 300",77,15,0,0.63
+effect 20%,"above 400, until 300, all paid",77,7,1,0.31666666666666665
+effect 20%,no ban,78,0,7,0.37333333333333335
+effect 20%,"above 400, until 400",78,6,6,0.5533333333333333
+effect 20%,"above 400, until 350",78,9,6,0.58
+effect 20%,"above 400, until 300",78,15,3,0.63
+effect 20%,"above 350, until 300",78,29,2,0.6933333333333334
+effect 20%,"above 400, until 300, all paid",78,15,3,0.28
+effect 20%,no ban,79,0,0,0.3433333333333333
+effect 20%,"above 400, until 400",79,0,0,0.3433333333333333
+effect 20%,"above 400, until 350",79,0,0,0.3433333333333333
+effect 20%,"above 400, until 300",79,0,0,0.3433333333333333
+effect 20%,"above 350, until 300",79,8,0,0.5633333333333334
+effect 20%,"above 400, until 300, all paid",79,0,0,0.3433333333333333
+effect 20%,no ban,80,0,6,0.36333333333333334
+effect 20%,"above 400, until 400",80,5,5,0.49666666666666665
+effect 20%,"above 400, until 350",80,12,5,0.6066666666666667
+effect 20%,"above 400, until 300",80,14,5,0.6166666666666667
+effect 20%,"above 350, until 300",80,18,2,0.6366666666666667
+effect 20%,"above 400, until 300, all paid",80,14,5,0.25333333333333335
+effect 20%,no ban,81,0,9,0.3433333333333333
+effect 20%,"above 400, until 400",81,8,8,0.58
+effect 20%,"above 400, until 350",81,10,7,0.59
+effect 20%,"above 400, until 300",81,18,7,0.63
+effect 20%,"above 350, until 300",81,32,4,0.68
+effect 20%,"above 400, until 300, all paid",81,18,7,0.22333333333333333
+effect 20%,no ban,82,0,0,0.33
+effect 20%,"above 400, until 400",82,0,0,0.33
+effect 20%,"above 400, until 350",82,0,0,0.33
+effect 20%,"above 400, until 300",82,0,0,0.33
+effect 20%,"above 350, until 300",82,8,0,0.5766666666666667
+effect 20%,"above 400, until 300, all paid",82,0,0,0.33
+effect 20%,no ban,83,0,1,0.37
+effect 20%,"above 400, until 400",83,1,1,0.4
+effect 20%,"above 400, until 350",83,2,1,0.4166666666666667
+effect 20%,"above 400, until 300",83,6,1,0.5133333333333333
+effect 20%,"above 350, until 300",83,8,1,0.55
+effect 20%,"above 400, until 300, all paid",83,6,1,0.33666666666666667
+effect 20%,no ban,84,0,4,0.36
+effect 20%,"above 400, until 400",84,3,3,0.46
+effect 20%,"above 400, until 350",84,6,3,0.5366666666666666
+effect 20%,"above 400, until 300",84,14,2,0.6233333333333333
+effect 20%,"above 350, until 300",84,39,1,0.7166666666666667
+effect 20%,"above 400, until 300, all paid",84,14,2,0.27
+effect 20%,no ban,85,0,2,0.35
+effect 20%,"above 400, until 400",85,2,2,0.41333333333333333
+effect 20%,"above 400, until 350",85,4,2,0.47
+effect 20%,"above 400, until 300",85,6,2,0.5233333333333333
+effect 20%,"above 350, until 300",85,17,2,0.6266666666666667
+effect 20%,"above 400, until 300, all paid",85,6,2,0.32
+effect 20%,no ban,86,0,7,0.38
+effect 20%,"above 400, until 400",86,6,6,0.5133333333333333
+effect 20%,"above 400, until 350",86,7,5,0.5433333333333333
+effect 20%,"above 400, until 300",86,11,5,0.59
+effect 20%,"above 350, until 300",86,16,2,0.6266666666666667
+effect 20%,"above 400, until 300, all paid",86,11,5,0.31333333333333335
+effect 20%,no ban,87,0,4,0.37
+effect 20%,"above 400, until 400",87,4,4,0.4766666666666667
+effect 20%,"above 400, until 350",87,6,4,0.53
+effect 20%,"above 400, until 300",87,6,3,0.52
+effect 20%,"above 350, until 300",87,14,3,0.62
+effect 20%,"above 400, until 300, all paid",87,6,3,0.34
+effect 20%,no ban,88,0,3,0.36333333333333334
+effect 20%,"above 400, until 400",88,3,3,0.4533333333333333
+effect 20%,"above 400, until 350",88,5,3,0.5
+effect 20%,"above 400, until 300",88,10,1,0.57
+effect 20%,"above 350, until 300",88,23,0,0.66
+effect 20%,"above 400, until 300, all paid",88,10,1,0.2966666666666667
+effect 20%,no ban,89,0,6,0.3333333333333333
+effect 20%,"above 400, until 400",89,5,5,0.5066666666666667
+effect 20%,"above 400, until 350",89,8,4,0.5633333333333334
+effect 20%,"above 400, until 300",89,11,4,0.59
+effect 20%,"above 350, until 300",89,16,3,0.63
+effect 20%,"above 400, until 300, all paid",89,11,4,0.30333333333333334
+effect 20%,no ban,90,0,1,0.34
+effect 20%,"above 400, until 400",90,1,1,0.37
+effect 20%,"above 400, until 350",90,2,1,0.4066666666666667
+effect 20%,"above 400, until 300",90,5,1,0.47
+effect 20%,"above 350, until 300",90,12,1,0.5866666666666667
+effect 20%,"above 400, until 300, all paid",90,5,1,0.31
+effect 20%,no ban,91,0,1,0.32
+effect 20%,"above 400, until 400",91,1,1,0.35333333333333333
+effect 20%,"above 400, until 350",91,1,1,0.35333333333333333
+effect 20%,"above 400, until 300",91,12,1,0.6066666666666667
+effect 20%,"above 350, until 300",91,18,1,0.64
+effect 20%,"above 400, until 300, all paid",91,12,1,0.25
+effect 20%,no ban,92,0,6,0.3
+effect 20%,"above 400, until 400",92,4,4,0.44666666666666666
+effect 20%,"above 400, until 350",92,7,4,0.5266666666666666
+effect 20%,"above 400, until 300",92,12,3,0.5966666666666667
+effect 20%,"above 350, until 300",92,13,3,0.61
+effect 20%,"above 400, until 300, all paid",92,12,3,0.22666666666666666
+effect 20%,no ban,93,0,2,0.29333333333333333
+effect 20%,"above 400, until 400",93,2,2,0.3933333333333333
+effect 20%,"above 400, until 350",93,4,2,0.44
+effect 20%,"above 400, until 300",93,6,2,0.4866666666666667
+effect 20%,"above 350, until 300",93,20,1,0.64
+effect 20%,"above 400, until 300, all paid",93,6,2,0.25
+effect 20%,no ban,94,0,14,0.31
+effect 20%,"above 400, until 400",94,13,13,0.61
+effect 20%,"above 400, until 350",94,16,13,0.6333333333333333
+effect 20%,"above 400, until 300",94,23,12,0.6633333333333333
+effect 20%,"above 350, until 300",94,36,9,0.6966666666666667
+effect 20%,"above 400, until 300, all paid",94,23,12,0.19333333333333333
+effect 20%,no ban,95,0,13,0.33
+effect 20%,"above 400, until 400",95,10,10,0.58
+effect 20%,"above 400, until 350",95,13,10,0.6166666666666667
+effect 20%,"above 400, until 300",95,22,10,0.6566666666666666
+effect 20%,"above 350, until 300",95,37,7,0.7066666666666667
+effect 20%,"above 400, until 300, all paid",95,22,10,0.20666666666666667
+effect 20%,no ban,96,0,6,0.33
+effect 20%,"above 400, until 400",96,4,4,0.4533333333333333
+effect 20%,"above 400, until 350",96,7,4,0.53
+effect 20%,"above 400, until 300",96,15,4,0.61
+effect 20%,"above 350, until 300",96,28,3,0.68
+effect 20%,"above 400, until 300, all paid",96,15,4,0.2633333333333333
+effect 20%,no ban,97,0,1,0.32666666666666666
+effect 20%,"above 400, until 400",97,1,1,0.3466666666666667
+effect 20%,"above 400, until 350",97,4,1,0.47333333333333333
+effect 20%,"above 400, until 300",97,7,1,0.53
+effect 20%,"above 350, until 300",97,22,0,0.6566666666666666
+effect 20%,"above 400, until 300, all paid",97,7,1,0.26666666666666666
+effect 20%,no ban,98,0,0,0.3433333333333333
+effect 20%,"above 400, until 400",98,0,0,0.3433333333333333
+effect 20%,"above 400, until 350",98,0,0,0.3433333333333333
+effect 20%,"above 400, until 300",98,0,0,0.3433333333333333
+effect 20%,"above 350, until 300",98,10,0,0.5666666666666667
+effect 20%,"above 400, until 300, all paid",98,0,0,0.3433333333333333
+effect 20%,no ban,99,0,0,0.35
+effect 20%,"above 400, until 400",99,0,0,0.35
+effect 20%,"above 400, until 350",99,0,0,0.35
+effect 20%,"above 400, until 300",99,0,0,0.35
+effect 20%,"above 350, until 300",99,18,0,0.6466666666666666
+effect 20%,"above 400, until 300, all paid",99,0,0,0.35
+half of the work goes on,no ban,0,0,14,0.056666666666666664
+half of the work goes on,"above 400, until 400",0,11,11,0.24333333333333335
+half of the work goes on,"above 400, until 350",0,19,9,0.39666666666666667
+half of the work goes on,"above 400, until 300",0,27,8,0.49333333333333335
+half of the work goes on,"above 350, until 300",0,30,8,0.5366666666666666
+half of the work goes on,"above 400, until 300, all paid",0,27,8,0.0
+half of the work goes on,no ban,1,0,1,0.07
+half of the work goes on,"above 400, until 400",1,1,1,0.08
+half of the work goes on,"above 400, until 350",1,2,1,0.09666666666666666
+half of the work goes on,"above 400, until 300",1,2,1,0.09666666666666666
+half of the work goes on,"above 350, until 300",1,9,1,0.17333333333333334
+half of the work goes on,"above 400, until 300, all paid",1,2,1,0.05333333333333334
+half of the work goes on,no ban,2,0,13,0.07
+half of the work goes on,"above 400, until 400",2,10,10,0.21333333333333335
+half of the work goes on,"above 400, until 350",2,15,10,0.31333333333333335
+half of the work goes on,"above 400, until 300",2,17,10,0.3433333333333333
+half of the work goes on,"above 350, until 300",2,21,9,0.4033333333333333
+half of the work goes on,"above 400, until 300, all paid",2,17,10,0.0
+half of the work goes on,no ban,3,0,7,0.06
+half of the work goes on,"above 400, until 400",3,5,5,0.12
+half of the work goes on,"above 400, until 350",3,9,4,0.19333333333333333
+half of the work goes on,"above 400, until 300",3,15,4,0.2733333333333333
+half of the work goes on,"above 350, until 300",3,24,2,0.43
+half of the work goes on,"above 400, until 300, all paid",3,15,4,0.0
+half of the work goes on,no ban,4,0,4,0.07666666666666666
+half of the work goes on,"above 400, until 400",4,4,4,0.11333333333333333
+half of the work goes on,"above 400, until 350",4,7,4,0.13666666666666666
+half of the work goes on,"above 400, until 300",4,11,4,0.22333333333333333
+half of the work goes on,"above 350, until 300",4,26,3,0.4666666666666667
+half of the work goes on,"above 400, until 300, all paid",4,11,4,0.0033333333333333335
+half of the work goes on,no ban,5,0,10,0.07666666666666666
+half of the work goes on,"above 400, until 400",5,8,8,0.17
+half of the work goes on,"above 400, until 350",5,17,8,0.33666666666666667
+half of the work goes on,"above 400, until 300",5,36,8,0.59
+half of the work goes on,"above 350, until 300",5,43,7,0.63
+half of the work goes on,"above 400, until 300, all paid",5,36,8,0.0
+half of the work goes on,no ban,6,0,0,0.056666666666666664
+half of the work goes on,"above 400, until 400",6,0,0,0.056666666666666664
+half of the work goes on,"above 400, until 350",6,0,0,0.056666666666666664
+half of the work goes on,"above 400, until 300",6,0,0,0.056666666666666664
+half of the work goes on,"above 350, until 300",6,14,0,0.30333333333333334
+half of the work goes on,"above 400, until 300, all paid",6,0,0,0.056666666666666664
+half of the work goes on,no ban,7,0,3,0.06666666666666667
+half of the work goes on,"above 400, until 400",7,3,3,0.1
+half of the work goes on,"above 400, until 350",7,5,3,0.12666666666666668
+half of the work goes on,"above 400, until 300",7,7,3,0.16
+half of the work goes on,"above 350, until 300",7,20,3,0.39666666666666667
+half of the work goes on,"above 400, until 300, all paid",7,7,3,0.016666666666666666
+half of the work goes on,no ban,8,0,5,0.06333333333333334
+half of the work goes on,"above 400, until 400",8,4,4,0.11333333333333333
+half of the work goes on,"above 400, until 350",8,8,4,0.15333333333333332
+half of the work goes on,"above 400, until 300",8,15,4,0.2733333333333333
+half of the work goes on,"above 350, until 300",8,20,4,0.36333333333333334
+half of the work goes on,"above 400, until 300, all paid",8,15,4,0.0
+half of the work goes on,no ban,9,0,6,0.06
+half of the work goes on,"above 400, until 400",9,6,6,0.12666666666666668
+half of the work goes on,"above 400, until 350",9,8,6,0.14333333333333334
+half of the work goes on,"above 400, until 300",9,15,6,0.27
+half of the work goes on,"above 350, until 300",9,25,6,0.46
+half of the work goes on,"above 400, until 300, all paid",9,15,6,0.0
+half of the work goes on,no ban,10,0,4,0.05
+half of the work goes on,"above 400, until 400",10,4,4,0.09666666666666666
+half of the work goes on,"above 400, until 350",10,5,4,0.10333333333333333
+half of the work goes on,"above 400, until 300",10,17,4,0.31666666666666665
+half of the work goes on,"above 350, until 300",10,33,3,0.5233333333333333
+half of the work goes on,"above 400, until 300, all paid",10,17,4,0.0
+half of the work goes on,no ban,11,0,4,0.07666666666666666
+half of the work goes on,"above 400, until 400",11,4,4,0.11666666666666667
+half of the work goes on,"above 400, until 350",11,10,4,0.19666666666666666
+half of the work goes on,"above 400, until 300",11,20,3,0.3566666666666667
+half of the work goes on,"above 350, until 300",11,24,3,0.44333333333333336
+half of the work goes on,"above 400, until 300, all paid",11,20,3,0.0
+half of the work goes on,no ban,12,0,2,0.06
+half of the work goes on,"above 400, until 400",12,2,2,0.08666666666666667
+half of the work goes on,"above 400, until 350",12,5,2,0.14
+half of the work goes on,"above 400, until 300",12,6,2,0.15333333333333332
+half of the work goes on,"above 350, until 300",12,21,1,0.39666666666666667
+half of the work goes on,"above 400, until 300, all paid",12,6,2,0.03333333333333333
+half of the work goes on,no ban,13,0,2,0.07666666666666666
+half of the work goes on,"above 400, until 400",13,2,2,0.10333333333333333
+half of the work goes on,"above 400, until 350",13,4,2,0.12
+half of the work goes on,"above 400, until 300",13,11,2,0.23333333333333334
+half of the work goes on,"above 350, until 300",13,12,1,0.25
+half of the work goes on,"above 400, until 300, all paid",13,11,2,0.0033333333333333335
+half of the work goes on,no ban,14,0,6,0.08
+half of the work goes on,"above 400, until 400",14,5,5,0.12333333333333334
+half of the work goes on,"above 400, until 350",14,6,5,0.14333333333333334
+half of the work goes on,"above 400, until 300",14,8,5,0.19666666666666666
+half of the work goes on,"above 350, until 300",14,22,3,0.41
+half of the work goes on,"above 400, until 300, all paid",14,8,5,0.01
+half of the work goes on,no ban,15,0,4,0.07
+half of the work goes on,"above 400, until 400",15,4,4,0.10333333333333333
+half of the work goes on,"above 400, until 350",15,7,4,0.16666666666666666
+half of the work goes on,"above 400, until 300",15,10,4,0.20333333333333334
+half of the work goes on,"above 350, until 300",15,27,2,0.4766666666666667
+half of the work goes on,"above 400, until 300, all paid",15,10,4,0.013333333333333334
+half of the work goes on,no ban,16,0,5,0.07
+half of the work goes on,"above 400, until 400",16,4,4,0.10666666666666667
+half of the work goes on,"above 400, until 350",16,9,3,0.20666666666666667
+half of the work goes on,"above 400, until 300",16,14,2,0.27
+half of the work goes on,"above 350, until 300",16,24,1,0.43
+half of the work goes on,"above 400, until 300, all paid",16,14,2,0.006666666666666667
+half of the work goes on,no ban,17,0,7,0.05333333333333334
+half of the work goes on,"above 400, until 400",17,7,7,0.15
+half of the work goes on,"above 400, until 350",17,10,7,0.19333333333333333
+half of the work goes on,"above 400, until 300",17,30,6,0.4533333333333333
+half of the work goes on,"above 350, until 300",17,35,4,0.5333333333333333
+half of the work goes on,"above 400, until 300, all paid",17,30,6,0.0
+half of the work goes on,no ban,18,0,4,0.05
+half of the work goes on,"above 400, until 400",18,3,3,0.1
+half of the work goes on,"above 400, until 350",18,5,3,0.12
+half of the work goes on,"above 400, until 300",18,13,2,0.23333333333333334
+half of the work goes on,"above 350, until 300",18,27,2,0.4633333333333333
+half of the work goes on,"above 400, until 300, all paid",18,13,2,0.006666666666666667
+half of the work goes on,no ban,19,0,11,0.06333333333333334
+half of the work goes on,"above 400, until 400",19,9,9,0.15333333333333332
+half of the work goes on,"above 400, until 350",19,18,8,0.2966666666666667
+half of the work goes on,"above 400, until 300",19,26,7,0.4633333333333333
+half of the work goes on,"above 350, until 300",19,45,6,0.61
+half of the work goes on,"above 400, until 300, all paid",19,26,7,0.0
+half of the work goes on,no ban,20,0,11,0.08333333333333333
+half of the work goes on,"above 400, until 400",20,9,9,0.22666666666666666
+half of the work goes on,"above 400, until 350",20,16,9,0.33666666666666667
+half of the work goes on,"above 400, until 300",20,44,9,0.6566666666666666
+half of the work goes on,"above 350, until 300",20,53,9,0.6933333333333334
+half of the work goes on,"above 400, until 300, all paid",20,44,9,0.0
+half of the work goes on,no ban,21,0,5,0.09
+half of the work goes on,"above 400, until 400",21,4,4,0.14666666666666667
+half of the work goes on,"above 400, until 350",21,6,4,0.17666666666666667
+half of the work goes on,"above 400, until 300",21,14,4,0.3333333333333333
+half of the work goes on,"above 350, until 300",21,23,4,0.48
+half of the work goes on,"above 400, until 300, all paid",21,14,4,0.0033333333333333335
+half of the work goes on,no ban,22,0,1,0.10666666666666667
+half of the work goes on,"above 400, until 400",22,1,1,0.11666666666666667
+half of the work goes on,"above 400, until 350",22,5,1,0.15
+half of the work goes on,"above 400, until 300",22,6,1,0.16333333333333333
+half of the work goes on,"above 350, until 300",22,18,1,0.39
+half of the work goes on,"above 400, until 300, all paid",22,6,1,0.03666666666666667
+half of the work goes on,no ban,23,0,3,0.08333333333333333
+half of the work goes on,"above 400, until 400",23,2,2,0.11333333333333333
+half of the work goes on,"above 400, until 350",23,4,2,0.15666666666666668
+half of the work goes on,"above 400, until 300",23,20,2,0.4266666666666667
+half of the work goes on,"above 350, until 300",23,23,2,0.4766666666666667
+half of the work goes on,"above 400, until 300, all paid",23,20,2,0.0
+half of the work goes on,no ban,24,0,8,0.08
+half of the work goes on,"above 400, until 400",24,6,6,0.15
+half of the work goes on,"above 400, until 350",24,10,6,0.23666666666666666
+half of the work goes on,"above 400, until 300",24,25,5,0.51
+half of the work goes on,"above 350, until 300",24,39,4,0.6333333333333333
+half of the work goes on,"above 400, until 300, all paid",24,25,5,0.0
+half of the work goes on,no ban,25,0,1,0.09
+half of the work goes on,"above 400, until 400",25,1,1,0.10333333333333333
+half of the work goes on,"above 400, until 350",25,3,1,0.12666666666666668
+half of the work goes on,"above 400, until 300",25,4,1,0.13666666666666666
+half of the work goes on,"above 350, until 300",25,13,1,0.2866666666666667
+half of the work goes on,"above 400, until 300, all paid",25,4,1,0.056666666666666664
+half of the work goes on,no ban,26,0,1,0.07666666666666666
+half of the work goes on,"above 400, until 400",26,1,1,0.1
+half of the work goes on,"above 400, until 350",26,1,1,0.1
+half of the work goes on,"above 400, until 300",26,2,1,0.12333333333333334
+half of the work goes on,"above 350, until 300",26,29,0,0.5466666666666666
+half of the work goes on,"above 400, until 300, all paid",26,2,1,0.05333333333333334
+half of the work goes on,no ban,27,0,8,0.09
+half of the work goes on,"above 400, until 400",27,7,7,0.20666666666666667
+half of the work goes on,"above 400, until 350",27,11,7,0.25666666666666665
+half of the work goes on,"above 400, until 300",27,19,7,0.41
+half of the work goes on,"above 350, until 300",27,36,7,0.6266666666666667
+half of the work goes on,"above 400, until 300, all paid",27,19,7,0.0
+half of the work goes on,no ban,28,0,4,0.10333333333333333
+half of the work goes on,"above 400, until 400",28,3,3,0.15
+half of the work goes on,"above 400, until 350",28,7,3,0.21666666666666667
+half of the work goes on,"above 400, until 300",28,15,3,0.3433333333333333
+half of the work goes on,"above 350, until 300",28,18,3,0.38666666666666666
+half of the work goes on,"above 400, until 300, all paid",28,15,3,0.0033333333333333335
+half of the work goes on,no ban,29,0,10,0.08
+half of the work goes on,"above 400, until 400",29,9,9,0.22666666666666666
+half of the work goes on,"above 400, until 350",29,21,7,0.42
+half of the work goes on,"above 400, until 300",29,29,6,0.5366666666666666
+half of the work goes on,"above 350, until 300",29,38,6,0.64
+half of the work goes on,"above 400, until 300, all paid",29,29,6,0.0
+half of the work goes on,no ban,30,0,0,0.06333333333333334
+half of the work goes on,"above 400, until 400",30,0,0,0.06333333333333334
+half of the work goes on,"above 400, until 350",30,0,0,0.06333333333333334
+half of the work goes on,"above 400, until 300",30,0,0,0.06333333333333334
+half of the work goes on,"above 350, until 300",30,20,0,0.37
+half of the work goes on,"above 400, until 300, all paid",30,0,0,0.06333333333333334
+half of the work goes on,no ban,31,0,2,0.09
+half of the work goes on,"above 400, until 400",31,2,2,0.11666666666666667
+half of the work goes on,"above 400, until 350",31,3,2,0.12
+half of the work goes on,"above 400, until 300",31,6,2,0.17333333333333334
+half of the work goes on,"above 350, until 300",31,16,1,0.36666666666666664
+half of the work goes on,"above 400, until 300, all paid",31,6,2,0.03333333333333333
+half of the work goes on,no ban,32,0,7,0.06333333333333334
+half of the work goes on,"above 400, until 400",32,7,7,0.16
+half of the work goes on,"above 400, until 350",32,12,7,0.25666666666666665
+half of the work goes on,"above 400, until 300",32,18,5,0.4
+half of the work goes on,"above 350, until 300",32,21,5,0.44666666666666666
+half of the work goes on,"above 400, until 300, all paid",32,18,5,0.0
+half of the work goes on,no ban,33,0,13,0.08666666666666667
+half of the work goes on,"above 400, until 400",33,11,11,0.24333333333333335
+half of the work goes on,"above 400, until 350",33,17,10,0.34
+half of the work goes on,"above 400, until 300",33,25,10,0.5033333333333333
+half of the work goes on,"above 350, until 300",33,34,10,0.6166666666666667
+half of the work goes on,"above 400, until 300, all paid",33,25,10,0.0
+half of the work goes on,no ban,34,0,12,0.09
+half of the work goes on,"above 400, until 400",34,11,11,0.25333333333333335
+half of the work goes on,"above 400, until 350",34,14,11,0.30333333333333334
+half of the work goes on,"above 400, until 300",34,23,11,0.4633333333333333
+half of the work goes on,"above 350, until 300",34,28,10,0.52
+half of the work goes on,"above 400, until 300, all paid",34,23,11,0.0
+half of the work goes on,no ban,35,0,16,0.08
+half of the work goes on,"above 400, until 400",35,16,16,0.31333333333333335
+half of the work goes on,"above 400, until 350",35,22,15,0.4166666666666667
+half of the work goes on,"above 400, until 300",35,32,13,0.5733333333333334
+half of the work goes on,"above 350, until 300",35,45,13,0.6633333333333333
+half of the work goes on,"above 400, until 300, all paid",35,32,13,0.0
+half of the work goes on,no ban,36,0,5,0.06
+half of the work goes on,"above 400, until 400",36,5,5,0.13666666666666666
+half of the work goes on,"above 400, until 350",36,10,4,0.21333333333333335
+half of the work goes on,"above 400, until 300",36,23,4,0.43333333333333335
+half of the work goes on,"above 350, until 300",36,31,2,0.57
+half of the work goes on,"above 400, until 300, all paid",36,23,4,0.0
+half of the work goes on,no ban,37,0,14,0.08666666666666667
+half of the work goes on,"above 400, until 400",37,14,14,0.31
+half of the work goes on,"above 400, until 350",37,15,14,0.33666666666666667
+half of the work goes on,"above 400, until 300",37,21,13,0.41
+half of the work goes on,"above 350, until 300",37,35,12,0.5966666666666667
+half of the work goes on,"above 400, until 300, all paid",37,21,13,0.0
+half of the work goes on,no ban,38,0,6,0.09
+half of the work goes on,"above 400, until 400",38,5,5,0.14
+half of the work goes on,"above 400, until 350",38,9,5,0.23333333333333334
+half of the work goes on,"above 400, until 300",38,19,5,0.4166666666666667
+half of the work goes on,"above 350, until 300",38,27,5,0.51
+half of the work goes on,"above 400, until 300, all paid",38,19,5,0.0033333333333333335
+half of the work goes on,no ban,39,0,4,0.07
+half of the work goes on,"above 400, until 400",39,4,4,0.13
+half of the work goes on,"above 400, until 350",39,5,4,0.17666666666666667
+half of the work goes on,"above 400, until 300",39,15,4,0.31666666666666665
+half of the work goes on,"above 350, until 300",39,22,3,0.47333333333333333
+half of the work goes on,"above 400, until 300, all paid",39,15,4,0.0033333333333333335
+three times the savings,no ban,0,0,14,0.22666666666666666
+three times the savings,"above 400, until 400",0,11,11,0.45666666666666667
+three times the savings,"above 400, until 350",0,19,9,0.5166666666666667
+three times the savings,"above 400, until 300",0,27,8,0.5566666666666666
+three times the savings,"above 350, until 300",0,30,8,0.57
+three times the savings,"above 400, until 300, all paid",0,27,8,0.12333333333333334
+three times the savings,no ban,1,0,1,0.22333333333333333
+three times the savings,"above 400, until 400",1,1,1,0.24
+three times the savings,"above 400, until 350",1,2,1,0.25
+three times the savings,"above 400, until 300",1,2,1,0.25
+three times the savings,"above 350, until 300",1,9,1,0.42333333333333334
+three times the savings,"above 400, until 300, all paid",1,2,1,0.21
+three times the savings,no ban,2,0,13,0.23333333333333334
+three times the savings,"above 400, until 400",2,10,10,0.44
+three times the savings,"above 400, until 350",2,15,10,0.4866666666666667
+three times the savings,"above 400, until 300",2,17,10,0.49333333333333335
+three times the savings,"above 350, until 300",2,21,9,0.54
+three times the savings,"above 400, until 300, all paid",2,17,10,0.14666666666666667
+three times the savings,no ban,3,0,7,0.22333333333333333
+three times the savings,"above 400, until 400",3,5,5,0.3466666666666667
+three times the savings,"above 400, until 350",3,9,4,0.42333333333333334
+three times the savings,"above 400, until 300",3,15,4,0.48
+three times the savings,"above 350, until 300",3,24,2,0.5433333333333333
+three times the savings,"above 400, until 300, all paid",3,15,4,0.15
+three times the savings,no ban,4,0,4,0.21333333333333335
+three times the savings,"above 400, until 400",4,4,4,0.34
+three times the savings,"above 400, until 350",4,7,4,0.39666666666666667
+three times the savings,"above 400, until 300",4,11,4,0.4666666666666667
+three times the savings,"above 350, until 300",4,26,3,0.56
+three times the savings,"above 400, until 300, all paid",4,11,4,0.17
+three times the savings,no ban,5,0,10,0.20666666666666667
+three times the savings,"above 400, until 400",5,8,8,0.43
+three times the savings,"above 400, until 350",5,17,8,0.5066666666666667
+three times the savings,"above 400, until 300",5,36,8,0.5966666666666667
+three times the savings,"above 350, until 300",5,43,7,0.62
+three times the savings,"above 400, until 300, all paid",5,36,8,0.07666666666666666
+three times the savings,no ban,6,0,0,0.23333333333333334
+three times the savings,"above 400, until 400",6,0,0,0.23333333333333334
+three times the savings,"above 400, until 350",6,0,0,0.23333333333333334
+three times the savings,"above 400, until 300",6,0,0,0.23333333333333334
+three times the savings,"above 350, until 300",6,14,0,0.46
+three times the savings,"above 400, until 300, all paid",6,0,0,0.23333333333333334
+three times the savings,no ban,7,0,3,0.23333333333333334
+three times the savings,"above 400, until 400",7,3,3,0.31333333333333335
+three times the savings,"above 400, until 350",7,5,3,0.36
+three times the savings,"above 400, until 300",7,7,3,0.39
+three times the savings,"above 350, until 300",7,20,3,0.53
+three times the savings,"above 400, until 300, all paid",7,7,3,0.21666666666666667
+three times the savings,no ban,8,0,5,0.21333333333333335
+three times the savings,"above 400, until 400",8,4,4,0.31
+three times the savings,"above 400, until 350",8,8,4,0.42
+three times the savings,"above 400, until 300",8,15,4,0.48333333333333334
+three times the savings,"above 350, until 300",8,20,4,0.53
+three times the savings,"above 400, until 300, all paid",8,15,4,0.16
+three times the savings,no ban,9,0,6,0.20333333333333334
+three times the savings,"above 400, until 400",9,6,6,0.37
+three times the savings,"above 400, until 350",9,8,6,0.41333333333333333
+three times the savings,"above 400, until 300",9,15,6,0.48333333333333334
+three times the savings,"above 350, until 300",9,25,6,0.5566666666666666
+three times the savings,"above 400, until 300, all paid",9,15,6,0.14
+three times the savings,no ban,10,0,4,0.18333333333333332
+three times the savings,"above 400, until 400",10,4,4,0.33666666666666667
+three times the savings,"above 400, until 350",10,5,4,0.36333333333333334
+three times the savings,"above 400, until 300",10,17,4,0.5
+three times the savings,"above 350, until 300",10,33,3,0.5866666666666667
+three times the savings,"above 400, until 300, all paid",10,17,4,0.12333333333333334
+three times the savings,no ban,11,0,4,0.20333333333333334
+three times the savings,"above 400, until 400",11,4,4,0.30666666666666664
+three times the savings,"above 400, until 350",11,10,4,0.43
+three times the savings,"above 400, until 300",11,20,3,0.5233333333333333
+three times the savings,"above 350, until 300",11,24,3,0.55
+three times the savings,"above 400, until 300, all paid",11,20,3,0.13333333333333333
+three times the savings,no ban,12,0,2,0.20666666666666667
+three times the savings,"above 400, until 400",12,2,2,0.2733333333333333
+three times the savings,"above 400, until 350",12,5,2,0.3233333333333333
+three times the savings,"above 400, until 300",12,6,2,0.36
+three times the savings,"above 350, until 300",12,21,1,0.53
+three times the savings,"above 400, until 300, all paid",12,6,2,0.19666666666666666
+three times the savings,no ban,13,0,2,0.22666666666666666
+three times the savings,"above 400, until 400",13,2,2,0.26666666666666666
+three times the savings,"above 400, until 350",13,4,2,0.33
+three times the savings,"above 400, until 300",13,11,2,0.45
+three times the savings,"above 350, until 300",13,12,1,0.4533333333333333
+three times the savings,"above 400, until 300, all paid",13,11,2,0.17
+three times the savings,no ban,14,0,6,0.21333333333333335
+three times the savings,"above 400, until 400",14,5,5,0.3433333333333333
+three times the savings,"above 400, until 350",14,6,5,0.36333333333333334
+three times the savings,"above 400, until 300",14,8,5,0.39666666666666667
+three times the savings,"above 350, until 300",14,22,3,0.5366666666666666
+three times the savings,"above 400, until 300, all paid",14,8,5,0.19333333333333333
+three times the savings,no ban,15,0,4,0.19333333333333333
+three times the savings,"above 400, until 400",15,4,4,0.31
+three times the savings,"above 400, until 350",15,7,4,0.38
+three times the savings,"above 400, until 300",15,10,4,0.42
+three times the savings,"above 350, until 300",15,27,2,0.56
+three times the savings,"above 400, until 300, all paid",15,10,4,0.17333333333333334
+three times the savings,no ban,16,0,5,0.20333333333333334
+three times the savings,"above 400, until 400",16,4,4,0.32666666666666666
+three times the savings,"above 400, until 350",16,9,3,0.41333333333333333
+three times the savings,"above 400, until 300",16,14,2,0.5
+three times the savings,"above 350, until 300",16,24,1,0.54
+three times the savings,"above 400, until 300, all paid",16,14,2,0.16666666666666666
+three times the savings,no ban,17,0,7,0.20333333333333334
+three times the savings,"above 400, until 400",17,7,7,0.37
+three times the savings,"above 400, until 350",17,10,7,0.42333333333333334
+three times the savings,"above 400, until 300",17,30,6,0.58
+three times the savings,"above 350, until 300",17,35,4,0.5833333333333334
+three times the savings,"above 400, until 300, all paid",17,30,6,0.1
+three times the savings,no ban,18,0,4,0.22666666666666666
+three times the savings,"above 400, until 400",18,3,3,0.2966666666666667
+three times the savings,"above 400, until 350",18,5,3,0.34
+three times the savings,"above 400, until 300",18,13,2,0.4666666666666667
+three times the savings,"above 350, until 300",18,27,2,0.5666666666666667
+three times the savings,"above 400, until 300, all paid",18,13,2,0.16333333333333333
+three times the savings,no ban,19,0,11,0.17333333333333334
+three times the savings,"above 400, until 400",19,9,9,0.4033333333333333
+three times the savings,"above 400, until 350",19,18,8,0.51
+three times the savings,"above 400, until 300",19,26,7,0.56
+three times the savings,"above 350, until 300",19,45,6,0.6166666666666667
+three times the savings,"above 400, until 300, all paid",19,26,7,0.11
+three times the savings,no ban,20,0,11,0.21
+three times the savings,"above 400, until 400",20,9,9,0.4533333333333333
+three times the savings,"above 400, until 350",20,16,9,0.5333333333333333
+three times the savings,"above 400, until 300",20,44,9,0.6733333333333333
+three times the savings,"above 350, until 300",20,53,9,0.6966666666666667
+three times the savings,"above 400, until 300, all paid",20,44,9,0.07
+three times the savings,no ban,21,0,5,0.24666666666666667
+three times the savings,"above 400, until 400",21,4,4,0.35
+three times the savings,"above 400, until 350",21,6,4,0.38
+three times the savings,"above 400, until 300",21,14,4,0.5433333333333333
+three times the savings,"above 350, until 300",21,23,4,0.58
+three times the savings,"above 400, until 300, all paid",21,14,4,0.21
+three times the savings,no ban,22,0,1,0.23
+three times the savings,"above 400, until 400",22,1,1,0.25333333333333335
+three times the savings,"above 400, until 350",22,5,1,0.37666666666666665
+three times the savings,"above 400, until 300",22,6,1,0.4266666666666667
+three times the savings,"above 350, until 300",22,18,1,0.55
+three times the savings,"above 400, until 300, all paid",22,6,1,0.21333333333333335
+three times the savings,no ban,23,0,3,0.23666666666666666
+three times the savings,"above 400, until 400",23,2,2,0.2966666666666667
+three times the savings,"above 400, until 350",23,4,2,0.36333333333333334
+three times the savings,"above 400, until 300",23,20,2,0.5633333333333334
+three times the savings,"above 350, until 300",23,23,2,0.5733333333333334
+three times the savings,"above 400, until 300, all paid",23,20,2,0.15
+three times the savings,no ban,24,0,8,0.23666666666666666
+three times the savings,"above 400, until 400",24,6,6,0.39666666666666667
+three times the savings,"above 400, until 350",24,10,6,0.47
+three times the savings,"above 400, until 300",24,25,5,0.5866666666666667
+three times the savings,"above 350, until 300",24,39,4,0.6366666666666667
+three times the savings,"above 400, until 300, all paid",24,25,5,0.12333333333333334
+three times the savings,no ban,25,0,1,0.22666666666666666
+three times the savings,"above 400, until 400",25,1,1,0.25666666666666665
+three times the savings,"above 400, until 350",25,3,1,0.32
+three times the savings,"above 400, until 300",25,4,1,0.3466666666666667
+three times the savings,"above 350, until 300",25,13,1,0.5133333333333333
+three times the savings,"above 400, until 300, all paid",25,4,1,0.19666666666666666
+three times the savings,no ban,26,0,1,0.23
+three times the savings,"above 400, until 400",26,1,1,0.24666666666666667
+three times the savings,"above 400, until 350",26,1,1,0.24666666666666667
+three times the savings,"above 400, until 300",26,2,1,0.29333333333333333
+three times the savings,"above 350, until 300",26,29,0,0.6066666666666667
+three times the savings,"above 400, until 300, all paid",26,2,1,0.23
+three times the savings,no ban,27,0,8,0.25666666666666665
+three times the savings,"above 400, until 400",27,7,7,0.4166666666666667
+three times the savings,"above 400, until 350",27,11,7,0.49666666666666665
+three times the savings,"above 400, until 300",27,19,7,0.54
+three times the savings,"above 350, until 300",27,36,7,0.6366666666666667
+three times the savings,"above 400, until 300, all paid",27,19,7,0.18
+three times the savings,no ban,28,0,4,0.25666666666666665
+three times the savings,"above 400, until 400",28,3,3,0.3566666666666667
+three times the savings,"above 400, until 350",28,7,3,0.43666666666666665
+three times the savings,"above 400, until 300",28,15,3,0.53
+three times the savings,"above 350, until 300",28,18,3,0.5466666666666666
+three times the savings,"above 400, until 300, all paid",28,15,3,0.18333333333333332
+three times the savings,no ban,29,0,10,0.24666666666666667
+three times the savings,"above 400, until 400",29,9,9,0.4633333333333333
+three times the savings,"above 400, until 350",29,21,7,0.57
+three times the savings,"above 400, until 300",29,29,6,0.61
+three times the savings,"above 350, until 300",29,38,6,0.63
+three times the savings,"above 400, until 300, all paid",29,29,6,0.10333333333333333
+three times the savings,no ban,30,0,0,0.22666666666666666
+three times the savings,"above 400, until 400",30,0,0,0.22666666666666666
+three times the savings,"above 400, until 350",30,0,0,0.22666666666666666
+three times the savings,"above 400, until 300",30,0,0,0.22666666666666666
+three times the savings,"above 350, until 300",30,20,0,0.5666666666666667
+three times the savings,"above 400, until 300, all paid",30,0,0,0.22666666666666666
+three times the savings,no ban,31,0,2,0.25333333333333335
+three times the savings,"above 400, until 400",31,2,2,0.31333333333333335
+three times the savings,"above 400, until 350",31,3,2,0.34
+three times the savings,"above 400, until 300",31,6,2,0.4166666666666667
+three times the savings,"above 350, until 300",31,16,1,0.54
+three times the savings,"above 400, until 300, all paid",31,6,2,0.21
+three times the savings,no ban,32,0,7,0.21
+three times the savings,"above 400, until 400",32,7,7,0.42333333333333334
+three times the savings,"above 400, until 350",32,12,7,0.4866666666666667
+three times the savings,"above 400, until 300",32,18,5,0.5533333333333333
+three times the savings,"above 350, until 300",32,21,5,0.5633333333333334
+three times the savings,"above 400, until 300, all paid",32,18,5,0.13333333333333333
+three times the savings,no ban,33,0,13,0.23666666666666666
+three times the savings,"above 400, until 400",33,11,11,0.49
+three times the savings,"above 400, until 350",33,17,10,0.5433333333333333
+three times the savings,"above 400, until 300",33,25,10,0.6033333333333334
+three times the savings,"above 350, until 300",33,34,10,0.6466666666666666
+three times the savings,"above 400, until 300, all paid",33,25,10,0.11333333333333333
+three times the savings,no ban,34,0,12,0.26
+three times the savings,"above 400, until 400",34,11,11,0.48333333333333334
+three times the savings,"above 400, until 350",34,14,11,0.5033333333333333
+three times the savings,"above 400, until 300",34,23,11,0.5833333333333334
+three times the savings,"above 350, until 300",34,28,10,0.6166666666666667
+three times the savings,"above 400, until 300, all paid",34,23,11,0.15333333333333332
+three times the savings,no ban,35,0,16,0.21333333333333335
+three times the savings,"above 400, until 400",35,16,16,0.53
+three times the savings,"above 400, until 350",35,22,15,0.58
+three times the savings,"above 400, until 300",35,32,13,0.6266666666666667
+three times the savings,"above 350, until 300",35,45,13,0.6866666666666666
+three times the savings,"above 400, until 300, all paid",35,32,13,0.08
+three times the savings,no ban,36,0,5,0.21666666666666667
+three times the savings,"above 400, until 400",36,5,5,0.38333333333333336
+three times the savings,"above 400, until 350",36,10,4,0.4666666666666667
+three times the savings,"above 400, until 300",36,23,4,0.5866666666666667
+three times the savings,"above 350, until 300",36,31,2,0.6233333333333333
+three times the savings,"above 400, until 300, all paid",36,23,4,0.11
+three times the savings,no ban,37,0,14,0.22333333333333333
+three times the savings,"above 400, until 400",37,14,14,0.5166666666666667
+three times the savings,"above 400, until 350",37,15,14,0.5166666666666667
+three times the savings,"above 400, until 300",37,21,13,0.57
+three times the savings,"above 350, until 300",37,35,12,0.6433333333333333
+three times the savings,"above 400, until 300, all paid",37,21,13,0.15666666666666668
+three times the savings,no ban,38,0,6,0.24666666666666667
+three times the savings,"above 400, until 400",38,5,5,0.4033333333333333
+three times the savings,"above 400, until 350",38,9,5,0.45
+three times the savings,"above 400, until 300",38,19,5,0.56
+three times the savings,"above 350, until 300",38,27,5,0.61
+three times the savings,"above 400, until 300, all paid",38,19,5,0.15
+three times the savings,no ban,39,0,4,0.22666666666666666
+three times the savings,"above 400, until 400",39,4,4,0.33666666666666667
+three times the savings,"above 400, until 350",39,5,4,0.36333333333333334
+three times the savings,"above 400, until 300",39,15,4,0.5333333333333333
+three times the savings,"above 350, until 300",39,22,3,0.5766666666666667
+three times the savings,"above 400, until 300, all paid",39,15,4,0.17666666666666667
+wage 1.5,no ban,0,0,14,0.0
+wage 1.5,"above 400, until 400",0,11,11,0.02
+wage 1.5,"above 400, until 350",0,19,9,0.21333333333333335
+wage 1.5,"above 400, until 300",0,27,8,0.5233333333333333
+wage 1.5,"above 350, until 300",0,30,8,0.5766666666666667
+wage 1.5,"above 400, until 300, all paid",0,27,8,0.0
+wage 1.5,no ban,1,0,1,0.0
+wage 1.5,"above 400, until 400",1,1,1,0.0
+wage 1.5,"above 400, until 350",1,2,1,0.0
+wage 1.5,"above 400, until 300",1,2,1,0.0
+wage 1.5,"above 350, until 300",1,9,1,0.006666666666666667
+wage 1.5,"above 400, until 300, all paid",1,2,1,0.0
+wage 1.5,no ban,2,0,13,0.0
+wage 1.5,"above 400, until 400",2,10,10,0.016666666666666666
+wage 1.5,"above 400, until 350",2,15,10,0.08666666666666667
+wage 1.5,"above 400, until 300",2,17,10,0.13333333333333333
+wage 1.5,"above 350, until 300",2,21,9,0.29333333333333333
+wage 1.5,"above 400, until 300, all paid",2,17,10,0.0
+wage 1.5,no ban,3,0,7,0.0
+wage 1.5,"above 400, until 400",3,5,5,0.0
+wage 1.5,"above 400, until 350",3,9,4,0.006666666666666667
+wage 1.5,"above 400, until 300",3,15,4,0.07
+wage 1.5,"above 350, until 300",3,24,2,0.43
+wage 1.5,"above 400, until 300, all paid",3,15,4,0.0
+wage 1.5,no ban,4,0,4,0.0
+wage 1.5,"above 400, until 400",4,4,4,0.0
+wage 1.5,"above 400, until 350",4,7,4,0.0
+wage 1.5,"above 400, until 300",4,11,4,0.0033333333333333335
+wage 1.5,"above 350, until 300",4,26,3,0.49666666666666665
+wage 1.5,"above 400, until 300, all paid",4,11,4,0.0
+wage 1.5,no ban,5,0,10,0.0
+wage 1.5,"above 400, until 400",5,8,8,0.006666666666666667
+wage 1.5,"above 400, until 350",5,17,8,0.13333333333333333
+wage 1.5,"above 400, until 300",5,36,8,0.6533333333333333
+wage 1.5,"above 350, until 300",5,43,7,0.6933333333333334
+wage 1.5,"above 400, until 300, all paid",5,36,8,0.0
+wage 1.5,no ban,6,0,0,0.0
+wage 1.5,"above 400, until 400",6,0,0,0.0
+wage 1.5,"above 400, until 350",6,0,0,0.0
+wage 1.5,"above 400, until 300",6,0,0,0.0
+wage 1.5,"above 350, until 300",6,14,0,0.05333333333333334
+wage 1.5,"above 400, until 300, all paid",6,0,0,0.0
+wage 1.5,no ban,7,0,3,0.0
+wage 1.5,"above 400, until 400",7,3,3,0.0033333333333333335
+wage 1.5,"above 400, until 350",7,5,3,0.0033333333333333335
+wage 1.5,"above 400, until 300",7,7,3,0.006666666666666667
+wage 1.5,"above 350, until 300",7,20,3,0.23666666666666666
+wage 1.5,"above 400, until 300, all paid",7,7,3,0.0
+wage 1.5,no ban,8,0,5,0.0
+wage 1.5,"above 400, until 400",8,4,4,0.0033333333333333335
+wage 1.5,"above 400, until 350",8,8,4,0.0033333333333333335
+wage 1.5,"above 400, until 300",8,15,4,0.07
+wage 1.5,"above 350, until 300",8,20,4,0.26
+wage 1.5,"above 400, until 300, all paid",8,15,4,0.0
+wage 1.5,no ban,9,0,6,0.0
+wage 1.5,"above 400, until 400",9,6,6,0.0
+wage 1.5,"above 400, until 350",9,8,6,0.006666666666666667
+wage 1.5,"above 400, until 300",9,15,6,0.06666666666666667
+wage 1.5,"above 350, until 300",9,25,6,0.45
+wage 1.5,"above 400, until 300, all paid",9,15,6,0.0
+wage 1.5,no ban,10,0,4,0.0
+wage 1.5,"above 400, until 400",10,4,4,0.0
+wage 1.5,"above 400, until 350",10,5,4,0.0
+wage 1.5,"above 400, until 300",10,17,4,0.12
+wage 1.5,"above 350, until 300",10,33,3,0.5966666666666667
+wage 1.5,"above 400, until 300, all paid",10,17,4,0.0
+wage 1.5,no ban,11,0,4,0.0
+wage 1.5,"above 400, until 400",11,4,4,0.0
+wage 1.5,"above 400, until 350",11,10,4,0.01
+wage 1.5,"above 400, until 300",11,20,3,0.25333333333333335
+wage 1.5,"above 350, until 300",11,24,3,0.4066666666666667
+wage 1.5,"above 400, until 300, all paid",11,20,3,0.0
+wage 1.5,no ban,12,0,2,0.0
+wage 1.5,"above 400, until 400",12,2,2,0.0
+wage 1.5,"above 400, until 350",12,5,2,0.006666666666666667
+wage 1.5,"above 400, until 300",12,6,2,0.006666666666666667
+wage 1.5,"above 350, until 300",12,21,1,0.2866666666666667
+wage 1.5,"above 400, until 300, all paid",12,6,2,0.0
+wage 1.5,no ban,13,0,2,0.0
+wage 1.5,"above 400, until 400",13,2,2,0.0
+wage 1.5,"above 400, until 350",13,4,2,0.0
+wage 1.5,"above 400, until 300",13,11,2,0.023333333333333334
+wage 1.5,"above 350, until 300",13,12,1,0.03
+wage 1.5,"above 400, until 300, all paid",13,11,2,0.0
+wage 1.5,no ban,14,0,6,0.0
+wage 1.5,"above 400, until 400",14,5,5,0.0
+wage 1.5,"above 400, until 350",14,6,5,0.0
+wage 1.5,"above 400, until 300",14,8,5,0.0033333333333333335
+wage 1.5,"above 350, until 300",14,22,3,0.35
+wage 1.5,"above 400, until 300, all paid",14,8,5,0.0
+wage 1.5,no ban,15,0,4,0.0
+wage 1.5,"above 400, until 400",15,4,4,0.0
+wage 1.5,"above 400, until 350",15,7,4,0.0
+wage 1.5,"above 400, until 300",15,10,4,0.016666666666666666
+wage 1.5,"above 350, until 300",15,27,2,0.4866666666666667
+wage 1.5,"above 400, until 300, all paid",15,10,4,0.0
+wage 1.5,no ban,16,0,5,0.0
+wage 1.5,"above 400, until 400",16,4,4,0.0033333333333333335
+wage 1.5,"above 400, until 350",16,9,3,0.02
+wage 1.5,"above 400, until 300",16,14,2,0.06333333333333334
+wage 1.5,"above 350, until 300",16,24,1,0.4066666666666667
+wage 1.5,"above 400, until 300, all paid",16,14,2,0.0
+wage 1.5,no ban,17,0,7,0.0
+wage 1.5,"above 400, until 400",17,7,7,0.0
+wage 1.5,"above 400, until 350",17,10,7,0.006666666666666667
+wage 1.5,"above 400, until 300",17,30,6,0.55
+wage 1.5,"above 350, until 300",17,35,4,0.6166666666666667
+wage 1.5,"above 400, until 300, all paid",17,30,6,0.0
+wage 1.5,no ban,18,0,4,0.0
+wage 1.5,"above 400, until 400",18,3,3,0.0033333333333333335
+wage 1.5,"above 400, until 350",18,5,3,0.0033333333333333335
+wage 1.5,"above 400, until 300",18,13,2,0.03666666666666667
+wage 1.5,"above 350, until 300",18,27,2,0.51
+wage 1.5,"above 400, until 300, all paid",18,13,2,0.0
+wage 1.5,no ban,19,0,11,0.0
+wage 1.5,"above 400, until 400",19,9,9,0.006666666666666667
+wage 1.5,"above 400, until 350",19,18,8,0.16
+wage 1.5,"above 400, until 300",19,26,7,0.48
+wage 1.5,"above 350, until 300",19,45,6,0.6733333333333333
+wage 1.5,"above 400, until 300, all paid",19,26,7,0.0
+wage 1.5,no ban,20,0,11,0.0
+wage 1.5,"above 400, until 400",20,9,9,0.02
+wage 1.5,"above 400, until 350",20,16,9,0.10666666666666667
+wage 1.5,"above 400, until 300",20,44,9,0.7466666666666667
+wage 1.5,"above 350, until 300",20,53,9,0.7633333333333333
+wage 1.5,"above 400, until 300, all paid",20,44,9,0.0
+wage 1.5,no ban,21,0,5,0.0
+wage 1.5,"above 400, until 400",21,4,4,0.0033333333333333335
+wage 1.5,"above 400, until 350",21,6,4,0.01
+wage 1.5,"above 400, until 300",21,14,4,0.09666666666666666
+wage 1.5,"above 350, until 300",21,23,4,0.43666666666666665
+wage 1.5,"above 400, until 300, all paid",21,14,4,0.0
+wage 1.5,no ban,22,0,1,0.0
+wage 1.5,"above 400, until 400",22,1,1,0.0
+wage 1.5,"above 400, until 350",22,5,1,0.0
+wage 1.5,"above 400, until 300",22,6,1,0.0
+wage 1.5,"above 350, until 300",22,18,1,0.2
+wage 1.5,"above 400, until 300, all paid",22,6,1,0.0
+wage 1.5,no ban,23,0,3,0.0
+wage 1.5,"above 400, until 400",23,2,2,0.0
+wage 1.5,"above 400, until 350",23,4,2,0.0
+wage 1.5,"above 400, until 300",23,20,2,0.2966666666666667
+wage 1.5,"above 350, until 300",23,23,2,0.44333333333333336
+wage 1.5,"above 400, until 300, all paid",23,20,2,0.0
+wage 1.5,no ban,24,0,8,0.0
+wage 1.5,"above 400, until 400",24,6,6,0.0033333333333333335
+wage 1.5,"above 400, until 350",24,10,6,0.0033333333333333335
+wage 1.5,"above 400, until 300",24,25,5,0.5066666666666667
+wage 1.5,"above 350, until 300",24,39,4,0.7233333333333334
+wage 1.5,"above 400, until 300, all paid",24,25,5,0.0
+wage 1.5,no ban,25,0,1,0.0
+wage 1.5,"above 400, until 400",25,1,1,0.0
+wage 1.5,"above 400, until 350",25,3,1,0.0033333333333333335
+wage 1.5,"above 400, until 300",25,4,1,0.0033333333333333335
+wage 1.5,"above 350, until 300",25,13,1,0.043333333333333335
+wage 1.5,"above 400, until 300, all paid",25,4,1,0.0
+wage 1.5,no ban,26,0,1,0.0
+wage 1.5,"above 400, until 400",26,1,1,0.0
+wage 1.5,"above 400, until 350",26,1,1,0.0
+wage 1.5,"above 400, until 300",26,2,1,0.0
+wage 1.5,"above 350, until 300",26,29,0,0.59
+wage 1.5,"above 400, until 300, all paid",26,2,1,0.0
+wage 1.5,no ban,27,0,8,0.0
+wage 1.5,"above 400, until 400",27,7,7,0.006666666666666667
+wage 1.5,"above 400, until 350",27,11,7,0.02
+wage 1.5,"above 400, until 300",27,19,7,0.26
+wage 1.5,"above 350, until 300",27,36,7,0.7066666666666667
+wage 1.5,"above 400, until 300, all paid",27,19,7,0.0
+wage 1.5,no ban,28,0,4,0.0
+wage 1.5,"above 400, until 400",28,3,3,0.0
+wage 1.5,"above 400, until 350",28,7,3,0.0033333333333333335
+wage 1.5,"above 400, until 300",28,15,3,0.08
+wage 1.5,"above 350, until 300",28,18,3,0.20333333333333334
+wage 1.5,"above 400, until 300, all paid",28,15,3,0.0
+wage 1.5,no ban,29,0,10,0.0
+wage 1.5,"above 400, until 400",29,9,9,0.01
+wage 1.5,"above 400, until 350",29,21,7,0.33
+wage 1.5,"above 400, until 300",29,29,6,0.5933333333333334
+wage 1.5,"above 350, until 300",29,38,6,0.7166666666666667
+wage 1.5,"above 400, until 300, all paid",29,29,6,0.0
+wage 1.5,no ban,30,0,0,0.0
+wage 1.5,"above 400, until 400",30,0,0,0.0
+wage 1.5,"above 400, until 350",30,0,0,0.0
+wage 1.5,"above 400, until 300",30,0,0,0.0
+wage 1.5,"above 350, until 300",30,20,0,0.25666666666666665
+wage 1.5,"above 400, until 300, all paid",30,0,0,0.0
+wage 1.5,no ban,31,0,2,0.0
+wage 1.5,"above 400, until 400",31,2,2,0.0
+wage 1.5,"above 400, until 350",31,3,2,0.0033333333333333335
+wage 1.5,"above 400, until 300",31,6,2,0.006666666666666667
+wage 1.5,"above 350, until 300",31,16,1,0.15666666666666668
+wage 1.5,"above 400, until 300, all paid",31,6,2,0.0
+wage 1.5,no ban,32,0,7,0.0
+wage 1.5,"above 400, until 400",32,7,7,0.006666666666666667
+wage 1.5,"above 400, until 350",32,12,7,0.03
+wage 1.5,"above 400, until 300",32,18,5,0.17333333333333334
+wage 1.5,"above 350, until 300",32,21,5,0.33666666666666667
+wage 1.5,"above 400, until 300, all paid",32,18,5,0.0
+wage 1.5,no ban,33,0,13,0.0
+wage 1.5,"above 400, until 400",33,11,11,0.03333333333333333
+wage 1.5,"above 400, until 350",33,17,10,0.15333333333333332
+wage 1.5,"above 400, until 300",33,25,10,0.5233333333333333
+wage 1.5,"above 350, until 300",33,34,10,0.69
+wage 1.5,"above 400, until 300, all paid",33,25,10,0.0
+wage 1.5,no ban,34,0,12,0.0
+wage 1.5,"above 400, until 400",34,11,11,0.023333333333333334
+wage 1.5,"above 400, until 350",34,14,11,0.06333333333333334
+wage 1.5,"above 400, until 300",34,23,11,0.45
+wage 1.5,"above 350, until 300",34,28,10,0.6066666666666667
+wage 1.5,"above 400, until 300, all paid",34,23,11,0.0
+wage 1.5,no ban,35,0,16,0.0
+wage 1.5,"above 400, until 400",35,16,16,0.11
+wage 1.5,"above 400, until 350",35,22,15,0.38
+wage 1.5,"above 400, until 300",35,32,13,0.6533333333333333
+wage 1.5,"above 350, until 300",35,45,13,0.7766666666666666
+wage 1.5,"above 400, until 300, all paid",35,32,13,0.0
+wage 1.5,no ban,36,0,5,0.0
+wage 1.5,"above 400, until 400",36,5,5,0.0
+wage 1.5,"above 400, until 350",36,10,4,0.01
+wage 1.5,"above 400, until 300",36,23,4,0.43666666666666665
+wage 1.5,"above 350, until 300",36,31,2,0.6433333333333333
+wage 1.5,"above 400, until 300, all paid",36,23,4,0.0
+wage 1.5,no ban,37,0,14,0.0
+wage 1.5,"above 400, until 400",37,14,14,0.07666666666666666
+wage 1.5,"above 400, until 350",37,15,14,0.09666666666666666
+wage 1.5,"above 400, until 300",37,21,13,0.35333333333333333
+wage 1.5,"above 350, until 300",37,35,12,0.69
+wage 1.5,"above 400, until 300, all paid",37,21,13,0.0
+wage 1.5,no ban,38,0,6,0.0
+wage 1.5,"above 400, until 400",38,5,5,0.0
+wage 1.5,"above 400, until 350",38,9,5,0.02
+wage 1.5,"above 400, until 300",38,19,5,0.22666666666666666
+wage 1.5,"above 350, until 300",38,27,5,0.57
+wage 1.5,"above 400, until 300, all paid",38,19,5,0.0
+wage 1.5,no ban,39,0,4,0.0
+wage 1.5,"above 400, until 400",39,4,4,0.0
+wage 1.5,"above 400, until 350",39,5,4,0.0
+wage 1.5,"above 400, until 300",39,15,4,0.09666666666666666
+wage 1.5,"above 350, until 300",39,22,3,0.36333333333333334
+wage 1.5,"above 400, until 300, all paid",39,15,4,0.0
