@@ -3,8 +3,10 @@ import random
 from datetime import date, timedelta
 
 import numpy as np
+import pandas as pd
 import pytest
 
+from bans import compare, pretend, real_bans
 from model import (
     DAYS,
     END,
@@ -131,3 +133,43 @@ def test_paying_everybody_changes_nobody_in_the_original():
     paid = go_on(city, "above 400, until 300, all paid", 5)
     assert all(worker.registered for worker in paid.agents)
     assert [worker.registered for worker in city.agents] == registered
+
+
+def smog_like(seed):
+    """Four winters of made-up smog in Delhi and three cities that share its weather."""
+    luck = np.random.default_rng(seed)
+    days = pd.date_range("2022-10-01", "2026-02-28")
+    weather = luck.normal(size=len(days))
+    cities = {}
+    for city in ("Delhi", "a", "b", "c"):
+        level, cities[city] = 5.0, []
+        for today in weather:
+            level = 2.5 + 0.5 * level + 0.2 * today + 0.1 * luck.normal()
+            cities[city].append(level)
+    smog = pd.DataFrame(cities, days)
+    smog[days.month.isin(range(3, 10))] = np.nan
+    return smog
+
+
+def test_a_pretended_ban_that_does_nothing_leaves_the_smog_alone():
+    smog = smog_like(1)
+    same, bans = pretend(smog.a, smog.Delhi, 0, random.Random(1))
+    less, _ = pretend(smog.a, smog.Delhi, 0.2, random.Random(1))
+    pd.testing.assert_series_equal(same, smog.a, check_names=False)
+    assert 50 < bans.sum() < 400
+    assert np.nanmin(less - smog.a) == pytest.approx(np.log(0.8), abs=0.01)
+    assert np.nanmax(less - smog.a) == 0
+
+
+def test_the_comparison_finds_what_a_ban_takes_away():
+    smog = smog_like(2)
+    ban = real_bans(smog.index)
+    assert ban.sum() == 157
+    others = smog[["a", "b", "c"]]
+    # A ban takes away 10% on its first day, and half of that is still there a day later
+    gone, level = [], 0.0
+    for on in ban:
+        level = 0.5 * level + np.log(0.9) * on
+        gone.append(level)
+    assert compare(smog.Delhi, others, ban) == pytest.approx(0, abs=0.03)
+    assert compare(smog.Delhi + gone, others, ban) == pytest.approx(np.log(0.9), abs=0.03)

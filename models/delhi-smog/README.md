@@ -16,7 +16,8 @@ rising. There it makes copies of the city and tries another rule in each copy.
 ## What comes out
 
 Means of 400 futures, from 12 December to 20 February. Nobody knows how much a ban helps, so each
-future has its own guess, between 0% and 20% less smog if the ban lasts.
+future has its own guess, between 0% and 20% less smog if the ban lasts. I tried to measure it, see
+[below](#do-the-bans-lower-the-smog).
 
 | Ban when the AQI is | Until it is | Days with a ban | Severe days | Less smog in total | Workers in debt at the end |
 | --- | --- | --- | --- | --- | --- |
@@ -35,6 +36,28 @@ because the smog of the whole winter goes down less.
 **The debts are mostly a guess.** More days with a ban always means more debt, that is built in.
 How much depends on what a family has left on a normal day, and on how much work goes on during a
 ban. I don't have good numbers for these two. The savings matter much less.
+
+## Do the bans lower the smog?
+
+I can't see it in the data. `bans.py` compares Delhi with 26 cities outside the region, over four
+winters with 16 bans. On the 157 days with a ban, Delhi has 4.5% more PM2.5 than the day before and
+these cities explain.
+
+That doesn't mean that a ban makes it worse. Bans start when more smog is coming. So I pretended
+that the 26 cities had such bans too, and took away a share of their smog that I know:
+
+| A ban that lasts takes away | The comparison says | As high as Delhi in |
+| --- | --- | --- |
+| 0% | +4.7% | 47% of the tries |
+| 10% | +0.2% | 16% |
+| 20% | -5.3% | 6% |
+| 30% | -11.9% | 2% |
+
+So Delhi looks like a city where the bans do little or nothing. But 10% less smog could easily hide
+in this data, and even 20% isn't ruled out. That's why I kept the guess of 0% to 20%.
+
+This is only about PM2.5, and about what a ban adds to the earlier stages, the way it was really
+followed. Dust from building is mostly coarser, so near a building site it can be different.
 
 ## Why copy the city while it's running?
 
@@ -55,9 +78,7 @@ gives exactly the same, and in a small model like this one it's also fast. Copyi
   four winters. With only the weather of the fifth one, 2025-26, the AQI is 38 points off on
   average (correlation 0.81). Always guessing the usual AQI is 68 points off. But it makes too many
   Severe days for that winter, 17 on average and not 10.
-- **The effect of a ban: I don't know it.** In 2025-26 the days with a ban had about as much smog as
-  the weather explains, just like the other days. That doesn't show much, because bans start on bad
-  days. Dust from building is also mostly coarser than the PM2.5 that counts on Severe days.
+- **The effect of a ban: no.** Anything from 0% to about 20% fits, see above.
 - **The workers: not yet.** The survey was done in the lockdown of 2020. In the model nobody has a
   loan at the start or goes back to their village.
 - **It says nothing about health.** Smog makes people ill, also the workers. So this doesn't show
@@ -71,6 +92,7 @@ gives exactly the same, and in a small model like this one it's also fast. Copyi
 | AQI of each day | `days.csv` | [CPCB bulletins](https://cpcb.nic.in/AQI_Bulletin.php), collected by [UrbanEmissions.info](https://github.com/urbanemissions-info/AQI_bulletins) |
 | Weather | see `fit.py` | ERA5, from [Open-Meteo](https://open-meteo.com/) (CC BY 4.0) |
 | Days with a ban | 11 to 26 Nov, 13 Dec to 2 Jan, 16 to 22 Jan | Government releases of [26 November](https://pib.gov.in/PressReleasePage.aspx?PRID=2195000), [2 January](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2210942) and [22 January](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2217354) |
+| Earlier bans | see `bans.py` | orders of the CAQM and news reports |
 | Savings | 66% a week or less, 22% a month | [Jan Sahas, 2020](https://respect.international/wp-content/uploads/2020/07/voices-of-the-invisable-citizen-.pdf), page 14 |
 | Registered workers | 2.6 of 13 lakh | [The Tribune](https://www.tribuneindia.com/news/delhi/dead-helpline-defunct-portal-how-construction-workers-locked-out-of-welfare-plans/) |
 | Pay during a ban | 10,000 rupees for 16 days, 88% of the minimum wage | [Business Standard](https://www.business-standard.com/india-news/delhi-govt-10-000-workers-hit-grap-curbs-kapil-mishra-125121700504_1.html) |
@@ -84,4 +106,5 @@ gives exactly the same, and in a small model like this one it's also fast. Copyi
 python study.py    # about a minute, writes results.csv and paths.png
 python -m pytest   # tests
 python fit.py      # refits the smog, needs internet
+python bans.py     # compares Delhi with 26 other cities, needs internet (22 MB)
 ```
