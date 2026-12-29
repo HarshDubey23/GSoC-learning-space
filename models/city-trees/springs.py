@@ -15,6 +15,13 @@ only 16% lower. But if all trees have 0 to 50, it is twice as high.
 1. With `pressure` and its limit from pressure.csv, the choice of the rule loses more trees in
    these cities than the 0.6% it lost before.
 2. With `busiest` and the same limit it loses less than half of that.
+
+The first one was right and the second one was wrong. In the first 256 cities, going to the
+tree that dies first hardly ever helped if no tree was nearly dry at the start. So I added this
+one, before I drew 256 other cities to test it:
+
+3. Going to the tree that dies first only if `pressure` is below its limit and the driest tree
+   has less than 20 units loses fewer trees than always going to the nearest one.
 """
 
 import matplotlib.pyplot as plt
@@ -32,6 +39,7 @@ from pressure import (
 )
 
 HOURS = np.arange(1, 101)
+DRY = 20
 
 
 def busiest(design):
@@ -64,53 +72,55 @@ def limit_from_before():
 
 
 def report(results):
-    limit, gain = limit_from_before(), results.gain.to_numpy()
-    print(f"limit from pressure.csv: {limit:.2f}")
-    for name in ("pressure", "busiest"):
-        first = results[name].to_numpy() < limit
-        right = (first == (gain > 0))[gain != 0].mean()
-        own = best_limit(results[name].to_numpy(), gain)
-        print(
-            f"{name}: loses {lost(gain, first):.2f}%, right in {right:.0%}. Its best limit "
-            f"here is {own:.2f} and loses {lost(gain, results[name].to_numpy() < own):.2f}%"
-        )
-    print(
-        f"always first {lost(gain, True):.2f}%, always nearest {lost(gain, False):.2f}%"
-    )
+    limit = limit_from_before()
+    for rng, group in results.groupby("rng"):
+        gain = group.gain.to_numpy()
+        first = {
+            "pressure": group.pressure < limit,
+            "busiest": group.busiest < limit,
+            "pressure and a dry tree": (group.pressure < limit) & (group.driest < DRY),
+            "always first": True,
+            "always nearest": False,
+        }
+        print(f"cities {rng}, first to die is better in {(gain > 0).mean():.0%}:")
+        for name, choice in first.items():
+            print(f"  {name} loses {lost(gain, choice):.2f}%")
+        for name, part in (
+            ("under", group.driest < DRY),
+            ("over", group.driest >= DRY),
+        ):
+            gain = group.gain[part].to_numpy()
+            print(
+                f"  driest tree {name} {DRY}: first is better in {(gain > 0).mean():.0%} "
+                f"of {len(gain)}, always nearest loses {lost(gain, False):.2f}%"
+            )
 
 
 def draw(results):
-    limit = limit_from_before()
-    fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
-    names = {
-        "pressure": "Work that comes in per hour",
-        "busiest": "Work in the busiest time",
-    }
-    for ax, (name, title) in zip(axes, names.items(), strict=True):
-        dry = results.wettest <= 60
-        for part, color, label in [
-            (results[~dry], "#2a78d6", "other springs"),
-            (results[dry], "#eb6834", "no tree has more than 60"),
-        ]:
-            ax.scatter(part[name], part.gain, s=12, color=color, alpha=0.7, label=label)
-        ax.axhline(0, color="#6b6a66", linewidth=0.8)
-        ax.axvline(limit, color="#6b6a66", linewidth=0.8, linestyle="--")
-        ax.set_title(title, loc="left", fontsize=11)
-        ax.set(xscale="log", xlabel="Hours of work for each hour of a truck")
-        ax.set_xticks([0.1, 0.3, 1, 3, 10], ["0.1", "0.3", "1", "3", "10"])
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.grid(axis="y", color="#e1e0d9", linewidth=0.8)
-    axes[0].set_ylabel("Extra trees saved by\ngoing to the first to die (%)")
-    axes[0].legend(frameon=False, loc="lower left", fontsize=9)
+    fig, ax = plt.subplots(figsize=(7, 4), layout="constrained")
+    ax.scatter(results.driest, results.gain, s=12, color="#2a78d6", alpha=0.7)
+    ax.axhline(0, color="#6b6a66", linewidth=0.8)
+    ax.axvline(DRY, color="#6b6a66", linewidth=0.8, linestyle="--")
+    ax.set_xlabel("Water of the driest tree at the start (a full tree has 100)")
+    ax.set_ylabel("Extra trees saved by\ngoing to the first to die (%)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color="#e1e0d9", linewidth=0.8)
     fig.savefig("springs.png", dpi=150)
 
 
-if __name__ == "__main__":
-    results = try_both_rules(draw_springs(256, seed=21), rng=21, cities=5)
-    results["size"] = 20
+def main():
+    results = [
+        try_both_rules(draw_springs(256, seed=rng), rng=rng, cities=5)
+        for rng in (21, 22)
+    ]
+    results = pd.concat(results).assign(size=20)
     results["gain"] = (results.first_to_die - results.nearest) / results.trees * 100
     for number in (pressure, busiest):
         results[number.__name__] = [number(design) for design in results.itertuples()]
     results.round(4).to_csv("springs.csv", index=False, lineterminator="\n")
     report(results)
     draw(results)
+
+
+if __name__ == "__main__":
+    main()
