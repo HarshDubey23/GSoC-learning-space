@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 from bans import compare, pretend, real_bans
+from dust import BANS, extra_dust, read_dust
 from model import (
     DAYS,
     END,
@@ -173,3 +174,21 @@ def test_the_comparison_finds_what_a_ban_takes_away():
         gone.append(level)
     assert compare(smog.Delhi, others, ban) == pytest.approx(0, abs=0.03)
     assert compare(smog.Delhi + gone, others, ban) == pytest.approx(np.log(0.9), abs=0.03)
+
+
+def test_the_comparison_finds_a_loss_of_coarse_dust_only():
+    """With the real numbers, and a loss that I add to them."""
+    coarse, fine = read_dust()
+    towns = [place for place in coarse if place != "Delhi"]
+    ban = real_bans(coarse.index, BANS)
+    assert len(towns) == 28
+    assert ban[coarse["Delhi"].notna()].sum() == 48
+    before = extra_dust("Delhi", towns, coarse, fine, ban)
+    less = coarse.assign(Delhi=coarse["Delhi"] + ban * np.log(0.8))
+    # Some of the loss of a day is in the day before, which the comparison takes into account
+    assert np.log(0.8) < extra_dust("Delhi", towns, less, fine, ban) - before < np.log(0.9)
+    # If all of the smog changes by the same share, that isn't an effect on the dust alone
+    both = extra_dust(
+        "Delhi", towns, less, fine.assign(Delhi=fine["Delhi"] + ban * np.log(0.8)), ban
+    )
+    assert abs(both - before) < 0.05

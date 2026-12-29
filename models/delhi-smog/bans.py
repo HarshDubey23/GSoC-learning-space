@@ -63,26 +63,27 @@ def read_smog(source=URL):
     return np.log(aqi.apply(lambda city: np.interp(city, AQI, PM25)))
 
 
-def compare(smog, others, ban):
-    """The extra smog on days with a ban, after the day before and the other cities."""
+def compare(smog, others, ban, **more):
+    """The extra smog on days with a ban, after the day before, the other cities and `more`."""
     winter = smog.index.year - (smog.index.month < 6)
     level = others - others.groupby(winter).transform("mean")
     season = ((smog.index - pd.to_datetime(winter.astype(str) + "-10-01")).days) / 151 * np.pi
     x = pd.DataFrame({"ban": ban, "before": smog.shift(1), "others": level.mean(axis=1)})
     x["others before"] = x["others"].shift(1)
     x["sin"], x["cos"] = np.sin(season), np.cos(season)
+    x = x.assign(**more)
     for year in winter.unique():
         x[year] = (winter == year) * 1.0
     good = x.notna().all(axis=1) & smog.notna()
     return np.linalg.lstsq(x[good].to_numpy(float), smog[good].to_numpy(), rcond=None)[0][0]
 
 
-def real_bans(days):
+def real_bans(days, bans=BANS):
     """1 for a day with a ban. The AQI of a day ends at 4 pm, and a ban ends in the evening."""
-    return sum(((days > pd.Timestamp(a)) & (days <= pd.Timestamp(z))) * 1.0 for a, z in BANS)
+    return sum(((days > pd.Timestamp(a)) & (days <= pd.Timestamp(z))) * 1.0 for a, z in bans)
 
 
-def pretend(smog, delhi, effect, luck):
+def pretend(smog, delhi, effect, luck, real=BANS):
     """The smog of a city if it had bans that take away `effect` of it when they last."""
     known, levels = delhi.dropna(), smog.dropna()
 
@@ -90,7 +91,7 @@ def pretend(smog, delhi, effect, luck):
         """A level as unusual for this city as one of the real starts or ends was for Delhi."""
         level = np.nan
         while np.isnan(level):
-            level = delhi[pd.Timestamp(luck.choice(BANS)[which])]
+            level = delhi[pd.Timestamp(luck.choice(real)[which])]
         return levels.quantile((known <= level).mean())
 
     delay, ban, works, until = luck.choice([0, MEMORY]), False, 0.0, limit(0)

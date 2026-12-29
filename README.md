@@ -45,6 +45,15 @@ if it knows how dry the trees are.
 
 ![Share of the trees that is saved, for 20 to 200 trees and three rules](models/city-trees/rules.png)
 
+## [Bad smog in Delhi](models/delhi-smog/)
+
+I live next to Delhi. When the smog gets really bad, building work has to stop, and many of the
+workers are paid by the day. When should such a ban start, and when can it end? The model goes to
+one real evening of last winter and tries five rules from there. I also tried to measure how much
+the bans help. In four winters of data I can't see an effect, but a small one could hide in it.
+
+![The AQI and the bans of last winter, and the days with a ban for three rules](models/delhi-smog/paths.png)
+
 ## [Moving a model to Mesa 4](tools/mesa4check/)
 
 A small script that lists the lines of a Mesa 3 model that need a change for

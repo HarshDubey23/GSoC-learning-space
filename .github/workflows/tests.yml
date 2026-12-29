@@ -36,6 +36,7 @@ jobs:
       - run: python -m pytest -q
       - run: python -m pytest -q ../rare-events
       - run: python -m pytest -q ../city-trees
+      - run: python -m pytest -q ../delhi-smog
       - run: python -m pytest -q ../../tools/mesa4check
       # Mesa's own examples already work in Mesa 4, so nothing may be listed in them
       - run: python ../../tools/mesa4check/mesa4check.py "$(python -c 'import mesa, pathlib; print(pathlib.Path(mesa.__file__).parent / "examples")')"
