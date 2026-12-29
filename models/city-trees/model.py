@@ -24,6 +24,8 @@ class CityScenario(Scenario):
     skip_lost: bool = False  # skip trees that would be dead on arrival
     look_ahead: bool = False  # try both rules on a copy of the city before each choice
     error: float = 0.0  # how wrong trucks can be about the water in a tree, 0.5 is 50%
+    driest: float = 0.0  # each tree starts with a random amount of water between these
+    wettest: float = 100.0
     # A truck avoids the trees that trucks within this many blocks are going to. 38 blocks
     # is the whole city, 0 only the trucks at the same corner, and -1 is no radio.
     radio: int = 38
@@ -178,7 +180,9 @@ class City(Model):
             cell.heat = 2 - max(abs(x - middle), abs(y - middle)) / middle
 
         cells = self.random.sample(list(self.grid.all_cells), s.trees)
-        self.trees = [Tree(self, c, self.random.uniform(0, 100)) for c in cells]
+        self.trees = [
+            Tree(self, c, self.random.uniform(s.driest, s.wettest)) for c in cells
+        ]
         if s.one_depot:
             corners = [self.grid[0, 0]] * s.trucks
         else:
