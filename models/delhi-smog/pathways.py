@@ -51,7 +51,7 @@ def main():
     for plan in ["never", "from 12 December", "from 27 December", "once 20% are in debt"]:
         runs = pd.DataFrame([plans[plan] for _, plans in futures], columns=["debt", "paid"])
         print(
-            f"pay everyone {plan}: {runs['paid'].mean():.0f} paid days per 100 workers, "
+            f"pay everyone {plan}: {runs['paid'].mean():.0f} extra paid days per 100 workers, "
             f"in debt {runs['debt'].mean():.1%} (95%: {runs['debt'].quantile(0.95):.0%})"
         )
     splits = [split for split, _ in futures if split]

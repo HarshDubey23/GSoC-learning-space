@@ -45,12 +45,14 @@ the workers each evening. Once 20% are in debt, the city starts to pay everyone.
 from [adaptive pathways](https://research.utwente.nl/en/publications/dynamic-adaptive-policy-pathways-a-new-method-for-crafting-robust/):
 watch one number, and change the plan when it gets too high.
 
-| Pay everyone during a ban | Paid days per 100 workers | In debt at the end |
+| Pay everyone during a ban | Extra paid days per 100 workers | In debt at the end |
 | --- | --- | --- |
 | never | 0 | 21% |
 | from 12 December | 1,205 | 6% |
 | from 27 December | 776 | 10% |
 | once 20% are in debt | 663 | 7% |
+
+About 20 of the 100 workers are registered and get paid in all four plans, so that isn't counted.
 
 Waiting for the 20% costs about half as much as paying from the start, and helps nearly as much.
 It also costs less than starting on a fixed later date, and helps more. The reason is that 169 of
