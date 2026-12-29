@@ -6,6 +6,7 @@ import solara
 from ahead import small_city
 from model import City, CityScenario, Truck, blocks_between
 from pressure import pressure
+from springs import busiest
 
 ALL_RULES = [(False, False), (False, True), (True, False), (True, True)]
 
@@ -231,3 +232,12 @@ def test_pressure_counts_the_work_in_a_real_city():
     # A full tree in this heat lasts 100 / heat hours, and all amounts are as likely
     trees_per_hour = sum(cell.heat / 100 for cell in corners)
     assert pressure(design) == pytest.approx(trees_per_hour * hours_per_visit / 3)
+
+
+def test_after_a_dry_spring_the_same_work_comes_in_twice_as_fast():
+    city = {"trees": 40, "trucks": 2, "speed": 16.0, "watering_time": 0.4}
+    normal, dry = CityScenario(**city), CityScenario(**city, wettest=50.0)
+    assert busiest(normal) == pytest.approx(pressure(normal))
+    assert busiest(dry) == pytest.approx(2 * busiest(normal))
+    late = City(CityScenario(**city, driest=30.0, wettest=50.0))
+    assert all(30 <= tree.water.value <= 50 for tree in late.trees)

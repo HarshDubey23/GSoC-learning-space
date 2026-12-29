@@ -22,6 +22,8 @@ one, before I drew 256 other cities to test it:
 
 3. Going to the tree that dies first only if `pressure` is below its limit and the driest tree
    has less than 20 units loses fewer trees than always going to the nearest one.
+
+That was wrong too. It lost 1.1% in the new cities, and always the nearest 0.9%.
 """
 
 import matplotlib.pyplot as plt

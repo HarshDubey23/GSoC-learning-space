@@ -101,6 +101,32 @@ added the hours of refilling to `pressure`. With the same limit, it then loses 0
 and 0.3% if I leave the refills out. In [tank.py](tank.py) I had expected the opposite. I think
 it's for the same reason as above: going to the nearest tree doesn't save any refills.
 
+### After another spring it doesn't work
+
+All of these cities start with trees that have anything from 0 to 100 units of water. After a wet
+spring no tree is nearly dry, and after a dry one no tree is full. So I also drew the driest and the
+wettest tree of each city at random, in two groups of 256 mixes:
+
+| Choice | Trees lost, first group | Second group |
+|---|---|---|
+| `pressure`, with the limit from above | 3.6% | 3.3% |
+| `busiest`, which also counts when the work comes in | 3.2% | 2.8% |
+| `pressure`, but only if a tree has less than 20 units | 1.0% | 1.1% |
+| Always the first to die | 5.9% | 6.2% |
+| Always the nearest | 1.1% | 0.9% |
+
+![Trees gained by going to the first to die, against the water of the driest tree](springs.png)
+
+**Going to the tree that dies first mostly helps if some trees are nearly dry at the start.** If the
+driest tree has less than 20 units, it's the better rule in about 40% of the mixes, and otherwise in
+about 10%. I think that's because nothing is urgent yet in the other cities. The truck can use that
+time to save many trees that are close together.
+
+So `pressure` is only for cities like the ones above. If you don't know how dry the trees are, always
+going to the nearest one is the safest of these choices. I expected something else: that `busiest`
+would work, and after the first group that the third choice would beat always the nearest. Both were
+wrong. [springs.py](springs.py) has what I wrote down before each run.
+
 ## Does it help to look ahead?
 
 The truck can also try both rules before it picks a tree. It copies the whole city with
@@ -184,8 +210,6 @@ rules hardly changed.
 
 - The truck sees at the next corner when another truck has saved the tree it is going to.
 - A guess about a tree never gets better, not even when the truck drives past it.
-- `pressure` is only tested for trees that start with a random amount of water. After a wet or a
-  dry spring all trees could have about the same.
 - Looking ahead only compares two rules. The best route could save more trees.
 - One bag of water saves a tree for good.
 - A truck only goes back when its tank is empty, also if it passes the depot with one bag left.
@@ -202,4 +226,5 @@ python radio.py       # radio.csv and radio.png, five minutes
 python ahead.py       # ahead.csv and ahead.png, an hour
 python pressure.py    # pressure.csv and pressure.png, 20 minutes
 python tank.py        # tank.csv, tank_designs.csv and tank.png, 5 minutes
+python springs.py     # springs.csv and springs.png, 5 minutes
 ```
