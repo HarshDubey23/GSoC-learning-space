@@ -20,7 +20,8 @@ from model import (
     savings_from_survey,
     weather_of,
 )
-from study import SPLIT, go_on, until_split
+from pathways import RULE, finish, pathways
+from study import SPLIT, go_on, guess, until_split
 
 FOUR = [("never", 5), ("never", 5), ("never", 6), ("above 350, until 300", 5)]
 
@@ -192,3 +193,23 @@ def test_the_comparison_finds_a_loss_of_coarse_dust_only():
         "Delhi", towns, less, fine.assign(Delhi=fine["Delhi"] + ban * np.log(0.8)), ban
     )
     assert abs(both - before) < 0.05
+
+
+def test_a_split_in_the_middle_is_the_same_as_running_again():
+    split, plans = pathways(0)
+    assert split > SPLIT
+    again = go_on(until_split(0, **guess(0)), RULE, 0)
+    again.run_for((split - SPLIT).days - 1)
+    assert again.in_debt < 0.2
+    again.run_for(1)
+    assert again.in_debt >= 0.2
+    assert finish(again, pay=True) == plans["once 20% are in debt"]
+    assert plans["once 20% are in debt"][0] < plans["never"][0]
+    assert 0 < plans["once 20% are in debt"][1] < plans["from 12 December"][1]
+
+
+def test_nobody_is_paid_when_few_are_in_debt():
+    split, plans = pathways(3)
+    assert split is None
+    assert plans["once 20% are in debt"] == plans["never"]
+    assert plans["never"][1] == 0 < plans["from 12 December"][1]

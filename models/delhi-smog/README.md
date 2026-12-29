@@ -37,6 +37,32 @@ because the smog of the whole winter goes down less.
 How much depends on what a family has left on a normal day, and on how much work goes on during a
 ban. I don't have good numbers for these two. The savings matter much less.
 
+## Should the city pay from the start, or wait?
+
+In the last row of the table the city pays every worker during a ban, from 12 December on. But in
+many futures only a few workers get into debt. So `pathways.py` starts without this and looks at
+the workers each evening. Once 20% are in debt, the city starts to pay everyone. The idea comes
+from [adaptive pathways](https://research.utwente.nl/en/publications/dynamic-adaptive-policy-pathways-a-new-method-for-crafting-robust/):
+watch one number, and change the plan when it gets too high.
+
+| Pay everyone during a ban | Paid days per 100 workers | In debt at the end |
+| --- | --- | --- |
+| never | 0 | 21% |
+| from 12 December | 1,205 | 6% |
+| from 27 December | 776 | 10% |
+| once 20% are in debt | 663 | 7% |
+
+Waiting for the 20% costs about half as much as paying from the start, and helps nearly as much.
+It also costs less than starting on a fixed later date, and helps more. The reason is that 169 of
+the 400 futures never reach 20%. In 157 it's that many on the first evening already, and in the
+other 74 it happens later, up to 1 February.
+
+I tried it with other futures, evenings, rules for the ban and guesses for the money. The share in debt
+was at most one point higher than with paying from the start. If wages are low or there's no work
+at all during a ban, it saves almost nothing, because then the money is needed in most futures.
+
+In reality nobody counts the debts every evening, so the city would have to ask some workers.
+
 ## Do the bans lower the smog?
 
 I can't see it in the data. `bans.py` compares Delhi with 26 cities outside the region, over four
@@ -123,6 +149,7 @@ gives exactly the same, and in a small model like this one it's also fast. Copyi
 
 ```
 python study.py    # about a minute, writes results.csv and paths.png
+python pathways.py # about a minute, when should the city start to pay?
 python -m pytest   # tests
 python fit.py      # refits the smog, needs internet
 python bans.py     # compares Delhi with 26 other cities, needs internet (22 MB)
