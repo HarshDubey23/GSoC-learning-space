@@ -1,4 +1,4 @@
-"""Try the idea of mesa/mesa#5392: a page gets a scenario, and a control for some of its fields.
+"""Try the idea of mesa/mesa#5392: a page gets a `RunConfiguration`, a scenario, and controls.
 
 `scenario_page` is that idea as a small function around the current `SolaraViz`. The rest
 compares it with the page that an app has now. It moves each control on both pages,
@@ -8,7 +8,7 @@ number generators.
     python scenario_controls.py                       # the example apps with a scenario
     python scenario_controls.py my_app --steps 100    # another app, by the name of its module
 
-Tested with main of Mesa on 29 December 2026 (7d293053).
+Tested with main of Mesa on 30 December 2026 (800b1a9d).
 """
 
 import argparse
@@ -21,6 +21,8 @@ import ipyvuetify as vw
 import mesa
 import mesa.visualization
 import solara
+from mesa.experimental.scenarios import RunConfiguration
+from mesa.experimental.scenarios.runner import _copy_with_own_rng
 from mesa.visualization import Slider, SolaraViz, solara_viz
 
 APPS = [
@@ -48,11 +50,11 @@ def with_changes(scenario, changes):
     return type(scenario)._create_from({**dict(scenario), **changes}, rng=rng)
 
 
-def scenario_page(create_model, scenario, controls, **kwargs):
+def scenario_page(config, scenario, controls, **kwargs):
     """Return a page that starts from a scenario.
 
     Args:
-        create_model: a model class, or a function, that takes `scenario`.
+        config: a `RunConfiguration`, which knows how to make the model from a scenario.
         scenario: the values at the start.
         controls: for a field, a function that makes its control from the start value.
         kwargs: for `SolaraViz`.
@@ -61,7 +63,10 @@ def scenario_page(create_model, scenario, controls, **kwargs):
 
     def create(**values):
         changes = {name: v for name, v in values.items() if v != start[name]}
-        return create_model(scenario=with_changes(scenario, changes))
+        # A copy, as in an experiment, because a model can draw from `scenario.rng`
+        return config.instantiate_model(
+            _copy_with_own_rng(with_changes(scenario, changes))
+        )
 
     params = {name: control(start[name]) for name, control in controls.items()}
     return SolaraViz(create, model_params=params, **kwargs)
@@ -165,11 +170,11 @@ def compare(name, steps):
     # Arguments of the model that aren't in the scenario, such as a width
     extra = {k: v for k, v in fixed.items() if k not in dict(scenario)}
 
+    config = RunConfiguration(model_class, until=steps, model_kwargs=extra)
+
     def new_page():
         return scenario_page(
-            lambda scenario: model_class(scenario=scenario, **extra),
-            scenario,
-            {k: with_start(v) for k, v in controls.items()},
+            config, scenario, {k: with_start(v) for k, v in controls.items()}
         )
 
     different = []

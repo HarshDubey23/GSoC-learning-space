@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 import scenario_controls as sc
 from mesa import Model
-from mesa.experimental.scenarios import Scenario
+from mesa.experimental.scenarios import RunConfiguration, Scenario
 from mesa.visualization import Slider
 
 
@@ -28,6 +28,10 @@ class TownModel(Model):
     def __init__(self, scenario=Town):
         """Create the model."""
         super().__init__(scenario=scenario)
+        self.first_draws = scenario.rng.random(), self.random.random()
+
+
+TOWN = RunConfiguration(TownModel, until=1)
 
 
 def draws(scenario):
@@ -61,13 +65,15 @@ def test_reset_keeps_a_replication(with_seed_box):
         controls["rng"] = lambda v: {"type": "InputText", "value": v, "label": "Seed"}
 
     def reset(label=None, value=None):
-        page = sc.scenario_page(TownModel, town, controls)
-        return sc.run_after_reset(page, TownModel, label, value, 0).scenario
+        page = sc.scenario_page(TOWN, town, controls)
+        return sc.run_after_reset(page, TownModel, label, value, 0)
 
-    assert reset() is town
-    changed = reset("Width", 30)
-    assert (changed.width, changed.replication_id) == (30, -1)
-    assert draws(changed) == draws(town)
+    first, again, changed = reset(), reset(), reset("Width", 30)
+    assert (first.scenario.width, first.scenario.replication_id) == (20, 6)
+    assert (changed.scenario.width, changed.scenario.replication_id) == (30, -1)
+    # Also if the model draws from the scenario itself
+    assert first.first_draws == again.first_draws == changed.first_draws
+    assert first.first_draws == TOWN.instantiate_model(town).first_draws
 
 
 def test_a_difference_is_found(monkeypatch):
