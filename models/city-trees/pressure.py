@@ -34,6 +34,7 @@ from concurrent.futures import ProcessPoolExecutor
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 from mesa.experimental.scenarios import RunConfiguration, rescale_samples, run_scenarios
 from scipy.stats import qmc
 
@@ -91,7 +92,7 @@ class Saved(RunConfiguration):
         super().__init__(City, until=100)
 
     def extract_output(self, model):
-        return {"trees": pd.DataFrame({"saved": [model.saved]})}
+        return {"trees": pa.table({"saved": [model.saved]})}
 
 
 def try_both_rules(designs, rng, cities):

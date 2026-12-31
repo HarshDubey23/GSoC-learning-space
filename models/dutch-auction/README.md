@@ -58,7 +58,7 @@ worker processes and checks that all 36,000 runs reproduce the stored
 [checksums](results/checksums.txt).
 The [original experiments](RESEARCH.md#how-to-run) cover bidding rules,
 reaction delays, value distributions and imitation. The [derivations](DERIVATIONS.md)
-give the checks behind them. Mesa is pinned to [e1e67dd](https://github.com/mesa/mesa/commit/e1e67dd769b6d183c004629ecd8db0e5647741a8).
+give the checks behind them. Mesa is pinned to [262a894](https://github.com/mesa/mesa/commit/262a8940dc49e695727c1d45342cc8dfc6af64a9).
 Rewind uses in-memory copies.
 
 ## Check another version of Mesa

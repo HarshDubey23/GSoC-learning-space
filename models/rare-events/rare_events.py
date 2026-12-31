@@ -18,8 +18,8 @@ import random
 from itertools import pairwise
 
 import numpy as np
-from mesa.examples import VirusOnNetwork
 from mesa.examples.basic.virus_on_network.agents import State
+from mesa.examples.basic.virus_on_network.model import VirusOnNetwork, VirusScenario
 
 # Written out and not drawn from a seed, because another version of Mesa can turn the same
 # seed into other random numbers, and so into another network.
@@ -36,9 +36,10 @@ class Outbreak(VirusOnNetwork):
     def __init__(self, links=LINKS, patient=7, longest=math.inf):
         """Create the model that every run starts from, with one person who is ill."""
         nodes = 1 + max((node for link in links for node in link), default=0)
-        super().__init__(
+        scenario = VirusScenario(
             num_nodes=nodes, avg_node_degree=0, initial_outbreak_size=0, rng=0
         )
+        super().__init__(scenario)
         cells = {cell.coordinate: cell for cell in self.grid.all_cells}
         for one, other in links:
             self.grid.add_connection(cells[one], cells[other])

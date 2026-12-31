@@ -22,7 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
+import pyarrow as pa
 from mesa.experimental.scenarios import RunConfiguration, run_scenarios
 from mesa.experimental.scenarios.scenario import Scenario
 from mesa.experimental.scenarios.store import InMemoryStore, RunId
@@ -65,7 +65,7 @@ class MarketRun(RunConfiguration):
     def run_model(self, model: SequentialDutchAuction) -> None:
         model.run_to_end()
 
-    def extract_output(self, model: SequentialDutchAuction) -> dict[str, pd.DataFrame]:
+    def extract_output(self, model: SequentialDutchAuction) -> dict[str, pa.Table]:
         prices = [sale.price for sale in model.sales]
         best = sorted((b.value for b in model.bidders), reverse=True)[:LOTS]
         row = (
@@ -73,7 +73,7 @@ class MarketRun(RunConfiguration):
             np.polyfit(range(LOTS), prices, 1)[0],
             1 - sum(sale.value for sale in model.sales) / sum(best),
         )
-        return {"market": pd.DataFrame([row], columns=OUTPUTS)}
+        return {"market": pa.table([[value] for value in row], names=OUTPUTS)}
 
 
 def evaluate(points: np.ndarray, seeds: range, executor=None) -> np.ndarray:

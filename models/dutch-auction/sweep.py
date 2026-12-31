@@ -17,9 +17,9 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import pandas as pd
+import pyarrow as pa
 from mesa.experimental.scenarios import RunConfiguration, Scenario, run_scenarios
-from mesa.experimental.scenarios.store import InMemoryStore, RunId
+from mesa.experimental.scenarios.store import InMemoryStore
 
 import experiments
 from model import SequentialDutchAuction
@@ -40,11 +40,11 @@ class AuctionRun(RunConfiguration):
     def run_model(self, model: SequentialDutchAuction) -> None:
         model.run_to_end()  # the model stops itself; ``until`` is not used
 
-    def extract_output(self, model: SequentialDutchAuction) -> dict[str, pd.DataFrame]:
-        # object dtype keeps ints as ints and None as None, so the CSV text is unchanged
+    def extract_output(self, model: SequentialDutchAuction) -> dict[str, pa.Table]:
+        # a table keeps ints as ints and None as None, so the CSV text is unchanged
         return {
-            "sales": pd.DataFrame(model.sale_rows(), dtype=object),
-            "bidders": pd.DataFrame(model.bidder_rows(), dtype=object),
+            "sales": pa.Table.from_pylist(model.sale_rows()),
+            "bidders": pa.Table.from_pylist(model.bidder_rows()),
         }
 
 
@@ -69,14 +69,10 @@ def sweep(configs: list[dict], seeds: range, workers: int = 0) -> dict[str, list
     if store.failed():
         raise RuntimeError(f"{len(store.failed())} runs failed: {store.failed()}")
     rows = {"sales": [], "bidders": []}
-    for run in runs:
-        output = store.retrieve_output(RunId(run.scenario_id, run.replication_id))
-        key = {**configs[run.scenario_id], "seed": run.replication_id}
-        for name, frame in output.items():
-            rows[name] += [
-                {**key, **experiments.first_round(row)}
-                for row in frame.to_dict("records")
-            ]
+    for name in rows:
+        for row in store.to_arrow(name, parameters=()).to_pylist():
+            key = {**configs[row.pop("scenario_id")], "seed": row.pop("replication_id")}
+            rows[name].append({**key, **experiments.first_round(row)})
     return rows
 
 

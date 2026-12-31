@@ -58,10 +58,10 @@ def test_a_design_point_is_the_mean_of_its_markets():
     names = ("bidders", "share_myopic", "price_drop", "correction", "shape_of_values")
     for column, point in zip(found.T, points.T.tolist()):
         rows = [
-            config(Scenario(rng=seed, **dict(zip(names, point))))["market"].iloc[0]
+            config(Scenario(rng=seed, **dict(zip(names, point))))["market"].to_pandas()
             for seed in range(5, 8)
         ]
-        assert column == pytest.approx(np.mean(rows, axis=0))
+        assert column == pytest.approx(np.mean(rows, axis=0)[0])
 
 
 def test_the_study_gives_the_same_intervals_again(monkeypatch):
