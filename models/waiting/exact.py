@@ -108,6 +108,35 @@ def clinic(rate, doctors, rooms, share, longest=10):
     return mean_wait((0, 0, ""), moves, lambda state: len(state[2]), rate)
 
 
+def gpus(rate, longest=8):
+    """Follow (busy, busy, who waits) for jobs that need the first, the second or any GPU."""
+
+    def settle(first, second, line):
+        waits = ""
+        for need in line:
+            if need in "1e" and not first:
+                first = 1
+            elif need in "2e" and not second:
+                second = 1
+            else:
+                waits += need
+        return first, second, waits
+
+    def moves(state):
+        first, second, line = state
+        if len(line) < longest:
+            for need in "12e":
+                yield settle(first, second, line + need), rate / 3
+        if first:
+            yield settle(0, second, line), 1
+        if second:
+            yield settle(first, 0, line), 1
+
+    either = mean_wait((0, 0, ""), moves, lambda state: state[2].count("e"), rate / 3)
+    everyone = mean_wait((0, 0, ""), moves, lambda state: len(state[2]), rate)
+    return either, (3 * everyone - either) / 2
+
+
 def breaks(rate, length):
     """One person: the wait without breaks, and the rest of a break (exponential)."""
     return beds(rate, 1) + length

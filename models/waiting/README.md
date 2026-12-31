@@ -133,6 +133,21 @@ when it's first in all of them. If the doctor's queue goes by urgency and the ro
 arrival, two patients can each be first in one queue. Then nobody starts anymore, although the
 doctor and the room are free. It can't happen if both resources share a queue.
 
+A third case came from
+[a question in the discussion](https://github.com/mesa/mesa/discussions/5449#discussioncomment-20957375).
+
+**One of two is enough.** A third of the jobs needs the first GPU, a third the second, and a third
+takes either one. A request can stand in several queues, so such a job makes one request for both
+GPUs, and leaves the queues when it gets one of them (`one_of` in `design.py`). These are the mean
+waits in 60 runs, with 0.8 jobs per unit of time:
+
+| | Takes either | Needs a certain GPU |
+| --- | --- | --- |
+| Exact, with a Markov chain | 0.16 | 0.57 |
+| One request | 0.16 ± 0.00 | 0.58 ± 0.01 |
+| Two requests, and the job cancels the other one | 0.16 ± 0.00 | 0.58 ± 0.01 |
+| Two requests, and nothing is cancelled | 0.49 ± 0.01 | 0.86 ± 0.01 |
+
 ## What Mesa already has
 
 Simulation software such as Arena has blocks for all of this. I compared them with Mesa, using
@@ -162,7 +177,7 @@ So a model doesn't need a set of flow blocks like Arena's. Most of it is ordinar
 
 ```bash
 python study.py   # about two minutes, writes results.json
-python study_design.py   # the clinics with doctors who are people
+python study_design.py   # the clinics with doctors who are people, and the GPUs
 python figure.py
 python -m pytest
 ```

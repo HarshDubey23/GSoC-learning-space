@@ -2,7 +2,7 @@
 
 They draw their random numbers in the same order as the models in waiting.py, so every
 agent should wait exactly as long. At the end there are clinics in which the doctors are
-people.
+people, and GPUs of which one is enough.
 """
 
 from collections import defaultdict
@@ -45,11 +45,11 @@ class Waiting(Model):
 class Patient(Agent):
     """Waits for places, uses them for a while and leaves."""
 
-    def __init__(self, model, resources, priority=0):
-        """Ask for the places."""
+    def __init__(self, model, resources, priority=0, one_of=False):
+        """Ask for the places, or for one of them."""
         super().__init__(model)
         self.kind = (priority, len(resources))
-        self.request = request(self, self.start, resources, priority)
+        self.request = request(self, self.start, resources, priority, one_of)
 
     def start(self):
         """Use the places. remove() gives them back."""
@@ -384,3 +384,70 @@ class ClinicRoomFirst(Clinic):
             PatientInRoom(self, [self.rooms]).kind = (0, 2)
         else:
             Patient(self, [self.rooms])
+
+
+# One of two is enough
+
+
+class Gpus(Waiting):
+    """A third of the jobs needs the first GPU, a third the second, a third takes either."""
+
+    rate = 0.8
+
+    def build(self):
+        """Put the GPUs in."""
+        self.gpus = [Resource(self, 1), Resource(self, 1)]
+
+    def arrive(self):
+        """Send in a job."""
+        needs = self.rng.integers(3)
+        if needs == 2:
+            self.either()
+        else:
+            Patient(self, [self.gpus[needs]])
+
+    def either(self):
+        """Make one request, which stands in both queues."""
+        Patient(self, self.gpus, one_of=True)
+
+
+class TwoRequests(Patient):
+    """Makes a request for each GPU, and uses the first one that it gets."""
+
+    def __init__(self, model):
+        """Ask for both."""
+        super().__init__(model, model.gpus[:1])
+        self.kind = (0, 2)
+        self.other = request(self, self.start_other, model.gpus[1:])
+
+    def start(self):
+        """Use the first GPU."""
+        self.use(self.other)
+
+    def start_other(self):
+        """Use the second GPU."""
+        self.use(self.request)
+
+    def use(self, other):
+        """Start, unless the other GPU came first."""
+        if self.model.cancels:
+            other.release()
+        elif other.granted and other._event is None:
+            return
+        super().start()
+
+
+class GpusTwoRequests(Gpus):
+    """The same with two requests, and the job cancels the other one itself."""
+
+    cancels = True
+
+    def either(self):
+        """Make two requests."""
+        TwoRequests(self)
+
+
+class GpusNotCancelled(GpusTwoRequests):
+    """The job also gets the other GPU, and keeps it until it's done."""
+
+    cancels = False

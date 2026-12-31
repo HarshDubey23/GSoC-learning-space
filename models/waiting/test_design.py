@@ -88,3 +88,29 @@ def test_places_that_are_handed_out_at_once_come_before_idle_doctors(monkeypatch
     monkeypatch.setattr(design, "AT_ONCE", True)
     at_once = [mean_wait(seed) for seed in range(8)]
     assert statistics.mean(at_once) > statistics.mean(later)
+
+
+@pytest.mark.parametrize("at_once", [False, True])
+def test_one_request_for_either_is_the_same_as_two_with_one_cancelled(
+    at_once, monkeypatch
+):
+    monkeypatch.setattr(design, "AT_ONCE", at_once)
+    for seed in range(3):
+        kinds, _ = waits(waiting_design.Gpus(rng=seed))
+        two_kinds, _ = waits(waiting_design.GpusTwoRequests(rng=seed))
+        assert kinds == two_kinds
+        assert all(visits for visits in kinds.values())
+
+
+def test_a_job_that_takes_either_gpu_keeps_only_one():
+    model = Model(rng=1)
+    gpus = [Resource(model, 1), Resource(model, 1)]
+    job, other = Agent(model), Agent(model)
+    started = []
+    request(job, lambda: started.append("either"), gpus, one_of=True)
+    request(other, lambda: started.append("second"), gpus[1:])
+    model.run_for(1)
+    assert started == ["either", "second"]
+    assert [gpu.free for gpu in gpus] == [0, 0]
+    job.remove()
+    assert [gpu.free for gpu in gpus] == [1, 0]

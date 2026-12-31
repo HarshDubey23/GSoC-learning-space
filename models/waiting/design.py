@@ -17,10 +17,11 @@ _numbers = count()
 class Request:
     """What waits in a queue, and later the places that it got."""
 
-    def __init__(self, agent, callback=None, resources=(), priority=0):
+    def __init__(self, agent, callback=None, resources=(), priority=0, one_of=False):
         """Create a request, without a place in line yet."""
         self.agent, self.callback = agent, callback
         self.resources, self.priority = resources, priority
+        self.one_of = one_of  # any one of the resources is enough
         self.model, self.since = agent.model, agent.model.time
         self.number = next(_numbers)
         self.queues = []  # it can stand in several
@@ -33,7 +34,8 @@ class Request:
     @property
     def can_start(self):
         """Whether there's a place in everything that it asks for."""
-        return all(resource.free for resource in self.resources)
+        enough = any if self.one_of else all
+        return enough(resource.free for resource in self.resources)
 
     def leave(self):
         """Leave all queues."""
@@ -176,9 +178,9 @@ class Employee(HasActions):
         """Start an action, if there's something to do."""
 
 
-def request(agent, callback, resources, priority=0):
-    """Ask for a place in each of the resources: all at once, or none yet."""
-    new = Request(agent, callback, resources, priority)
+def request(agent, callback, resources, priority=0, one_of=False):
+    """Ask for a place in each of the resources, all at once, or in one of them."""
+    new = Request(agent, callback, resources, priority, one_of)
     for resource in resources:
         if resource.queue not in new.queues:
             resource.queue.add(new)
@@ -206,6 +208,10 @@ def _hand_out(resources):
     while todo:
         resource = todo.pop(0)
         while (first := resource.queue.first()) and first.can_start:
+            if first.one_of:
+                if not resource.free:
+                    break
+                first.resources = [resource]  # and it leaves the other queues
             # A request in several queues has to be the first in all of them
             if any(other.queue.first() is not first for other in first.resources):
                 break
