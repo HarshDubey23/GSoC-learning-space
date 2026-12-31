@@ -114,3 +114,29 @@ def test_a_job_that_takes_either_gpu_keeps_only_one():
     assert [gpu.free for gpu in gpus] == [0, 0]
     job.remove()
     assert [gpu.free for gpu in gpus] == [1, 0]
+
+
+def test_a_request_can_ask_for_two_places_of_a_resource():
+    model = Model(rng=1)
+    gpus = Resource(model, 3)
+    started = []
+
+    def job(name, need):
+        agent = Agent(model)
+
+        def start():
+            started.append((name, model.time))
+            model.schedule_event(agent.remove, after=1)
+
+        agent.start = start
+        request(agent, agent.start, [gpus] * need)
+
+    job("large", 2)
+    job("another large one", 2)
+    job("small", 1)
+    model.run_for(0.5)
+    assert started == [("large", 0)]
+    assert gpus.free == 1
+    model.run_for(5)
+    assert started[1:] == [("another large one", 1), ("small", 1)]
+    assert gpus.free == 3

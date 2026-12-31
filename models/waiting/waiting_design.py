@@ -451,3 +451,24 @@ class GpusNotCancelled(GpusTwoRequests):
     """The job also gets the other GPU, and keeps it until it's done."""
 
     cancels = False
+
+
+class LargeJobs(Waiting):
+    """Three GPUs. Half of the jobs needs two of them."""
+
+    rate = 0.8
+    kind_of_queue = Queue
+
+    def build(self):
+        """Put the GPUs in."""
+        self.gpus = Resource(self, 3, self.kind_of_queue(self))
+
+    def arrive(self):
+        """Send in a job."""
+        Patient(self, [self.gpus] * int(self.rng.integers(1, 3)))
+
+
+class LargeJobsPassing(LargeJobs):
+    """The same, but a job that can start may pass one that can't."""
+
+    kind_of_queue = PassingQueue

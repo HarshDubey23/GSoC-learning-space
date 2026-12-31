@@ -137,6 +137,34 @@ def gpus(rate, longest=8):
     return either, (3 * everyone - either) / 2
 
 
+def large_jobs(rate, places, passing=False, longest=10):
+    """Follow (small jobs, large jobs, who waits), if half of the jobs needs two places."""
+
+    def settle(small, large, line):
+        waits = ""
+        for need in line:
+            if small + 2 * large + int(need) <= places and (passing or not waits):
+                small, large = small + (need == "1"), large + (need == "2")
+            else:
+                waits += need
+        return small, large, waits
+
+    def moves(state):
+        small, large, line = state
+        if len(line) < longest:
+            for need in "12":
+                yield settle(small, large, line + need), rate / 2
+        if small:
+            yield settle(small - 1, large, line), small
+        if large:
+            yield settle(small, large - 1, line), large
+
+    return [
+        mean_wait((0, 0, ""), moves, lambda state, n=need: state[2].count(n), rate / 2)
+        for need in "21"
+    ]
+
+
 def breaks(rate, length):
     """One person: the wait without breaks, and the rest of a break (exponential)."""
     return beds(rate, 1) + length

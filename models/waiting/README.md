@@ -148,6 +148,17 @@ waits in 60 runs, with 0.8 jobs per unit of time:
 | Two requests, and the job cancels the other one | 0.16 ± 0.00 | 0.58 ± 0.01 |
 | Two requests, and nothing is cancelled | 0.49 ± 0.01 | 0.86 ± 0.01 |
 
+**Two places of the same resource.** Half of the jobs needs two of the three GPUs, and asks for
+`[gpus, gpus]`. That didn't work at first, because I only checked whether there was a free place, and
+not how many. With 0.8 jobs per unit of time:
+
+| | Needs two | Needs one |
+| --- | --- | --- |
+| In order of arrival: exact | 0.75 | 0.40 |
+| 60 runs | 0.75 ± 0.01 | 0.40 ± 0.01 |
+| Small jobs may pass large ones that can't start yet: exact | 0.74 | 0.11 |
+| 60 runs | 0.76 ± 0.01 | 0.11 ± 0.00 |
+
 ## What Mesa already has
 
 Simulation software such as Arena has blocks for all of this. I compared them with Mesa, using

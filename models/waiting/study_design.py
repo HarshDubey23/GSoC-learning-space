@@ -17,6 +17,8 @@ CLINICS = {
     "one request for either GPU": ("Gpus", False),
     "two requests, one cancelled": ("GpusTwoRequests", False),
     "two requests, none cancelled": ("GpusNotCancelled", False),
+    "some jobs need two GPUs": ("LargeJobs", False),
+    "the same, small ones may pass": ("LargeJobsPassing", False),
 }
 
 
@@ -35,6 +37,10 @@ def main():
     """Run every model 60 times."""
     either, one = exact.gpus(waiting_design.Gpus.rate)
     print(f"{'exact, for the GPUs':32} {either:.2f} {one:.2f}")
+    large = exact.large_jobs(waiting_design.LargeJobs.rate, 3)
+    passing = exact.large_jobs(waiting_design.LargeJobs.rate, 3, passing=True)
+    print(f"{'exact, for two GPUs':32} {large[0]:.2f} {large[1]:.2f}")
+    print(f"{'the same, passing':32} {passing[0]:.2f} {passing[1]:.2f}")
     with ProcessPoolExecutor(6) as pool:
         jobs = {
             clinic: [pool.submit(means, clinic, seed) for seed in range(study.RUNS)]

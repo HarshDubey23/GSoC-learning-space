@@ -33,9 +33,15 @@ class Request:
 
     @property
     def can_start(self):
-        """Whether there's a place in everything that it asks for."""
+        """Whether there are enough places in everything that it asks for.
+
+        ``[beds, beds]`` asks for two beds.
+        """
         enough = any if self.one_of else all
-        return enough(resource.free for resource in self.resources)
+        return enough(
+            resource.free >= self.resources.count(resource)
+            for resource in self.resources
+        )
 
     def leave(self):
         """Leave all queues."""
@@ -209,7 +215,7 @@ def _hand_out(resources):
         resource = todo.pop(0)
         while (first := resource.queue.first()) and first.can_start:
             if first.one_of:
-                if not resource.free:
+                if resource.free < 1:
                     break
                 first.resources = [resource]  # and it leaves the other queues
             # A request in several queues has to be the first in all of them
