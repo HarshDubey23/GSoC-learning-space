@@ -1,0 +1,90 @@
+import statistics
+
+import pytest
+from mesa import Agent, Model
+
+import design
+import study
+import waiting
+import waiting_design
+from design import PriorityQueue, Queue, Resource, request
+from waiting_design import PassingQueue
+
+
+def waits(model, until=1500):
+    """Run a model, and return for each agent since when and how long it waited."""
+    model.run_until(until)
+    kinds = {str(kind): sorted(visits) for kind, visits in model.visits.items()}
+    queue = getattr(model, "queue", None)
+    table = model.waits if queue is None else [wait[:2] for wait in queue.waits]
+    return kinds, sorted(table)
+
+
+@pytest.mark.parametrize("at_once", [False, True])
+@pytest.mark.parametrize("name", study.EXACT)
+def test_every_agent_waits_as_long_as_in_my_version(name, at_once, monkeypatch):
+    monkeypatch.setattr(design, "AT_ONCE", at_once)
+    for seed in range(3):
+        kinds, table = waits(getattr(waiting_design, name)(rng=seed))
+        right_kinds, right_table = waits(getattr(waiting, name)(rng=seed))
+        assert kinds == right_kinds
+        assert kinds or table
+        if table:
+            assert table == right_table
+
+
+class PassingPriorityQueue(PassingQueue, PriorityQueue):
+    pass
+
+
+@pytest.mark.parametrize(
+    ("doctors", "rooms", "works"),
+    [
+        (PriorityQueue, PriorityQueue, True),
+        (PriorityQueue, Queue, False),
+        (PassingPriorityQueue, PassingQueue, False),
+        (PriorityQueue, None, True),  # one queue for both
+    ],
+)
+def test_two_queues_with_other_rules_get_stuck(doctors, rooms, works):
+    model = Model(rng=1)
+    queue = doctors(model)
+    doctor = Resource(model, 1, queue)
+    room = Resource(model, 1, queue if rooms is None else rooms(model))
+    started = []
+
+    def patient(name, priority=0):
+        agent = Agent(model)
+
+        def start():
+            started.append(name)
+            model.schedule_event(agent.remove, after=1)
+
+        agent.start = start
+        request(agent, agent.start, [doctor, room], priority)
+        model.run_for(0.1)
+
+    patient("first")
+    patient("normal")
+    patient("urgent", priority=1)
+    model.run_for(100)
+    assert started == (["first", "urgent", "normal"] if works else ["first"])
+    assert doctor.free == room.free == 1
+
+
+def test_a_request_can_ask_for_a_person():
+    for seed in range(3):
+        people = waits(waiting_design.ClinicWithStaff(rng=seed))
+        assert people == waits(waiting_design.Clinic(rng=seed))
+
+
+def test_places_that_are_handed_out_at_once_come_before_idle_doctors(monkeypatch):
+    def mean_wait(seed):
+        model = waiting_design.ClinicWithStaff(rng=seed)
+        model.run_until(1500)
+        return statistics.mean(time for _, time in model.visits[0, 2])
+
+    later = [mean_wait(seed) for seed in range(8)]
+    monkeypatch.setattr(design, "AT_ONCE", True)
+    at_once = [mean_wait(seed) for seed in range(8)]
+    assert statistics.mean(at_once) > statistics.mean(later)

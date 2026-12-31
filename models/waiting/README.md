@@ -34,6 +34,7 @@ The first five wait for **places**. They ask for them, and the queue hands them 
 def arrive(self):
     self.claim = queue.join(self, self.start, [doctors, rooms])  # both, or none yet
 
+
 self.claim.release()  # leave the queue, or give the places back
 self.remove()  # does the same
 ```
@@ -101,6 +102,37 @@ So the queue in `blocks.py` uses the third rule: **you can pass others with the 
 nobody more urgent.** The others wait longer then, and the difference grows when
 it gets busier.
 
+## The same with the design from Mesa's discussion
+
+quaquel described [a design with queues, requests, resources and employees](https://github.com/mesa/mesa/discussions/5449)
+for Mesa 4.1 or later. [design.py](design.py) is how I understand it, and
+[waiting_design.py](waiting_design.py) builds the eight models with it. In 48 runs with 114,200
+waits, every agent waits exactly as long as with my two blocks.
+
+Two other clinics were harder.
+
+**The doctors are people.** Half of the patients need a doctor and a room, the others only a room.
+A request can ask for several resources at once, but people aren't resources. If patients take a
+room first and wait there for a doctor, they keep others out of the room. So I tried a request that
+can also ask for somebody from the queue of idle employees (`Staff` in `design.py`). These are the
+mean waits in 60 runs, with two doctors, three rooms and two patients per unit of time:
+
+| | Needs both | Only a room |
+| --- | --- | --- |
+| Doctors are places, not people | 0.62 ± 0.01 | 0.42 ± 0.01 |
+| First a room, then a doctor | 0.71 ± 0.01 | 0.62 ± 0.01 |
+| A room and an idle doctor at once | 0.62 ± 0.01 | 0.42 ± 0.01 |
+| The same, but places are handed out immediately | 0.71 ± 0.01 | 0.36 ± 0.01 |
+
+In the last row, the room is free just before the doctor is idle, although it's the same time. So
+the next patient who only needs a room gets it first. It works if places are handed out in an
+event after `on_idle`.
+
+**The queues have other rules.** Here a request stands in the queue of each resource, and starts
+when it's first in all of them. If the doctor's queue goes by urgency and the room's queue by
+arrival, two patients can each be first in one queue. Then nobody starts anymore, although the
+doctor and the room are free. It can't happen if both resources share a queue.
+
 ## What Mesa already has
 
 Simulation software such as Arena has blocks for all of this. I compared them with Mesa, using
@@ -130,6 +162,7 @@ So a model doesn't need a set of flow blocks like Arena's. Most of it is ordinar
 
 ```bash
 python study.py   # about two minutes, writes results.json
+python study_design.py   # the clinics with doctors who are people
 python figure.py
 python -m pytest
 ```
