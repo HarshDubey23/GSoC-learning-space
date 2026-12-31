@@ -33,6 +33,15 @@ The saved runs also show how the virus lasts so long: one person doesn't get bet
 
 ![Chance that the virus is still around: exact, from saved runs, and from separate runs](models/rare-events/chance.png)
 
+## [Waiting](models/waiting/)
+
+Which building blocks do models need in which agents wait for a bed, a charger or a doctor? A queue
+and a counter of places were enough for eight kinds of waiting, which I checked against exact
+results, and for three existing models. If patients queue for a doctor and a room separately, the
+whole clinic can stop.
+
+![Patients treated over time: with two queues and a mixed order, all runs stop](models/waiting/stuck.png)
+
 ## [Trees in a heat wave](models/city-trees/)
 
 Should a water truck drive to the nearest tree, or to the one that will die first? With 40 trees

@@ -1,0 +1,132 @@
+"""The exact mean waits for the models in waiting.py: a formula, or a Markov chain.
+
+A chain follows every state that the model can be in, with at most ``LONGEST`` agents in
+the queue. Little's law then turns the mean number that wait into the mean wait.
+"""
+
+import math
+from collections import deque
+from itertools import pairwise
+
+import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.linalg import spsolve
+
+LONGEST = 150
+
+
+def mean_wait(start, moves, waiting, rate):
+    """Solve the chain that ``moves`` describes, as (next state, rate) for a state."""
+    number, todo, flows = {start: 0}, deque([start]), []
+    while todo:
+        state = todo.popleft()
+        for other, speed in moves(state):
+            if other not in number:
+                number[other] = len(number)
+                todo.append(other)
+            here, there = number[state], number[other]
+            flows += [(there, here, speed), (here, here, -speed)]
+    rows, columns, speeds = zip(*flows)
+    size = len(number)
+    matrix = coo_matrix((speeds, (rows, columns)), (size, size)).tolil()
+    matrix[0, :] = 1  # the chances add up to 1
+    chances = spsolve(matrix.tocsc(), np.eye(size)[0])
+    return sum(chances[i] * waiting(state) for state, i in number.items()) / rate
+
+
+def beds(rate, places):
+    """Erlang C."""
+    full = rate**places / math.factorial(places) * places / (places - rate)
+    free = sum(rate**n / math.factorial(n) for n in range(places))
+    return full / (free + full) / (places - rate)
+
+
+def triage(rate, places, shares):
+    """Mean wait of each priority, most urgent first (Cobham)."""
+    empty = beds(rate, places) * (1 - rate / places)
+    load = np.cumsum([0, *shares]) * rate / places
+    return [empty / ((1 - a) * (1 - b)) for a, b in pairwise(load)]
+
+
+def giving_up(rate, places, patience):
+    """Erlang A."""
+
+    def moves(n):
+        leaving = min(n, places) + max(0, n - places) / patience
+        up = [(n + 1, rate)] if n < LONGEST else []
+        return up + ([(n - 1, leaving)] if n else [])
+
+    return mean_wait(0, moves, lambda n: max(0, n - places), rate)
+
+
+def two_wards(rate, beds, places):
+    """Follow (waiting, in bed, in bed but done, in the next ward)."""
+
+    def settle(waiting, ill, done, moved):
+        go = min(done, places - moved)
+        done, moved = done - go, moved + go
+        come = min(waiting, beds - ill - done)
+        return waiting - come, ill + come, done, moved
+
+    def moves(state):
+        waiting, ill, done, moved = state
+        if waiting < LONGEST:
+            yield settle(waiting + 1, ill, done, moved), rate
+        if ill:
+            yield settle(waiting, ill - 1, done + 1, moved), ill
+        if moved:
+            yield settle(waiting, ill, done, moved - 1), moved
+
+    return mean_wait((0, 0, 0, 0), moves, lambda state: state[0], rate)
+
+
+def clinic(rate, doctors, rooms, share, longest=10):
+    """Follow (with a doctor and a room, with a room, who waits), in order of arrival.
+
+    A longer line than ``longest`` is left out, which is fine if the clinic isn't busy.
+    """
+
+    def settle(both, room, line):
+        waits = ""
+        for need in line:
+            if both + room < rooms and (need == "r" or both < doctors):
+                both, room = both + (need == "b"), room + (need == "r")
+            else:
+                waits += need
+        return both, room, waits
+
+    def moves(state):
+        both, room, line = state
+        if len(line) < longest:
+            yield settle(both, room, line + "b"), rate * share
+            yield settle(both, room, line + "r"), rate * (1 - share)
+        if both:
+            yield settle(both - 1, room, line), both
+        if room:
+            yield settle(both, room - 1, line), room
+
+    return mean_wait((0, 0, ""), moves, lambda state: len(state[2]), rate)
+
+
+def breaks(rate, length):
+    """One person: the wait without breaks, and the rest of a break (exponential)."""
+    return beds(rate, 1) + length
+
+
+def lab(rate, most):
+    """Follow how many wait while the person works, or None if they don't."""
+
+    def moves(waiting):
+        if waiting is None:
+            yield 0, rate
+            return
+        if waiting < LONGEST:
+            yield waiting + 1, rate
+        yield (max(waiting - most, 0) if waiting else None), 1
+
+    return mean_wait(None, moves, lambda waiting: waiting or 0, rate)
+
+
+def emergencies(urgent, normal):
+    """Mean time from arrival to departure, urgent first."""
+    return 1 / (1 - urgent), 1 / ((1 - urgent) * (1 - urgent - normal))

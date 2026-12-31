@@ -1,0 +1,135 @@
+# Waiting: which building blocks do queue models need?
+
+In many models, agents wait for a bed, a charger or a doctor. Mesa has no building block for
+that, so every model writes its own queue. The Mesa developers are discussing
+[what they could add](https://github.com/mesa/mesa/pull/5437). I tried to find out what queue
+models need, and how little is enough.
+
+**Two small blocks were enough for eight kinds of waiting and three existing models:** a `Queue`
+that knows who waits and for how long, and a `Resource` that only counts places. Together they
+are 132 lines, in [blocks.py](blocks.py). This is a try-out, not a part of Mesa.
+
+## Eight kinds of waiting
+
+The mean wait of each model can be calculated, with a formula or a Markov chain
+([exact.py](exact.py)), so I could check whether the blocks do the right thing:
+
+| Model | What it needs | Exact | 60 runs |
+| --- | --- | --- | --- |
+| Three beds | places | 1.079 | 1.056 ± 0.017 |
+| Triage: urgent, less urgent, normal | priority | 0.257 / 0.428 / 1.798 | 0.258 ± 0.002 / 0.430 ± 0.004 / 1.877 ± 0.040 |
+| Patients who give up | leaving the queue | 0.240 | 0.237 ± 0.001 |
+| Two wards, and patients keep their bed until the next one has a place | two places after each other | 0.520 | 0.507 ± 0.012 |
+| Clinic, half of the patients need a doctor and a room | two places at once | 0.134 | 0.133 ± 0.002 |
+| Somebody who takes breaks | a person who chooses | 3.000 | 3.037 ± 0.026 |
+| A lab that tests up to four samples at once | taking several | 1.600 | 1.603 ± 0.014 |
+| A doctor who leaves for an emergency: urgent, normal | going back to the old place in line | 1.429 / 4.762 | 1.421 ± 0.009 / 4.726 ± 0.079 |
+
+For the emergencies it's the time until the patient leaves, since the treatment can stop halfway.
+The last column has the standard error. No mean is more than about two standard errors off.
+
+The first five wait for **places**. They ask for them, and the queue hands them out:
+
+```python
+def arrive(self):
+    self.claim = queue.join(self, self.start, [doctors, rooms])  # both, or none yet
+
+self.claim.release()  # leave the queue, or give the places back
+self.remove()  # does the same
+```
+
+The last three wait for **a person**. That person is an agent, who chooses the next job:
+
+```python
+def look(self):
+    if claim := queue.next():
+        self.start_action(Serve(self, [claim]))
+    else:
+        self.start_action(Break(self))
+```
+
+## Three existing models
+
+I also put the queue into models that others wrote, in place of their own:
+
+| Model | Lines changed | Runs with the same result |
+| --- | --- | --- |
+| [mmc_queue](https://github.com/mesa/mesa-examples/tree/main/examples/mmc_queue) | 5 removed, 5 added | 12 of 12 (43,479 customers) |
+| [Campus queue](https://github.com/mesa/mesa-examples/pull/622), where patience depends on the place in line | 9 removed, 6 added | 48 of 48 (3,840 students) |
+| [EV charging](https://github.com/mesa/mesa-examples/pull/607), after rewriting it with the `Resource` of mesa/mesa#5437 | 7 removed, 8 added | 6 of 6 (3,034 waits) |
+
+The first two have the same times for every customer. For EV charging I compared the collected
+data and the total waiting time with the original.
+
+## Why the queue comes first
+
+A patient may need a doctor and a room at the same time. If both have their own queue, patients
+get one of the two, and keep it while they wait for the other. That can go wrong for good. Here
+half of the patients ask for the doctor first, and the others for the room:
+
+![Patients treated over time: with two queues and a mixed order, all runs stop](stuck.png)
+
+In all 20 runs, a moment came when two patients had a room, two others had a doctor, and nobody
+could start. There was no error, the clinic just stopped. It doesn't happen if everybody asks in
+the same order, but then you have to know that.
+
+If the queue is separate from the resources, patients wait in one line for everything they need,
+and get it all at once or not at all. AshNicolus found the same
+[in another clinic](https://github.com/mesa/mesa/pull/5437).
+
+The same queue also works for people who serve others. A doctor isn't a number of places: doctors
+take breaks, help several patients at once, or leave one for an emergency. They only need to know
+who is next.
+
+## Who may pass whom?
+
+With one line, a free room can stay empty because the first patient still waits for a doctor. May
+the next one, who only needs a room, go first? I tried three rules in a hospital with two doctors
+and two rooms, where 80% of the places are needed on average. 10% of the patients are urgent and
+need both, the others need a doctor or a room. These are the mean waits in 60
+runs of 4,000 units of time:
+
+| Rule | Urgent, needs both | The others | Still waiting at the end |
+| --- | --- | --- | --- |
+| Nobody may pass | 0.66 ± 0.00 | 154.6 ± 4.4 | 726 |
+| Everybody may pass | 2.08 ± 0.04 | 1.93 ± 0.03 | 7 |
+| Only past the same priority | 0.66 ± 0.00 | 2.74 ± 0.05 | 7 |
+
+If nobody may pass, the places stand empty so often that the line never stops growing. If everybody
+may pass, the urgent patients pay for it: others keep taking the room or the doctor they wait for.
+So the queue in `blocks.py` uses the third rule: **you can pass others with the same priority, but
+nobody more urgent.** The others wait longer then, and the difference grows when
+it gets busier.
+
+## What Mesa already has
+
+Simulation software such as Arena has blocks for all of this. I compared them with Mesa, using
+the [list in Rossetti's book](https://rossetti.github.io/RossettiArenaBook/13-FunctionsAndModulesInArena.html):
+
+| Arena | In Mesa |
+| --- | --- |
+| Create, Schedule | `schedule_recurring` with a `Schedule` |
+| Delay | `schedule_event`, or an `Action` |
+| Dispose | `agent.remove()` |
+| Decide, Assign, Variable | plain Python |
+| Separate | create agents |
+| Record | the data recorders, but not how long each agent waited |
+| Batch | call `queue.next()` a few times |
+| Queue | **missing** |
+| Resource, Seize, Release | **missing** |
+
+So a model doesn't need a set of flow blocks like Arena's. Most of it is ordinary Mesa code.
+
+## Open questions
+
+- **Who tells a person that somebody is waiting?** Here the client does. A queue could do it.
+- **Not tried:** taking a place away from somebody who has it, asking for several places of the same
+  resource, and speed.
+
+## Run it
+
+```bash
+python study.py   # about two minutes, writes results.json
+python figure.py
+python -m pytest
+```
