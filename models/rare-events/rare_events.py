@@ -126,7 +126,7 @@ def exact(start, days):
     ]
     # chance[s0, s1, ...] with a 0, 1 or 2 for each node: susceptible, infected, resistant
     chance = np.zeros((3,) * n)
-    chance[tuple(agent.state.value for agent in agents)] = 1
+    chance[tuple(list(State).index(agent.state) for agent in agents)] = 1
     check = np.array(
         [[1, leaves * (1 - resists), 0], [0, 1 - leaves, 0], [0, leaves * resists, 1]]
     )
