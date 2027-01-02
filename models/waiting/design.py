@@ -218,10 +218,18 @@ def hand_out(model, resources):
         return
     todo = vars(model).setdefault("_to_hand_out", [])
     if not todo:
+        # on_idle has priority LOW too, and several people can become idle at this time.
+        # So wait for the others with this priority first
         model.schedule_event(
-            _hand_out, after=0, priority=Priority.LOW, function_args=[todo]
+            _hand_out_last, after=0, priority=Priority.LOW, function_args=[model, todo]
         )
     todo.extend(resources)
+
+
+def _hand_out_last(model, todo):
+    model.schedule_event(
+        _hand_out, after=0, priority=Priority.LOW, function_args=[todo]
+    )
 
 
 def _hand_out(resources):

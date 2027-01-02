@@ -389,6 +389,65 @@ class ClinicRoomFirst(Clinic):
             Patient(self, [self.rooms])
 
 
+class PatientOfDoctor(Patient):
+    """Waits for a doctor, who then asks for a room."""
+
+    def __init__(self, model):
+        """Join the queue of the doctors."""
+        Agent.__init__(self, model)
+        self.kind = (0, 2)
+        self.request = Request(self)
+        model.clients.add(self.request)
+
+
+class RoomAskingDoctor(Worker):
+    """Picks a patient, and then asks for a room."""
+
+    def on_idle(self, previous):
+        """Take the next patient, or wait until somebody calls."""
+        if not self.model.clients:
+            self.model.idle.add(Request(self))
+            return
+        first = self.model.clients.take()
+        self.patient = first.agent
+        self.patient.request = request(self.patient, self.treat, [self.model.rooms])
+        self.patient.request.since = first.since
+
+    def treat(self):
+        """Start, now that there's a room."""
+        self.patient.count()
+        self.start_action(TreatInRoom(self, self.patient))
+
+
+class ArrivalQueue(PassingQueue):
+    """Who came to the clinic first goes first, also if they asked for a room later."""
+
+    def order(self, request):
+        """Sort by when the patient came."""
+        return request.agent.unique_id
+
+
+class ClinicDoctorFirst(Clinic):
+    """The same with only the parts of the design: first a doctor, and then a room."""
+
+    call = Work.call
+
+    def build(self):
+        """Hire the doctors, and put the rooms in."""
+        self.rooms = Resource(self, 3, ArrivalQueue(self))
+        self.clients, self.idle = Queue(self), Queue(self)
+        self.clients.observers.append(self.call)
+        for _ in range(2):
+            RoomAskingDoctor(self).on_idle(None)
+
+    def arrive(self):
+        """Ask for a doctor, or for a room."""
+        if self.random.random() < 0.5:
+            PatientOfDoctor(self)
+        else:
+            Patient(self, [self.rooms])
+
+
 # One of two is enough
 
 

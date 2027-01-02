@@ -121,12 +121,26 @@ mean waits in 60 runs, with two doctors, three rooms and two patients per unit o
 | --- | --- | --- |
 | Doctors are places, not people | 0.62 ± 0.01 | 0.42 ± 0.01 |
 | First a room, then a doctor | 0.71 ± 0.01 | 0.62 ± 0.01 |
+| First a doctor, then a room | 0.62 ± 0.01 | 0.42 ± 0.01 |
 | A room and an idle doctor at once | 0.62 ± 0.01 | 0.42 ± 0.01 |
 | The same, but places are handed out immediately | 0.71 ± 0.01 | 0.36 ± 0.01 |
 
 In the last row, the room is free just before the doctor is idle, although it's the same time. So
 the next patient who only needs a room gets it first. It works if places are handed out in an
 event after `on_idle`.
+
+If two doctors become idle at the same time, one event after the first `on_idle` is too early. Then
+a patient who only needs a room can get the last one, just before the second doctor picks somebody
+who came earlier. So places are handed out when everybody at that time is idle.
+
+**First a doctor, then a room, doesn't need `Staff`.** The doctor picks a patient, and then asks for
+a room (`ClinicDoctorFirst` in `waiting_design.py`). Nobody else waits longer because of that,
+because these doctors can't do anything else without a room. Every patient waits exactly as long as
+with `Staff`, if the queue for the rooms goes by who came to the clinic first. Two things to know:
+
+- If a patient leaves while the doctor waits for a room, the model has to send the doctor on.
+  Otherwise the doctor waits forever, without an error.
+- If doctors can also do something without a room, asking for both at once is better.
 
 **The queues have other rules.** Here a request stands in the queue of each resource, and starts
 when it's first in all of them. If the doctor's queue goes by urgency and the room's queue by

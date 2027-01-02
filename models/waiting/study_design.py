@@ -15,6 +15,7 @@ CLINICS = {
     "somebody from the idle doctors": ("ClinicWithStaff", False),
     "the same, handed out at once": ("ClinicWithStaff", True),
     "first a room, then a doctor": ("ClinicRoomFirst", False),
+    "first a doctor, then a room": ("ClinicDoctorFirst", False),
     "one request for either GPU": ("Gpus", False),
     "two requests, one cancelled": ("GpusTwoRequests", False),
     "two requests, none cancelled": ("GpusNotCancelled", False),

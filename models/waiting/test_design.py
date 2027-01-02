@@ -81,6 +81,51 @@ def test_a_request_can_ask_for_a_person():
         assert people == waits(waiting_design.Clinic(rng=seed))
 
 
+def whole(model, mean=1):
+    """Draw a whole number, so that a lot happens at the same time."""
+    return float(model.rng.geometric(1 / (1 + mean)))
+
+
+@pytest.mark.parametrize("ticks", [False, True])
+def test_a_doctor_can_pick_a_patient_and_then_ask_for_a_room(ticks, monkeypatch):
+    if ticks:
+        monkeypatch.setattr(waiting_design.Clinic, "duration", whole)
+        monkeypatch.setattr(waiting_design.Clinic, "rate", 8)
+    for seed in range(3):
+        doctor_first = waits(waiting_design.ClinicDoctorFirst(rng=seed))
+        assert doctor_first == waits(waiting_design.ClinicWithStaff(rng=seed))
+
+
+@pytest.mark.parametrize("doctor_first", [False, True])
+def test_places_are_handed_out_when_all_doctors_are_idle(doctor_first):
+    if doctor_first:
+        clinic, patient = (
+            waiting_design.ClinicDoctorFirst,
+            waiting_design.PatientOfDoctor,
+        )
+    else:
+        clinic = waiting_design.ClinicWithStaff
+
+        def patient(model):
+            waiting_design.PatientForBoth(model, [model.doctors, model.rooms])
+
+    class SameTime(clinic):
+        def duration(self, mean=1):
+            return 1
+
+        def arrive(self):
+            pass
+
+    model = SameTime()
+    model.rooms.capacity = 2
+    for _ in range(4):
+        patient(model)
+    waiting_design.Patient(model, [model.rooms])  # came last
+    model.run_until(5)
+    assert [wait for _, wait in model.visits[0, 2]] == [0, 0, 1, 1]
+    assert [wait for _, wait in model.visits[0, 1]] == [2]
+
+
 def test_places_that_are_handed_out_at_once_come_before_idle_doctors(monkeypatch):
     def mean_wait(seed):
         model = waiting_design.ClinicWithStaff(rng=seed)
