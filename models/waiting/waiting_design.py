@@ -6,9 +6,11 @@ people, and GPUs of which one is enough.
 """
 
 from collections import defaultdict
+from functools import partial
 
 from mesa import Agent, Model
-from mesa.time import Schedule
+from mesa.experimental.actions import Action, HasActions
+from mesa.time import Priority, Schedule
 
 import waiting
 from design import Employee, PriorityQueue, Queue, Request, Resource, Staff, request
@@ -473,3 +475,191 @@ class LargeJobsPassing(LargeJobs):
     """The same, but a job that can start may pass one that can't."""
 
     kind_of_queue = PassingQueue
+
+
+# Places that come and go
+
+
+class Rider(Agent):
+    """Takes a bike here, and leaves it at the other station."""
+
+    def __init__(self, model, here, there):
+        """Ask for a bike, and decide how long to wait, 2 on average."""
+        super().__init__(model)
+        self.here, self.there = here, there
+        self.request = request(self, self.ride, [here.bikes])
+        self.giving_up = model.schedule_event(self.remove, after=model.duration(2))
+
+    def ride(self):
+        """Take the bike, which leaves a free dock."""
+        self.giving_up.cancel()
+        self.move(self.here.bikes, self.here.docks)
+        self.model.schedule_event(self.arrive, after=self.model.duration())
+
+    def arrive(self):
+        """Ask for a dock."""
+        self.request = request(self, self.park, [self.there.docks])
+
+    def park(self):
+        """Leave the bike, which the next rider can take."""
+        self.move(self.there.docks, self.there.bikes)
+        self.remove()
+
+    def move(self, used, new):
+        """Use up what I asked for, and make a place of the other kind."""
+        used.capacity -= 1
+        self.request.release()
+        new.capacity += 1
+
+
+class Station:
+    """Bikes, and docks without a bike."""
+
+    def __init__(self, model, bikes, docks):
+        """Put the bikes in."""
+        self.bikes, self.docks = Resource(model, bikes), Resource(model, docks)
+
+
+class Bikes(Waiting):
+    """Two stations with four docks and three bikes. Most riders start at the first."""
+
+    rate = 2.0
+    first = 0.75  # the share of the riders who start there
+
+    def build(self):
+        """Put the stations in."""
+        self.stations = [Station(self, 3, 1), Station(self, 3, 1)]
+        for kind, resource in {
+            ("bike", 0): self.stations[0].bikes,
+            ("bike", 1): self.stations[1].bikes,
+            ("dock", 1): self.stations[1].docks,
+        }.items():
+            resource.queue.observers.append(partial(self.left, kind))
+
+    def left(self, kind, what, request):
+        """Write down how long somebody waited."""
+        if what == "left":
+            self.visits[kind].append((request.since, self.time - request.since))
+
+    def arrive(self):
+        """Ask for a bike."""
+        there = self.rng.random() < self.first
+        Rider(self, self.stations[not there], self.stations[there])
+
+
+class Charge(Action):
+    """Charge a car. It can stop halfway."""
+
+    def __init__(self, car):
+        """Take a random time."""
+        super().__init__(car, duration=car.model.duration())
+
+    def on_interrupt(self):
+        """Ask for a charger again, before the others, to go on where it stopped."""
+        self.agent.ask(self.resume, priority=1)
+
+    def on_complete(self):
+        """Write down how long it took, and leave."""
+        car = self.agent
+        car.model.visits["car"].append((car.since, car.model.time - car.since))
+        car.remove()
+
+
+class Car(HasActions, Agent):
+    """Waits for a charger."""
+
+    def __init__(self, model):
+        """Ask for a charger."""
+        super().__init__(model)
+        self.since, self.request = model.time, None
+        self.ask(lambda: self.start_action(Charge(self)))
+
+    def ask(self, callback, priority=0):
+        """Ask for a charger. If there is one already, give it back."""
+        if self.request:
+            self.request.release()
+        self.request = request(self, callback, [self.model.chargers], priority)
+
+
+class Breakdowns(Waiting):
+    """Three chargers, which all stop now and then."""
+
+    rate = 1.5
+    works, broken = 10, 2  # the mean times
+
+    def build(self):
+        """Put the chargers in."""
+        self.chargers = Resource(self, 3, PriorityQueue(self))
+        self.schedule_event(self.stop_chargers, after=self.duration(self.works))
+
+    def stop_chargers(self):
+        """Close, and plan the repair."""
+        self.chargers.capacity = 0
+        self.send_away()
+        self.schedule_event(self.repair, after=self.duration(self.broken))
+
+    def send_away(self):
+        """Stop the cars that have a charger.
+
+        shortcut: a car that got its charger at this very moment still starts.
+        """
+        for user in list(self.chargers.users):
+            user.agent.interrupt_action()
+
+    def repair(self):
+        """Open again."""
+        self.chargers.capacity = 3
+        self.schedule_event(self.stop_chargers, after=self.duration(self.works))
+
+    def arrive(self):
+        """Send in a car."""
+        Car(self)
+
+
+class BreakdownsFinishFirst(Breakdowns):
+    """The same, but cars that have a charger may finish."""
+
+    def send_away(self):
+        """Let them finish."""
+
+
+# A group
+
+
+class PatientWorker(Worker):
+    """Starts when four samples wait, or when the first one waited long enough."""
+
+    def choose(self):
+        """Take up to four samples, if it's time."""
+        clients = self.model.clients
+        if clients and (
+            len(clients) >= 4
+            or self.model.time >= clients.first().since + self.model.longest
+        ):
+            taken = [clients.take() for _ in range(min(4, len(clients)))]
+            self.start_action(waiting.Serve(self, taken))
+
+
+class Batches(Work):
+    """Machines that wait for a full batch, but not too long."""
+
+    rate = 1.0
+    longest = 2.0
+    machines = 8
+
+    def build(self):
+        """Put the machines in."""
+        self.clients, self.idle = Queue(self), Queue(self)
+        self.clients.observers += [self.write_down, self.call]
+        for _ in range(self.machines):
+            PatientWorker(self).on_idle(None)
+
+    def arrive(self):
+        """Bring a sample, and look again when it has waited long enough."""
+        client = Client(self)
+        self.schedule_event(
+            self.call,
+            after=self.longest,
+            priority=Priority.LOW,
+            function_args=["joined", client.request],
+        )

@@ -9,6 +9,7 @@ from collections import deque
 from itertools import pairwise
 
 import numpy as np
+from scipy.integrate import quad
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 
@@ -187,3 +188,70 @@ def lab(rate, most):
 def emergencies(urgent, normal):
     """Mean time from arrival to departure, urgent first."""
     return 1 / (1 - urgent), 1 / ((1 - urgent) * (1 - urgent - normal))
+
+
+def bikes(rate, first, docks, number, patience, longest=20):
+    """Mean wait for a bike at both stations, and for a dock at the second.
+
+    Follow (bikes minus waiting riders) at each station, and who rides to the second.
+    """
+    rates = (rate * first, rate * (1 - first))
+
+    def moves(state):
+        *stations, to_second = state
+        riding = number - sum(max(0, bikes) for bikes in stations)
+        for here in (0, 1):
+            bikes, arriving = stations[here], (riding - to_second, to_second)[here]
+
+            def new(change, leave, arrive=0, here=here):
+                other = list(stations)
+                other[here] += change
+                return *other, to_second + (leave if here == 0 else 0) - arrive * here
+
+            if bikes > -longest:
+                yield new(-1, bikes > 0), rates[here]
+            if bikes < 0:
+                yield new(1, 0), -bikes / patience
+            if arriving:  # who waits for a bike takes it at once
+                yield new(1, bikes < 0, 1), arriving
+
+    def mean(what):
+        return mean_wait((0, 0, number // 2), moves, what, 1)
+
+    arrive_at_second = mean(lambda state: state[2])
+    return [
+        mean(lambda state: max(0, -state[0])) / rates[0],
+        mean(lambda state: max(0, -state[1])) / rates[1],
+        mean(lambda state: max(0, state[1] - docks)) / arrive_at_second,
+    ]
+
+
+def breakdowns(rate, places, works, broken):
+    """Mean time until a car leaves. ``broken`` is the mean time of a repair."""
+
+    def moves(state):
+        cars, open_ = state
+        yield (cars, not open_), 1 / (works if open_ else broken)
+        if cars < LONGEST:
+            yield (cars + 1, open_), rate
+        if cars and open_:
+            yield (cars - 1, open_), min(cars, places)
+
+    return mean_wait((0, True), moves, lambda state: state[0], rate)
+
+
+def batches(rate, size, longest):
+    """Mean wait if there's always a free machine.
+
+    A batch starts when it's full, or ``longest`` after its first sample.
+    """
+
+    def more(number, time):  # the chance of so many others within this time
+        return math.exp(-rate * time) * (rate * time) ** number / math.factorial(number)
+
+    others = range(size - 1)
+    waited = quad(
+        lambda time: sum((n + 1) * more(n, time) for n in others), 0, longest
+    )[0]
+    taken = size - sum((size - 1 - n) * more(n, longest) for n in others)
+    return waited / taken

@@ -57,7 +57,7 @@ class Request:
             if self._event is not None:
                 self._event.cancel()
             for resource in self.resources:
-                resource.give_back()
+                resource.give_back(self)
         self.leave()
         hand_out(self.model, self.resources)
 
@@ -132,17 +132,33 @@ class Resource:
     """A number of places, with a queue. Resources can also share one."""
 
     def __init__(self, model, capacity, queue=None):
-        """Create a resource with this many free places."""
-        self.model, self.free = model, capacity
+        """Create a resource with this many places."""
+        self.model, self._capacity = model, capacity
         self.queue = Queue(model) if queue is None else queue
+        self.users = []  # the requests that have a place
+
+    @property
+    def capacity(self):
+        """How many places there are. It can change, and nobody loses a place then."""
+        return self._capacity
+
+    @capacity.setter
+    def capacity(self, capacity):
+        self._capacity = capacity
+        hand_out(self.model, [self])
+
+    @property
+    def free(self):
+        """How many places are free."""
+        return self.capacity - len(self.users)
 
     def take_place(self, request):
         """Give a place to the request."""
-        self.free -= 1
+        self.users.append(request)
 
-    def give_back(self):
+    def give_back(self, request):
         """Get a place back."""
-        self.free += 1
+        self.users.remove(request)
 
 
 class Staff:
@@ -163,7 +179,7 @@ class Staff:
         """Give the first idle person to the request."""
         request.got[self] = self.idle.take().agent
 
-    def give_back(self):
+    def give_back(self, request):
         """Do nothing: people join the queue again themselves, when they're idle."""
 
     def _changed(self, what, request):

@@ -1,10 +1,12 @@
 import statistics
+from functools import partial
 
 import pytest
 from mesa import Agent, Model
 
 import design
 import study
+import study_design
 import waiting
 import waiting_design
 from design import PriorityQueue, Queue, Resource, request
@@ -140,3 +142,84 @@ def test_a_request_can_ask_for_two_places_of_a_resource():
     model.run_for(5)
     assert started[1:] == [("another large one", 1), ("small", 1)]
     assert gpus.free == 3
+
+
+def test_nobody_loses_a_place_if_there_are_fewer_and_new_places_are_handed_out():
+    model = Model(rng=1)
+    beds = Resource(model, 2)
+    started = []
+    patients = [Agent(model) for _ in range(4)]
+    for number, patient in enumerate(patients):
+        request(patient, partial(started.append, number), [beds])
+    model.run_for(1)
+    assert started == [0, 1]
+    assert [user.agent for user in beds.users] == patients[:2]
+    beds.capacity = 1
+    patients[0].remove()
+    model.run_for(1)
+    assert started == [0, 1]
+    assert (len(beds.users), beds.free) == (1, 0)
+    beds.capacity = 3
+    model.run_for(1)
+    assert started == [0, 1, 2, 3]
+
+
+@pytest.mark.parametrize("at_once", [False, True])
+def test_no_bike_or_dock_gets_lost(at_once, monkeypatch):
+    monkeypatch.setattr(design, "AT_ONCE", at_once)
+    model = waiting_design.Bikes(rng=1)
+    for _ in range(300):
+        model.run_for(1)
+        riding = [rider for rider in model.agents if rider.giving_up.CANCELED]
+        parked = [station.bikes.capacity for station in model.stations]
+        assert sum(parked) + len(riding) == 6
+        for station in model.stations:
+            assert station.bikes.capacity + station.docks.capacity == 4
+            assert station.bikes.free >= 0
+            assert station.docks.free >= 0
+
+
+@pytest.mark.parametrize("at_once", [False, True])
+def test_a_car_goes_on_first_after_a_breakdown(at_once, monkeypatch):
+    monkeypatch.setattr(design, "AT_ONCE", at_once)
+    model = Model(rng=1)
+    model.visits = {"car": []}
+    model.duration = lambda: 3.0
+    model.chargers = Resource(model, 1, PriorityQueue(model))
+    first = waiting_design.Car(model)
+    waiting_design.Car(model)
+    model.run_until(1)
+    action = first.current_action
+    model.chargers.capacity = 0
+    waiting_design.Breakdowns.send_away(model)
+    model.run_until(5)
+    assert action.remaining_time == 2
+    assert model.visits["car"] == []
+    model.chargers.capacity = 1
+    model.run_until(20)
+    assert model.visits["car"] == [(0, 7), (0, 10)]
+
+
+def test_a_batch_starts_when_it_is_full_or_has_waited_long_enough():
+    model = waiting_design.Batches(rng=1)
+    sizes = []
+    start = waiting.Serve.on_start
+
+    def on_start(action):
+        sizes.append((len(action.claims), model.time - action.claims[0].since))
+        start(action)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(waiting.Serve, "on_start", on_start)
+        model.run_until(1000)
+    assert {size for size, _ in sizes} == {1, 2, 3, 4}
+    for size, waited in sizes:
+        assert waited == pytest.approx(2) if size < 4 else waited <= 2
+
+
+@pytest.mark.parametrize("name", ["Bikes", "Breakdowns", "Batches"])
+def test_the_waits_are_close_to_the_exact_ones(name):
+    runs = zip(*(study_design.new_means(name, seed) for seed in range(8)))
+    for exact, found in zip(study_design.NEW[name].values(), runs):
+        mean, error = study.with_error(found)
+        assert abs(mean - exact) < 4 * error

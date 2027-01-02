@@ -159,6 +159,39 @@ not how many. With 0.8 jobs per unit of time:
 | Small jobs may pass large ones that can't start yet: exact | 0.74 | 0.11 |
 | 60 runs | 0.76 ± 0.01 | 0.11 ± 0.00 |
 
+**Places that come and go.** To find more cases, I read the queues of [43 public Mesa
+models](models.md). In 9 of them the number of places changes during the run, because something
+breaks down, or because more people come to work. I built three examples:
+
+- **Bikes.** You take a bike at one station, and leave it at another. Here 75% of the riders start at
+  the first of two stations, so that one runs out of bikes, and the other runs out of docks.
+- **Breakdowns.** All three chargers stop now and then, also for the cars that are charging. Those
+  cars go first after the repair, and only need the rest of their time.
+- **Batches.** A machine starts when four samples wait, or when the first one has waited for 2.
+
+| | Exact | 60 runs |
+| --- | --- | --- |
+| Waiting for a bike at the first station | 1.334 | 1.336 ± 0.004 |
+| Waiting for a dock at the second | 2.089 | 2.096 ± 0.013 |
+| Breakdowns, until the car leaves | 2.344 | 2.362 ± 0.027 |
+| Breakdowns, if cars that are charging may finish | | 1.810 ± 0.013 |
+| Batches | 1.086 | 1.087 ± 0.002 |
+
+The batches worked right away. The other two needed something new in `Resource`:
+
+- **Its capacity can change.** That's also enough for the bikes: the rider gives the place back, and
+  then there's one bike fewer here, and one more at the other station.
+- **It knows who has a place** (`users`). When the chargers break down, those cars have to stop.
+
+Resources still don't know about actions. A car that has to stop gives its place back in
+`on_interrupt`, and asks for a new one to go on:
+
+```python
+def on_interrupt(self):
+    self.agent.request.release()
+    self.agent.request = request(self.agent, self.resume, [chargers], priority=1)
+```
+
 ## What Mesa already has
 
 Simulation software such as Arena has blocks for all of this. I compared them with Mesa, using
@@ -181,14 +214,15 @@ So a model doesn't need a set of flow blocks like Arena's. Most of it is ordinar
 ## Open questions
 
 - **Who tells a person that somebody is waiting?** Here the client does. A queue could do it.
-- **Not tried:** taking a place away from somebody who has it, asking for several places of the same
-  resource, and speed.
+- **How do you ask for an amount?** Four of the 43 models need that, such as 7.4 of the 50 kW at a
+  station. Here you can only ask for whole places.
+- **Not tried:** taking a place away for somebody more urgent, and speed.
 
 ## Run it
 
 ```bash
 python study.py   # about two minutes, writes results.json
-python study_design.py   # the clinics with doctors who are people, and the GPUs
+python study_design.py   # everything that I built with the design from the discussion
 python figure.py
 python -m pytest
 ```

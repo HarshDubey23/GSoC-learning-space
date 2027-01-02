@@ -1,5 +1,6 @@
 """Compare the models at the end of waiting_design.py: python study_design.py."""
 
+import math
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -20,6 +21,24 @@ CLINICS = {
     "some jobs need two GPUs": ("LargeJobs", False),
     "the same, small ones may pass": ("LargeJobsPassing", False),
 }
+
+# For each model the kinds of waiting, and their exact mean
+NEW = {
+    "Bikes": dict(
+        zip([("bike", 0), ("bike", 1), ("dock", 1)], exact.bikes(2.0, 0.75, 4, 6, 2))
+    ),
+    "Breakdowns": {"car": exact.breakdowns(1.5, 3, 10, 2)},
+    "BreakdownsFinishFirst": {"car": math.nan},
+    "Batches": {study.ALL: exact.batches(1.0, 4, 2.0)},
+}
+
+
+def new_means(name, seed):
+    """Return the mean wait of each kind."""
+    model = getattr(waiting_design, name)(rng=seed)
+    model.run_until(study.UNTIL)
+    visits = model.visits | {study.ALL: model.waits}
+    return [study.mean(visits[kind]) for kind in NEW[name]]
 
 
 def means(clinic, seed):
@@ -46,6 +65,10 @@ def main():
             clinic: [pool.submit(means, clinic, seed) for seed in range(study.RUNS)]
             for clinic in CLINICS
         }
+        new = {
+            name: [pool.submit(new_means, name, seed) for seed in range(study.RUNS)]
+            for name in NEW
+        }
         for clinic, runs in jobs.items():
             found = [
                 study.with_error(kind) for kind in zip(*(r.result() for r in runs))
@@ -53,6 +76,11 @@ def main():
             print(
                 f"{clinic:32}", *(f"{mean:.2f} ± {error:.2f}" for mean, error in found)
             )
+        for name, runs in new.items():
+            found = zip(NEW[name].items(), zip(*(run.result() for run in runs)))
+            for (kind, right), waits in found:
+                mean, error = study.with_error(waits)
+                print(f"{name:22} {kind!s:12} {right:.3f}  {mean:.3f} ± {error:.3f}")
 
 
 if __name__ == "__main__":
