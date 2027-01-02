@@ -477,6 +477,30 @@ class LargeJobsPassing(LargeJobs):
     kind_of_queue = PassingQueue
 
 
+class Charging(LargeJobs):
+    """The same with amounts: cars that take 3.7 or 7.4 of the 11.1 kW, in whole watts."""
+
+    power = 11_100
+    cars = (3_700, 7_400)
+
+    def build(self):
+        """Put the charging station in."""
+        self.station = Resource(self, self.power)
+
+    def arrive(self):
+        """Let a car come."""
+        places = int(self.rng.integers(1, 3))
+        car = Patient(self, {self.station: self.cars[places - 1]})
+        car.kind = (0, places)
+
+
+class ChargingInKilowatts(Charging):
+    """The same, but 3.7 + 7.4 and 3.7 + 3.7 + 3.7 are a bit more than 11.1."""
+
+    power = 11.1
+    cars = (3.7, 7.4)
+
+
 # Places that come and go
 
 

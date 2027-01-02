@@ -159,6 +159,21 @@ not how many. With 0.8 jobs per unit of time:
 | Small jobs may pass large ones that can't start yet: exact | 0.74 | 0.11 |
 | 60 runs | 0.76 ± 0.01 | 0.11 ± 0.00 |
 
+**An amount.** Four of the 43 models below need an amount, such as 7.4 of the 50 kW at a station, and
+so does [a model with GPU memory](https://github.com/mesa/mesa/discussions/5449#discussioncomment-21011775).
+A request can ask for `{station: 7400}`, or for `{memory: 6, gpus: 1}`, and gets all or nothing.
+
+Amounts should be **whole numbers**, so watts and not kilowatts. In kW, three cars of 3.7 don't fit in
+11.1, because `fsum([3.7, 3.7, 3.7])` is 11.100000000000001. Nothing raises an error, but the lines get
+longer. Here are cars that take 3.7 or 7.4 of the 11.1 kW, with 0.8 cars per unit of time, and a mean
+charging time of 1:
+
+| | Takes 7.4 kW | Takes 3.7 kW |
+| --- | --- | --- |
+| Exact | 0.75 | 0.40 |
+| 60 runs, in W | 0.75 ± 0.01 | 0.40 ± 0.01 |
+| 60 runs, in kW | 2.31 ± 0.04 | 1.95 ± 0.04 |
+
 **Places that come and go.** To find more cases, I read the queues of [43 public Mesa
 models](models.md). In 9 of them the number of places changes during the run, because something
 breaks down, or because more people come to work. I built three examples:
@@ -214,8 +229,6 @@ So a model doesn't need a set of flow blocks like Arena's. Most of it is ordinar
 ## Open questions
 
 - **Who tells a person that somebody is waiting?** Here the client does. A queue could do it.
-- **How do you ask for an amount?** Four of the 43 models need that, such as 7.4 of the 50 kW at a
-  station. Here you can only ask for whole places.
 - **Not tried:** taking a place away for somebody more urgent, and speed.
 
 ## Run it

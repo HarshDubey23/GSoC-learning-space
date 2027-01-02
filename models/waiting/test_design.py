@@ -1,3 +1,4 @@
+import math
 import statistics
 from functools import partial
 
@@ -142,6 +143,46 @@ def test_a_request_can_ask_for_two_places_of_a_resource():
     model.run_for(5)
     assert started[1:] == [("another large one", 1), ("small", 1)]
     assert gpus.free == 3
+
+
+def test_amounts_wait_as_long_as_the_same_number_of_places():
+    for seed in range(3):
+        kinds, _ = waits(waiting_design.Charging(rng=seed))
+        assert kinds == waits(waiting_design.LargeJobs(rng=seed))[0]
+        assert len(kinds) == 2
+
+
+def test_kilowatts_that_just_fit_are_too_much():
+    """Adding them up exactly doesn't help, because 3.7 isn't exactly 3.7."""
+    for cars in ([3.7, 3.7, 3.7], [3.7, 7.4]):
+        assert math.fsum(cars) > 11.1
+        assert sum(round(1000 * kilowatts) for kilowatts in cars) == 11_100
+
+
+def test_two_jobs_that_need_most_of_the_memory_dont_get_stuck():
+    """The jobs of 6 GB from the discussion, which each need a GPU as well."""
+    model = Model(rng=1)
+    memory, gpus = Resource(model, 8), Resource(model, 2)
+    started = []
+
+    def job(name, gigabytes):
+        agent = Agent(model)
+
+        def start():
+            started.append((name, model.time))
+            model.schedule_event(agent.remove, after=1)
+
+        agent.start = start
+        request(agent, agent.start, {memory: gigabytes, gpus: 1})
+
+    job("first", 6)
+    job("second", 6)
+    job("small", 2)
+    model.run_for(0.5)
+    assert (memory.free, gpus.free) == (2, 1)
+    model.run_for(5)
+    assert started == [("first", 0), ("second", 1), ("small", 1)]
+    assert (memory.free, gpus.free) == (8, 2)
 
 
 def test_nobody_loses_a_place_if_there_are_fewer_and_new_places_are_handed_out():

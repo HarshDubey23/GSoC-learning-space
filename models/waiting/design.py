@@ -4,6 +4,7 @@ A try-out, not a part of Mesa. ``Staff`` isn't in the design, see the README.
 """
 
 from bisect import insort
+from collections import Counter
 from itertools import count
 
 from mesa.experimental.actions import HasActions
@@ -20,7 +21,8 @@ class Request:
     def __init__(self, agent, callback=None, resources=(), priority=0, one_of=False):
         """Create a request, without a place in line yet."""
         self.agent, self.callback = agent, callback
-        self.resources, self.priority = resources, priority
+        self.amounts = Counter(resources)  # how much of each resource
+        self.priority = priority
         self.one_of = one_of  # any one of the resources is enough
         self.model, self.since = agent.model, agent.model.time
         self.number = next(_numbers)
@@ -35,12 +37,11 @@ class Request:
     def can_start(self):
         """Whether there are enough places in everything that it asks for.
 
-        ``[beds, beds]`` asks for two beds.
+        ``[beds, beds]`` asks for two beds, and so does ``{beds: 2}``.
         """
         enough = any if self.one_of else all
         return enough(
-            resource.free >= self.resources.count(resource)
-            for resource in self.resources
+            resource.free >= amount for resource, amount in self.amounts.items()
         )
 
     def leave(self):
@@ -56,15 +57,15 @@ class Request:
             self.granted = False
             if self._event is not None:
                 self._event.cancel()
-            for resource in self.resources:
+            for resource in self.amounts:
                 resource.give_back(self)
         self.leave()
-        hand_out(self.model, self.resources)
+        hand_out(self.model, self.amounts)
 
     def _grant(self):
         self.leave()
         self.granted = True
-        for resource in self.resources:
+        for resource in self.amounts:
             resource.take_place(self)
         self._event = self.model.schedule_event(self._start, after=0)
 
@@ -150,7 +151,7 @@ class Resource:
     @property
     def free(self):
         """How many places are free."""
-        return self.capacity - len(self.users)
+        return self.capacity - sum(user.amounts[self] for user in self.users)
 
     def take_place(self, request):
         """Give a place to the request."""
@@ -231,11 +232,12 @@ def _hand_out(resources):
         resource = todo.pop(0)
         while (first := resource.queue.first()) and first.can_start:
             if first.one_of:
-                if resource.free < 1:
+                if resource.free < first.amounts[resource]:
                     break
-                first.resources = [resource]  # and it leaves the other queues
+                # and it leaves the other queues
+                first.amounts = Counter({resource: first.amounts[resource]})
             # A request in several queues has to be the first in all of them
-            if any(other.queue.first() is not first for other in first.resources):
+            if any(other.queue.first() is not first for other in first.amounts):
                 break
             first._grant()
-            todo.extend(first.resources)
+            todo.extend(first.amounts)

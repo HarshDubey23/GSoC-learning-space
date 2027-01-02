@@ -20,6 +20,8 @@ CLINICS = {
     "two requests, none cancelled": ("GpusNotCancelled", False),
     "some jobs need two GPUs": ("LargeJobs", False),
     "the same, small ones may pass": ("LargeJobsPassing", False),
+    "cars that share a station, in W": ("Charging", False),
+    "the same, in kW": ("ChargingInKilowatts", False),
 }
 
 # For each model the kinds of waiting, and their exact mean
