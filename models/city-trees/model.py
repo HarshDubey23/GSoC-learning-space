@@ -195,7 +195,7 @@ class City(Model):
         self.schedule_event(self.stop, at=s.hours)
 
         self.recorder = Recorder(self)
-        self.recorder.record(self.states.track_model("trees", ["saved", "dead"]))
+        self.recorder.record(self.states.track_model("trees", fields=["saved", "dead"]))
 
     @property
     def saved(self):
