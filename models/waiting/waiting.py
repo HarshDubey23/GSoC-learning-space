@@ -25,7 +25,8 @@ class Waiting(Model):
         self.visits = defaultdict(list)  # (arrival, time it took), by kind of agent
         self.build()
         self.schedule_recurring(
-            self.arrive, Schedule(interval=lambda *_: self.duration(1 / self.rate))
+            self.arrive,
+            schedule=Schedule(interval=lambda *_: self.duration(1 / self.rate)),
         )
 
     def duration(self, mean=1):
