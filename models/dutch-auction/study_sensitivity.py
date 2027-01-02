@@ -23,8 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pyarrow as pa
-from mesa.experimental.scenarios import RunConfiguration, run_scenarios
-from mesa.experimental.scenarios.scenario import Scenario
+from mesa.experimental.scenarios import RunConfiguration, Scenario, run_scenarios
 from mesa.experimental.scenarios.store import InMemoryStore, RunId
 from scipy.stats import randint, sobol_indices, uniform
 

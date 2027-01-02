@@ -2,7 +2,7 @@
 
 import numpy as np
 import pytest
-from mesa.experimental.scenarios.scenario import Scenario
+from mesa.experimental.scenarios import Scenario
 
 import study_sensitivity
 import theory
